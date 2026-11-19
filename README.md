@@ -309,6 +309,7 @@ the professional account.
 | 2015 | [Marriage](#role-2015-marriage) | [C1] [LEBENSBUND](#lebensbund) |
 | 2011 | [Technical Help Desk Specialist](#role-2011-help-desk) | [uCoz](#ucoz) |
 | Selected work | [Selected Projects & Artifacts](#selected-work) | [Projects](#selected-projects); [artifacts](#selected-artifacts); [public records](#public-records) |
+| Participation | [Competitions & Collaborative Events](#external-participation) | [uCoz uHackathon](#record-uhackathon); [literary submission](#record-literary-submission) |
 | Technical reference | [Stack Model](#stack-model) | [STACKSET registry](#stackset-registry); [C++ runtime formalization](#stackset-cpp-status) |
 
 <details>
@@ -2205,6 +2206,67 @@ SELECTED WORK
 </details>
 
 ---
+
+<h2 id="external-participation">Competitions &amp; Collaborative Events</h2>
+
+<p>
+Team competitions and collaborative events complement the role history
+and selected work. Entries connect each event with its professional context
+and published record.
+</p>
+
+<details>
+<summary><strong>2015 · uCoz uHackathon · team participation</strong></summary>
+
+<br>
+
+<pre>
+COMPETITIONS &amp; COLLABORATIVE EVENTS
+│
+└── <a href="https://blog.ucoz.ru/blog/uhackathon_v_ucoz/2015-08-27-391">2015 · uCoz uHackathon</a>
+    │
+    ├── ORIGIN
+    │   └── <a href="#ucoz">uCoz · technical-support period</a>
+    │
+    ├── FORMAT
+    │   └── internal cross-functional team competition / 24 hours
+    │
+    ├── PARTICIPATION
+    │   └── team participant during the uCoz technical-support period
+    │
+    └── EVIDENCE
+        └── the company article documents the 24-hour event,
+            cross-functional teams and remote participation
+</pre>
+
+</details>
+
+
+
+
+<span id="record-literary-submission"></span>
+
+<details>
+<summary><strong>2021 · literary submission and journal publication</strong></summary>
+
+<br>
+
+<pre>
+LITERARY PARTICIPATION
+│
+├── CONTEXT
+│   └── literary competition submission at friends' suggestion;
+│       the competition name is not retained in the author's records
+│
+├── WORK
+│   └── “Rybalka Sigyun” / «Рыбалка Сигюн» · parable
+│
+└── PUBLICATION
+    └── <a href="https://belprost.ru/articles/proza/2021-12-14/12-2021-semyon-skvortsov-literaturnyy-perekryostok-rybalka-sigyun-pritcha-2619411">Belskie Prostory · no. 12 (2021) · Literary Crossroads</a>
+</pre>
+
+</details>
+
 
 <h2 id="stack-model">Stack Model</h2>
 
