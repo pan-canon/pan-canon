@@ -45,7 +45,7 @@ block-beta
     M["2015<br/>Marriage"]
     T["2015<br/>Software Test<br/>Engineer"]
     S["2017<br/>Project Manager<br/>Copywriting Team"]
-    W["2019<br/>Junior Full-Stack<br/>Web Engineer"]
+    W["2019<br/>Junior Full-Stack<br/>Web Engineer — WordPress"]
     F["2021<br/>Middle Full-Stack<br/>Web Engineer"]
     ZG["2025<br/>Game Systems Designer<br/>/ Co-Founder"]
     IC["2026<br/>Senior Full-Stack Web Engineer<br/>/ Engineering Mentor<br/>/ Co-Founder"]
@@ -60,7 +60,7 @@ block-beta
     space
     UK["uKit"]
     SC["Scuba Space"]
-    ZP["ZIPY HOLDINGS LTD."]
+    GB["Glenbotal"]
     FR["Freelance"]
     space:3
 
@@ -109,7 +109,7 @@ block-beta
     UC --- UK
     T --- UK
     S --- SC
-    W --- ZP
+    W --- GB
     F --- FR
 
     %% ─────────────────────────────────────
@@ -125,7 +125,7 @@ block-beta
     classDef label fill:#0000,stroke:#0000,color:#18202A,font-weight:bold;
 
     class B label;
-    class H,M,T,S,W,F,ZG,IC,UC,UK,SC,ZP,FR neutral;
+    class H,M,T,S,W,F,ZG,IC,UC,UK,SC,GB,FR neutral;
     class LB c1root;
     class RL,PT c1child;
     class FOP c2root;
@@ -303,7 +303,7 @@ the professional account.
 | 2025 | [Game Systems Designer / Co-Founder](#role-2025-game-systems-designer) | [C2.1] [Zhovten Games](#zhovten-games); [C2.1.1] [InterDead](#interdead-project-map) |
 | 2021 | [Middle Full-Stack Web Engineer](#role-2021-middle-full-stack) | [Freelance](#freelance) |
 | Cross-period; entry at 2021 | [C2] [FOP Oksana Dubinetska](#fop-oksana-dubinetska) | Legal and contractual frame for subsequent roles and systems |
-| 2019 | [Junior Full-Stack Web Engineer — WordPress](#role-2019-junior-full-stack) | [ZIPY HOLDINGS LTD.](#zipy-holdings) |
+| 2019 | [Junior Full-Stack Web Engineer — WordPress](#role-2019-junior-full-stack) | [Glenbotal](#glenbotal) |
 | 2017 | [Project Manager / Copywriting Team](#role-2017-project-manager) | [Scuba Space](#scuba-space) |
 | 2015 | [Software Test Engineer](#role-2015-software-test) | [uKit](#ukit) |
 | 2015 | [Marriage](#role-2015-marriage) | [C1] [LEBENSBUND](#lebensbund) |
@@ -383,19 +383,16 @@ BERUF :: CONTENTS
 ├── [C2] <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>
 │   └── legal / contractual frame spanning later roles and systems
 │
-├── 2019 · <a href="#role-2019-junior-full-stack">Junior Full-Stack Web Engineer</a>
+├── 2019 · <a href="#role-2019-junior-full-stack">Junior Full-Stack Web Engineer — WordPress</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-web-fullstack-v1">WEB-FULLSTACK@1</a>
 │   │   ├── USE → <a href="#stackset-wordpress-web-v1">WORDPRESS-WEB@1</a>
 │   │   └── <a href="#role-2019-junior-full-stack-stack">OVERRIDE</a>
 │   │
-│   └── <a href="#zipy-holdings">ZIPY HOLDINGS LTD.</a>
-│       │
-│       ├── <a href="#zipy-holdings-stack">STACK / OVERRIDE</a>
-│       │
-│       └── <a href="#glenbotal">Glenbotal</a>
-│           subscription-commerce platform
+│   └── <a href="#glenbotal">Glenbotal</a>
+│       ├── <a href="#glenbotal-stack">STACK / OVERRIDE</a>
+│       └── premium-spirits subscription-commerce platform
 │
 ├── 2017 · <a href="#role-2017-project-manager">Project Manager / Copywriting Team</a>
 │   │
@@ -1263,12 +1260,12 @@ FOP OKSANA DUBINETSKA
 <a id="role-2019-junior-full-stack-stack"></a>
 
 <details>
-<summary><strong>Role details · November 2019–August 2021 · ZIPY HOLDINGS LTD.</strong></summary>
+<summary><strong>Role details · November 2019–August 2021 · Glenbotal</strong></summary>
 
 <br>
 
 <p>
-From November 2019 to August 2021, I worked with ZIPY HOLDINGS LTD.
+From November 2019 to August 2021, I worked with Glenbotal
 on a WordPress-based subscription-commerce platform for premium spirits.
 </p>
 
@@ -1276,7 +1273,8 @@ on a WordPress-based subscription-commerce platform for premium spirits.
 The work combined backend and frontend development with production
 responsibility: custom WooCommerce functionality, subscription logic,
 implementation from Figma, performance optimization, security hardening,
-SEO, localization, and ongoing support.
+SEO, localization, and ongoing support. The custom subscription module
+served as an alternative to the official paid extension.
 </p>
 
 <pre>
@@ -1285,8 +1283,14 @@ ROLE :: JUNIOR FULL-STACK WEB ENGINEER — WORDPRESS
 ├── PERIOD
 │   └── November 2019–August 2021
 │
+├── EMPLOYMENT
+│   └── Contract
+│
+├── LOCATION
+│   └── United Kingdom / Remote
+│
 ├── CONTEXT
-│   └── <a href="#zipy-holdings">ZIPY HOLDINGS LTD.</a>
+│   └── <a href="#glenbotal">Glenbotal</a>
 │
 ├── DESCRIPTION
 │   ├── WordPress development
@@ -1301,7 +1305,7 @@ ROLE :: JUNIOR FULL-STACK WEB ENGINEER — WORDPRESS
 │
 ├── RESPONSIBILITY
 │   ├── custom WooCommerce implementation
-│   ├── subscription-module development
+│   ├── subscription-module development / alternative to official paid extension
 │   ├── Figma → frontend implementation
 │   ├── production support
 │   └── performance / security improvements
@@ -1320,14 +1324,13 @@ ROLE :: JUNIOR FULL-STACK WEB ENGINEER — WORDPRESS
 │                  separate global STACKSETs
 │
 └── ORGANIZATION
-    └── <a href="#zipy-holdings">ZIPY HOLDINGS LTD.</a>
+    └── <a href="#glenbotal">Glenbotal</a>
 </pre>
 
 </details>
 
-<h3 id="zipy-holdings">ZIPY HOLDINGS LTD.</h3>
-<a id="zipy-holdings-stack"></a>
-<a id="glenbotal"></a>
+<h3 id="glenbotal">Glenbotal</h3>
+<a id="glenbotal-stack"></a>
 
 <details>
 <summary><strong>Organization context, stack and selected work</strong></summary>
@@ -1335,24 +1338,32 @@ ROLE :: JUNIOR FULL-STACK WEB ENGINEER — WORDPRESS
 <br>
 
 <p>
-ZIPY HOLDINGS LTD. is the historical organization attached to the
-2019–2021 WordPress engineering period.
+Glenbotal is the premium-spirits business for which I developed a
+WordPress/WooCommerce subscription-commerce platform.
 </p>
 
 <p>
-My documented work there centres on a subscription-commerce product
-for premium spirits, with Glenbotal preserved as the selected public
-example of that work.
+My contract work ran from November 2019 to August 2021 and was performed
+remotely for the United Kingdom project. The work covered custom
+WooCommerce development, a subscription module as an alternative to the
+official paid extension, Figma-driven frontend implementation and
+production responsibilities.
 </p>
 
 <pre>
-ZIPY HOLDINGS LTD.
+Glenbotal
 │
 ├── TYPE
-│   └── historical organization / contract context
+│   └── premium-spirits business / subscription commerce
 │
 ├── PERIOD
 │   └── November 2019–August 2021
+│
+├── EMPLOYMENT
+│   └── Contract
+│
+├── LOCATION
+│   └── United Kingdom / Remote
 │
 ├── STATUS
 │   └── completed / historical
@@ -1980,7 +1991,7 @@ SELECTED WORK
     ├── <a href="#glenbotal">Glenbotal</a>
     │   │
     │   ├── ORIGIN
-    │   │   └── <a href="#zipy-holdings">ZIPY HOLDINGS LTD.</a>
+    │   │   └── <a href="#role-2019-junior-full-stack">November 2019–August 2021 · WordPress engineering contract</a>
     │   │
     │   ├── TYPE
     │   │   └── production web / subscription-commerce platform
@@ -2000,7 +2011,7 @@ SELECTED WORK
     │       └── OVERRIDE
     │           ├── ADD  → custom subscription module
     │           └── NOTE → implementation details remain scoped
-    │                      to the historical ZIPY context
+    │                      to the historical Glenbotal contract
     │
     ├── <a href="https://zhovten.games/projects/psyframework/">PsyFramework</a>
     │   │
