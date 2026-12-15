@@ -1,13 +1,23 @@
 # Canon Beruf Governance
 
-The founding profile `cb-profile-001` and publishing act `cb-act-publishing-001`
-constitute revision `0.2.0`. The [ratification record](adoption-candidate.json)
-records the P10 decision and the bound corpus. Author acceptance of each PDF
-is recorded separately.
+The P10 decision and its bound 0.2.0 corpus are preserved at the accepted
+baseline. Sam Starling approved the 0.2.1 repository-first amendment on
+2026-12-15. The available decision precision is one calendar day. The
+consolidated profile and publishing act take effect when the accepted
+0.2.1 edition is integrated into `main`. The integration event is pending.
+[0.2.0 corpus](https://github.com/pan-canon/pan-canon/tree/4f1ea1bfa40c9343c26e92764b37f62ce8b590e6/governance).
+
+The owner separately confirmed the continuity of the 0.2.0 rights scope
+for the reviewed 0.2.1 materials. Author acceptance concerns the exact
+reviewed Draft. Public integration requires its own authorisation.
 
 | Subject | Canonical file |
 | --- | --- |
 | Roles, powers, transition and ratification | [PROFILE.md](PROFILE.md) |
+| Initial ratification receipt | [adoption-candidate.json](adoption-candidate.json) |
+| Amendment text submitted for decision | [Repository-first proposal](proposals/repository-first-0.2.1.md) |
+| P11 approval and pending entry into force | [repository-first-0.2.1.json](amendments/repository-first-0.2.1.json) |
+| Continuity of rights clearance | [edition-0.2.1.json](rights/edition-0.2.1.json) |
 | Sources, normative language and selection | [SOURCES.json](SOURCES.json) |
 | Applicable acts and their status | [acts.json](acts.json) |
 | Publishing contracts | [PUBLISHING.md](legislation/PUBLISHING.md) |

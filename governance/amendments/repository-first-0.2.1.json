@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "cb-amend-repository-first-001",
+  "edition": "0.2.1",
+  "normativeLocale": "en",
+  "constitutionRevision": "7ee225ba60dbade07b4a9941b090e5597d02cd89",
+  "proposal": "governance/proposals/repository-first-0.2.1.md",
+  "actIds": [
+    "cb-profile-001",
+    "cb-act-publishing-001"
+  ],
+  "supersedes": {
+    "edition": "0.2.0",
+    "commit": "4f1ea1bfa40c9343c26e92764b37f62ce8b590e6",
+    "tree": "4b114bb80c144a56d1b9350eeed717ac50bb478a"
+  },
+  "decision": {
+    "ratifier": "Sam Starling",
+    "result": "approved",
+    "date": "2026-12-15",
+    "precision": "day",
+    "weight": 1,
+    "quorum": {
+      "present": 1,
+      "required": 1
+    },
+    "threshold": {
+      "inFavor": 1,
+      "required": 1
+    },
+    "scope": "all-proposed-provisions"
+  },
+  "decisionSource": "Owner instruction dated 2026-12-15, Canon Beruf 0.2.1 — Amendment Adoption and Acceptance Preparation, Decision I",
+  "entryIntoForce": {
+    "event": "integration-of-accepted-edition",
+    "edition": "0.2.1",
+    "ref": "refs/heads/main",
+    "status": "pending",
+    "observedCommit": null,
+    "observedAt": null
+  },
+  "pagesStatus": "suspended",
+  "rightsClearance": "governance/rights/edition-0.2.1.json",
+  "publicationAuthority": "separate",
+  "bindingNote": "The hashes bind the technical consolidation to the approved proposal and separate clearance. They do not record a vote time, entry into force or author acceptance.",
+  "fileSha256": {
+    "AGENTS.md": "8b910847982e550ff090dfe8cdb569ec181b4a250ba6bd9189d178daeb3420c8",
+    "LICENSE": "9194bf3593af55bf80180f7a851f2286cff96615fca85c1c135d68bda0a56112",
+    "LICENSE.md": "ed1aa2488147d91cbf1766c3f0eeebad381d228c230bcf1dad0a9e941eb4e38b",
+    "LICENSING-OVERRIDES.md": "3bcd51f827a8e24c696c85ff5da77be08ebe69c8d4f575badee910d8607d0131",
+    "RIGHTS.md": "9124887e32614cae4098fd61e5fafb2c8b02db9f793d8340c1c02d1b3ba83713",
+    "governance/LICENSE.md": "75e9df5a6cce42e57b5b22cbd2ac34567f8b5cbec2631d6a1f66a9b37e583933",
+    "governance/OVERRIDES.md": "1ca6613dd04705d50738965ee369cfe37bf5bd3bd8383ed804f70199cbd7f49e",
+    "governance/PROFILE.md": "c1a1503faa6faeb837650c0defbf32ff1607f3bf6be619e3d0eee4a06a497355",
+    "governance/README.md": "f2534b8c192c871deef6b76dabc0d1e6775b43a5511993159dbe92a6e99ebfd7",
+    "governance/SOURCES.json": "6aa60f6a26398ba455ec753bb6b507fc7b4b192adc62488f4540a088b719882b",
+    "governance/acts.json": "cb606313e2de0282e90939dfad3a203fc45b5150a6129d4043a2fe06ecda7d00",
+    "governance/adoption-candidate.json": "187ec1ab2373ca74b44330d45fc847a3ae2b7b02d6267c3364ca8e2b40aa7967",
+    "governance/legislation/PUBLISHING.md": "0def9ceb871d66bf22986221af7eb5d1e4582f9dbb2711ca5ed207099bfc0854",
+    "governance/proposals/repository-first-0.2.1.md": "8f53a870bb1cebf1f5af49551f9567123cec876d4bc0a4b6d2d46d169e9077ef",
+    "governance/rights/edition-0.2.1.json": "80829e3968dd5b34887467501bff72629bf07e6011bb21b5bd224da4f5214e3e",
+    "manifest/dependencies.json": "819983dc8af8852e11e255b55f7e4f45efc54b62b33baea30ede3330dfd1fa99",
+    "manifest/rule-checks.json": "7fc90a5facbc765f06ac8b0ce8c5644396e948174d9680cfd359ad9b6d2608b7",
+    "publication/manifest.json": "b6002af9533216490496fc0e69aabe206da00a19567208ca9501ef35e54ce21a"
+  }
+}

@@ -237,11 +237,14 @@ class ReleaseTests(unittest.TestCase):
             pdf.write_bytes(b"%PDF-1.5\nfixture")
             expected = hashlib.sha256(pdf.read_bytes()).hexdigest()
             row = {key: self.doc[key] for key in ("documentId", "documentVersion", "publicPath")}
-            index = {"documents": [{**row, "sha256": expected}], "inputs": self.inputs}
+            row["publicUrl"] = state.document_url(self.manifest, self.doc)
+            index = {"mode": "Release", **state.edition_metadata(self.manifest),
+                     "documents": [{**row, "sha256": expected}], "inputs": self.inputs}
             state.verified_pdfs(parent / "release", index, self.manifest, [self.doc])
             target = parent / "site"
             target.mkdir()
-            generate_site(target, self.manifest, [self.doc], index, {"acceptedAt": "2025-01-01T00:00:00Z"}, parent / "release")
+            preview = {**self.manifest, "siteUrl": self.manifest["pagesPreview"]["url"]}
+            generate_site(target, preview, [self.doc], index, {"acceptedAt": "2025-01-01T00:00:00Z"}, parent / "release")
             front = (target / "index.html").read_text(encoding="utf-8")
             for marker in ('lang="en"', 'rel="canonical"', 'og:image', 'twitter:card', 'name="keywords"',
                            '/pan-canon/en/beruf.pdf', 'download', 'application/pdf'):

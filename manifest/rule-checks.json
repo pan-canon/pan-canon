@@ -61,7 +61,7 @@
           "mechanism": "automated",
           "command": "python publication/tests/audit_pdf.py .beruf/draft",
           "fixtureIds": [],
-          "evidence": "Confirm Hel, title, author and the declared rights label in the raster."
+          "evidence": "Confirm the Hel artwork, title, author and rights label in the raster and inspect the GitHub profile annotation."
         },
         {
           "invariantId": "canonical-brand-review",
@@ -99,13 +99,13 @@
           "mechanism": "automated",
           "command": "python publication/tests/audit_pdf.py .beruf/draft",
           "fixtureIds": [],
-          "evidence": "Resolve internal destinations, verify printed contents against target pages and retain the four English evidence links."
+          "evidence": "Resolve internal destinations, verify printed contents and check four relative evidence links and their return links."
         },
         {
           "invariantId": "navigation-review",
           "mechanism": "human-review",
           "fixtureIds": [],
-          "evidence": "Review subject: Resolve internal destinations, external URLs and four English evidence links. Publisher acceptance is attributed separately."
+          "evidence": "Review the Draft annotations and expected GitHub Release PDF destinations. Publisher acceptance has its own record."
         }
       ]
     },
@@ -188,7 +188,7 @@
           "mechanism": "automated",
           "command": "python -m unittest discover -s publication/tests -v",
           "fixtureIds": [],
-          "evidence": "Refuse release for missing rights and missing or stale author acceptance."
+          "evidence": "Confirm P11 approval and covered rights separately from the exact manual author acceptance required for Release."
         },
         {
           "invariantId": "human-gates-review",
@@ -290,7 +290,7 @@
           "mechanism": "automated",
           "command": "python -m unittest discover -s publication/tests -v",
           "fixtureIds": [],
-          "evidence": "Simulate a blocked rename and preserve the previous and staged editions."
+          "evidence": "Simulate a blocked rename, retain build evidence and verify the repository metadata and archived Pages workflow."
         }
       ]
     },
@@ -303,7 +303,7 @@
           "mechanism": "automated",
           "command": ".\\publication\\scripts\\Test-Beruf.ps1 -Mode Governance",
           "fixtureIds": [],
-          "evidence": "Validate gitlinks, sources, P01–P18, ratification state, file hashes and rule coverage."
+          "evidence": "Validate the two gitlinks, P01–P18, immutable P10 record, P11 vote and consolidation hashes. Treat the entry-into-force event separately."
         },
         {
           "invariantId": "governance-review",
@@ -322,7 +322,7 @@
           "mechanism": "automated",
           "command": "python -m unittest discover -s publication/tests -v",
           "fixtureIds": [],
-          "evidence": "Validate Chronicle metadata, deterministic selection, managed README bytes and acceptance input invalidation."
+          "evidence": "Validate the four managed README regions, deterministic selections, exclusion of the GitHub header from the PDF and acceptance input invalidation."
         },
         {
           "invariantId": "public-snapshots-review",
@@ -341,7 +341,7 @@
           "mechanism": "automated",
           "command": "python -m unittest discover -s publication/tests -v",
           "fixtureIds": [],
-          "evidence": "Verify the public recommendation snapshot, independent documentary routes, media staging and closed-source exclusion."
+          "evidence": "Verify the recommendation snapshot, manifest-derived routes, continuity of cleared materials, media staging and closed-source exclusion."
         },
         {
           "invariantId": "documentary-routes-review",

@@ -1,13 +1,16 @@
 # Founding Profile of Canon Beruf
 
-Identifier `cb-profile-001`. Revision `0.2.0`. Status `ratified`.
+Identifier `cb-profile-001`. Revision `0.2.1`. Status `approved`.
+This consolidation incorporates amendment `cb-amend-repository-first-001`.
+Revision 0.2.0 remains in force until the accepted 0.2.1 edition is integrated
+into `main`. [P11 decision](amendments/repository-first-0.2.1.json).
 English is the normative language of this local profile. The exact universal
 basis is identified in the [source registry](SOURCES.json). The original
 universal normative text retains its declared upstream authority.
 
 ## P01. Identity and scope
 
-Canon Beruf encompasses the `pan-canon/pan-canon` repository, the BERUF professional model, its canonical sources, local preparation, build, rights control and acceptance mechanisms, and the static PDF publication at `https://pan-canon.github.io/pan-canon/`. Identifiers `CB-PUB-*` belong to the publication domain. C1 and C2 belong to the BERUF professional model.
+Canon Beruf encompasses the `pan-canon/pan-canon` repository, the BERUF professional model, its canonical sources, build, rights and acceptance mechanisms, and repository-first publication. The GitHub author profile identifies the publisher. The repository README and tracked, accepted PDFs provide the publication entry points. Identifiers `CB-PUB-*` belong to the publication domain. C1 and C2 belong to the BERUF professional model.
 
 ## P02. External order
 
@@ -19,7 +22,7 @@ Sam Starling defines the content of the professional model and the objectives of
 
 ## P04. Official corpus
 
-The recorded Git tree establishes the canonical state. The profile, source registry, acts registry and local legislation form the attested corpus. The universal basis is the Russian normative edition of the Constitution pinned in `.code-constitution`; English is the local normative language. The authored sections of the root README and SVG v0.1.7 express the content model. The Publication Chronicle and recommendation index are derived from public snapshots. Journal Markdown, TeX, PDF and site are derivatives, whose provenance is linked to the input tree, snapshots, manifest and exact pipeline revision.
+The recorded Git tree establishes the canonical state. The profile, source registry, acts registry and local legislation form the attested corpus. The universal basis is the Russian normative edition of the Constitution pinned in `.code-constitution`. English is the local normative language. The authored sections of the root README and SVG v0.1.7 express the content model. The manifest supplies the publication header and Documentary Evidence index and distinguishes the profile identity, repository and release ref. The Publication Chronicle and recommendation index derive from public snapshots. Journal Markdown, TeX, PDF and the optional site preview derive from the input tree, snapshots, manifest and exact pipeline revision. Accepted editions, their authority and evidence remain retrievable by immutable Git references.
 
 ## P05. Founding roles
 
@@ -31,7 +34,7 @@ One founding subject enacts acts within P01. The quorum and independent basis fo
 
 ## P07. Execution
 
-The maintainer manages sources, manifest and technical checks. The builder uses the pinned external builder and preserves logs. The author accepts a specific PDF through `Accept-Beruf.ps1` after review. The Pages operator initiates publication only with the owner's permission and valid evidence. Delegated access and powers end with completion or express revocation of the assignment.
+The maintainer manages sources, manifest and technical checks. The builder uses the pinned external builder and preserves logs. The author accepts the exact reviewed Draft through an interactive `Accept-Beruf.ps1` session. The owner separately authorises repository publication. GitHub Pages remains suspended until the owner separately authorises restoration. Delegated access and powers end with completion or express revocation of the assignment.
 
 ## P08. Dispute resolution
 
@@ -51,7 +54,7 @@ Any participant may submit a proposal with scope, evidence and a restoration sce
 
 ## P12. Protected provisions
 
-Sources remain traceable. Material owners retain their rights. Approved content remains linked to its accepted hash. Author `PASS`, founding ratification and publication permission each require the human decision specified for the operation. Publication, rights, the Pages address and changes to external sources require explicit authorisation from the corresponding owner.
+Sources remain traceable. Material owners retain their rights. Approved content remains linked to its accepted hash. Founding ratification, amendment approval, rights clearance, author `PASS` and publication permission each require their specified human decision. Entry into force follows the event recorded in the amendment. Publication, restoration of Pages and changes to external sources require explicit authorisation from the corresponding owner.
 
 ## P13. Resources and obligations
 
@@ -67,11 +70,11 @@ Sources, acts, dependencies, deviations and technical checks have distinct regis
 
 ## P16. Technical enforcement
 
-Local verification binds exact gitlinks, P01–P18, acts and verification subjects. Tests and visual review observe PDF properties. `Build-Beruf.ps1`, the manifest and manual acceptance bind rights and publication state. The Pages workflow reads a verified release and is initiated manually. The rule register describes each check and its limits. GitHub branch protection is established by a separate observation.
+Local verification binds the exact gitlinks, P01–P18, acts and verification subjects. Tests and visual review observe PDF properties. `Build-Beruf.ps1`, the manifest and manual acceptance bind rights and publication state. Release verification covers the PDF set and repository metadata. The optional site preview is built locally from a verified Release. The rule register describes each check and its limits. GitHub branch protection and entry into force are established by separate observations.
 
 ## P17. Transition and restoration
 
-The original transition state is the staged handoff tree `26cb3096d6982f6bf054d358bd003707fb58793c`. The candidate is delivered as a local corrective patch. Technical readiness requires application and reversal checks, compilation of five PDFs and local review of the edition on HELGA. Legal and normative acceptance require separate records. Earlier trees, rights and evidence retain their historical scope.
+The accepted 0.2.0 baseline is commit `4f1ea1bfa40c9343c26e92764b37f62ce8b590e6`. The 0.2.1 transition uses a local patch and reproducible application, reversal and build checks. The required local review on HELGA precedes interactive author acceptance. The amendment takes effect upon integration of the accepted edition into `main`. Record the integration evidence separately when observed. Earlier trees, rights and evidence retain their historical scope. A technical rollback before integration restores the earlier checkout without withdrawing the approval.
 
 ## P18. Unwritten order
 

@@ -15,7 +15,10 @@ import publication_state as state
 from projection import ReadmeParser, tree_lines, tree_markdown, tree_rows, tree_units, TREE_UNIT_ROWS
 
 
-FIXTURE = '''<h2 id="beruf-map">BERUF Map</h2>
+FIXTURE = '''<!-- BEGIN GENERATED: PUBLICATION HEADER -->
+<!-- END GENERATED: PUBLICATION HEADER -->
+
+<h2 id="beruf-map">BERUF Map</h2>
 <p align="center"><img src="map.svg"></p>
 
 <details>
@@ -53,17 +56,37 @@ TEST
 
 <h2 id="contents">Contents</h2>
 
+<a id="freelance"></a>
+<a id="fop-oksana-dubinetska"></a>
+<a id="ironcreed"></a>
+<h2 id="documentary-archive">Documentary Evidence</h2>
+
+<!-- BEGIN GENERATED: DOCUMENTARY EVIDENCE -->
+<!-- END GENERATED: DOCUMENTARY EVIDENCE -->
+
 <h3 id="evidence-example">Evidence</h3>
 
+<h3 id="professional-recommendations">Professional Recommendations &amp; References</h3>
+
+<!-- BEGIN GENERATED: PROFESSIONAL RECOMMENDATIONS -->
 <!-- canon-beruf:recommendations -->
+<!-- END GENERATED: PROFESSIONAL RECOMMENDATIONS -->
+
+<h2 id="publication-chronicle">Publication Chronicle</h2>
+
+<!-- BEGIN GENERATED: PUBLICATION CHRONICLE -->
+<!-- END GENERATED: PUBLICATION CHRONICLE -->
 '''
-MAIN = {"documentType": "main", "routeLocale": "en", "locale": "en", "documentId": "beruf", "documentVersion": "0.2.0"}
-EVIDENCE = {"documentType": "documentary-record", "routeLocale": "en", "locale": "ru", "documentId": "example", "documentVersion": "0.2.0", "indexAnchor": "evidence-example", "publicPath": "en/evidence/2017/example.pdf", "title": "Пример", "linkTitle": "Example — Project Record"}
-MAIN["publicPath"] = "en/beruf.pdf"
+MAIN = {"documentType": "main", "routeLocale": "en", "locale": "en", "documentId": "beruf",
+        "documentVersion": "0.2.1", "publicPath": "en/beruf.pdf"}
+EVIDENCE = {"documentType": "documentary-record", "routeLocale": "en", "locale": "ru", "documentId": "example",
+            "documentVersion": "0.2.1", "indexAnchor": "evidence-example", "publicPath": "en/evidence/2017/example.pdf",
+            "title": "Пример", "linkTitle": "Example — Project Record", "careerContextIds": [],
+            "publicationStatus": "ready-for-acceptance", "rightsStatus": "approved"}
 
 
 def project(draft=True):
-    return render.pdf_body(FIXTURE, MAIN, {"siteUrl": "https://pan-canon.github.io/pan-canon/"},
+    return render.pdf_body(FIXTURE, MAIN, {**state.load_manifest(), "map": "map.svg"},
                            {"recommendations": []}, [MAIN, EVIDENCE], "beruf-map.pdf", draft)
 
 
@@ -172,7 +195,7 @@ class ProjectionTests(unittest.TestCase):
         accepted = render.front_page(MAIN, brand, {"acceptedBy": "Example Reviewer", "acceptedAt": "2026-01-01"})
         self.assertIn("Manual acceptance", accepted)
         self.assertNotIn("ChatGPT", accepted)
-        self.assertIn("ChatGPT", render.front_page(EVIDENCE, brand, None))
+        self.assertIn("ChatGPT", render.front_page(EVIDENCE, state.load_manifest(), None))
 
     def test_evidence_link_label_is_english_in_both_modes(self):
         for draft in (True, False):
@@ -186,7 +209,7 @@ class ProjectionTests(unittest.TestCase):
         result = subprocess.run(["pandoc", "--from", "markdown", "--to", "latex"],
                                 input=project(), capture_output=True, encoding="utf-8", check=True)
         tex = result.stdout
-        self.assertEqual(tex.count(r"\begin{longtable}"), 1)
+        self.assertEqual(tex.count(r"\begin{longtable}"), 2)
         for key in ("stackset-support-web-v1", "stackset-qa-web-v1", "stackset-wordpress-web-v1"):
             self.assertIn(r"\label{" + key + "}", tex)
         self.assertIn(r"\begin{Shaded}", tex)
@@ -205,7 +228,7 @@ class ProjectionTests(unittest.TestCase):
                 (cwd / (doc["documentId"] + ".log")).write_text("Stable PDF destinations", encoding="utf-8")
                 return ""
             with patch.object(render, "execute", side_effect=compiled) as execute:
-                render.render_pdf(doc, manifest, {"recommendations": []}, [doc], None, pipeline,
+                render.render_pdf(doc, manifest, {"recommendations": []}, manifest["documents"], None, pipeline,
                                   working, output, "beruf-map.pdf")
             args = execute.call_args.args[0]
             issue = working / doc["documentId"]
@@ -238,7 +261,7 @@ class ProjectionTests(unittest.TestCase):
                 (cwd / (doc["documentId"] + ".pdf")).write_bytes(b"%PDF-1.5\nfixture")
 
             with patch.object(render, "execute", side_effect=compile_with_native_log) as execute:
-                render.render_pdf(doc, manifest, {"recommendations": []}, [doc], None, path,
+                render.render_pdf(doc, manifest, {"recommendations": []}, manifest["documents"], None, path,
                                   path, output, "beruf-map.pdf")
             first, second = execute.call_args_list
             self.assertEqual(first, second)
@@ -247,7 +270,8 @@ class ProjectionTests(unittest.TestCase):
 
     def test_readme_rules_removed_but_tree_and_page_breaks_preserved(self):
         sample = FIXTURE + "Heading\n\n---\n\n<pre>\nTREE\n---\n</pre>\n\n```text\n---\n```\n\n\\newpage\n"
-        projected = render.pdf_body(sample, MAIN, {"siteUrl": ""}, {"recommendations": []}, [], "map.pdf", True)
+        projected = render.pdf_body(sample, MAIN, {**state.load_manifest(), "map": "map.svg"},
+                                   {"recommendations": []}, [MAIN], "map.pdf", True)
         self.assertNotIn("Heading\n\n---", projected)
         self.assertIn("TREE\n---", projected)
         self.assertIn("```text\n---\n```", projected)
@@ -258,7 +282,7 @@ class ProjectionTests(unittest.TestCase):
         manifest = state.load_manifest()
         doc = manifest["documents"][1]
         with tempfile.TemporaryDirectory() as folder:
-            issue = render.prepare_article(doc, manifest, {"recommendations": []}, [doc], None,
+            issue = render.prepare_article(doc, manifest, {"recommendations": []}, manifest["documents"], None,
                                            Path(folder), "beruf-map.pdf")
             result = subprocess.run(["pandoc", "-f", "markdown", "-t", "json", "--metadata-file", "authors.yml", "article.md"],
                                     cwd=issue, capture_output=True, encoding="utf-8", check=True)
@@ -274,7 +298,7 @@ class ProjectionTests(unittest.TestCase):
             # Retain the original multilingual rendering path for future editions.
             russian = dict(doc, locale="ru")
             with tempfile.TemporaryDirectory() as other:
-                ru_issue = render.prepare_article(russian, manifest, {"recommendations": []}, [russian], None,
+                ru_issue = render.prepare_article(russian, manifest, {"recommendations": []}, manifest["documents"], None,
                                                   Path(other), "beruf-map.pdf")
                 self.assertIn(r"\selectlanguage{russian}", (ru_issue / "article.md").read_text(encoding="utf-8"))
 

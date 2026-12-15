@@ -74,3 +74,20 @@ A fresh native draft, interactive author PASS for its exact hashes,
 verified release build and separate owner permission for deployment remain
 required. No author PASS, release artefact or external publication is
 created by this decision.
+
+## Edition 0.2.1 — continuity of owner clearance
+
+On 2026-12-15 Sam Starling confirmed that the owner’s 0.2.0 publication
+clearance applies to the repository-first 0.2.1 edition within the same
+editorial and media scope. The available decision precision is one calendar
+day. The original restrictions, the separate rights regime for the Hel
+artwork and the limits on third-party materials continue to govern this
+edition.
+
+The covered materials retain the four documentary texts, the 13 historical
+images, the attributed contextual quotation and the approved Hel artwork
+and derivatives. The record grants no additional reproduction rights.
+Independent verification of third-party permissions remains outside this
+decision. The clearance qualifies the materials for author review. Manual
+acceptance and public integration require their own decisions.
+[Continuity record](governance/rights/edition-0.2.1.json).

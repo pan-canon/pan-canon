@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "inputs": {
-    "sourceSha256": "8e97817fb7a92560762a64f413bca448085581bb9308fed43513309a56683354",
+    "sourceSha256": "1fc240a2ea4d4254b4134bfebb032bb7163c6386810a5a7b4ba8b34f6cedc271",
     "imageSha256": {
       "assets/beruf-map-v.0.1.7.svg": "ca1c1f1f291523518cb5938292f4d3f1d39b0f40bbc161f418bf7e04b3df6069",
       "publication/branding/canon-beruf/hel.png": "573a1e1185c10936121e57c9c1cb96c982fa58983ddd91f757b51fe216688ccf",
@@ -37,31 +37,31 @@
   "documents": [
     {
       "documentId": "beruf",
-      "documentVersion": "0.2.0",
-      "reviewedDraftSha256": "22f435c9a6c8818ec2fd2503d21f8c3ff65292f51181a354fc00443f89cb25a6"
+      "documentVersion": "0.2.1",
+      "reviewedDraftSha256": "030d9108d03ec79f92ff1e79f09354b980595027e2af3749d1a42af2debf61f1"
     },
     {
       "documentId": "ucoz-ulearn",
-      "documentVersion": "0.2.0",
-      "reviewedDraftSha256": "e7c4689131a73dadfd07d64123f4cdaff866b69da042daa00609ab1936d4c831"
+      "documentVersion": "0.2.1",
+      "reviewedDraftSha256": "3b3371c606db27560f9cd2e034cc36da7f1c4244ae8861e7ea16c2c424c1a05c"
     },
     {
       "documentId": "scuba-space",
-      "documentVersion": "0.2.0",
-      "reviewedDraftSha256": "6d153eb1827b1b437abbee9ce56cd673edde0d2a769db2565ce15c30938ce6d3"
+      "documentVersion": "0.2.1",
+      "reviewedDraftSha256": "2551750d5a160d36291adb3a64e9f746aa6c5d8e7ee9842f6cbe6e40bb578e81"
     },
     {
       "documentId": "scuba-space-team-feedback",
-      "documentVersion": "0.2.0",
-      "reviewedDraftSha256": "9bee3122bc9ad4af74622551c0b6127560eca0f31c9d9d969dd77cc09651877b"
+      "documentVersion": "0.2.1",
+      "reviewedDraftSha256": "1a5acc515c955f34830bc06ea8fd96f1de1dd6c063f0ece8d785c7b10f05cdfe"
     },
     {
       "documentId": "glenbotal",
-      "documentVersion": "0.2.0",
-      "reviewedDraftSha256": "8bff6fe87a7a1ef41fb025b1f3e6bfae600b6418bb2069f4a9610330b3d9b2dc"
+      "documentVersion": "0.2.1",
+      "reviewedDraftSha256": "3dbaf8d19a22f493530eb466b34e3fb9cb6eae643f8a671cdb6cc76b1e7c255d"
     }
   ],
   "result": "PASS",
   "acceptedBy": "Sam Starling",
-  "acceptedAt": "2026-12-15T14:33:37+00:00"
+  "acceptedAt": "2026-12-15T17:36:52+00:00"
 }

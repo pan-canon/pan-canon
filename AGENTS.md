@@ -3,8 +3,9 @@
 Read `governance/PROFILE.md`, `governance/legislation/PUBLISHING.md`,
 `governance/OVERRIDES.md` and `publication/README.md` for the affected
 boundary. English is the local normative and working language. Preserve original quotations and historical source artifacts. The pinned Russian universal normative reference is
-`.code-constitution/locales/ru/CONSTITUTION_CODE.md`. Check
-`governance/adoption-candidate.json` before stating normative status.
+`.code-constitution/locales/ru/CONSTITUTION_CODE.md`. Check the P10 record
+and the P11 decision in `governance/README.md` before stating normative
+status. Preserve the distinction between approval and entry into force.
 
 Maintain a single professional model in the root README, active SVG and
 evidence sources. Preserve C1/C2, stable document paths and existing
@@ -14,7 +15,8 @@ tree indentation and clickable labels through breakable upstream code
 boxes.
 
 Maintain Publication Chronicle and the recommendation index through their
-approved snapshots. Draft build refreshes both marked README regions. Keep
+approved snapshots. Draft build refreshes all four marked README regions.
+The manifest supplies the publication header and documentary index. Keep
 closed source addresses, raw exports and private rights evidence outside the
 repository.
 

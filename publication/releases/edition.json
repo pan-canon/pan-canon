@@ -1,8 +1,13 @@
 {
   "schemaVersion": 1,
   "mode": "Release",
+  "editionVersion": "0.2.1",
+  "profileUrl": "https://github.com/pan-canon",
+  "repositoryUrl": "https://github.com/pan-canon/pan-canon",
+  "releaseRef": "main",
+  "baselineCommit": "4f1ea1bfa40c9343c26e92764b37f62ce8b590e6",
   "inputs": {
-    "sourceSha256": "8e97817fb7a92560762a64f413bca448085581bb9308fed43513309a56683354",
+    "sourceSha256": "1fc240a2ea4d4254b4134bfebb032bb7163c6386810a5a7b4ba8b34f6cedc271",
     "imageSha256": {
       "assets/beruf-map-v.0.1.7.svg": "ca1c1f1f291523518cb5938292f4d3f1d39b0f40bbc161f418bf7e04b3df6069",
       "publication/branding/canon-beruf/hel.png": "573a1e1185c10936121e57c9c1cb96c982fa58983ddd91f757b51fe216688ccf",
@@ -38,34 +43,39 @@
   "documents": [
     {
       "documentId": "beruf",
-      "documentVersion": "0.2.0",
+      "documentVersion": "0.2.1",
       "publicPath": "en/beruf.pdf",
-      "sha256": "a478d8b87d5617cfec8233856df1382361241c7c5529f83fd62e72a37f777c32"
+      "sha256": "fe49c666e992c26648a8d7bebf3d9242ae0ff6ff7f123fad18d7d87f446834ed",
+      "publicUrl": "https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/beruf.pdf"
     },
     {
       "documentId": "ucoz-ulearn",
-      "documentVersion": "0.2.0",
+      "documentVersion": "0.2.1",
       "publicPath": "en/evidence/2011/ucoz-ulearn.pdf",
-      "sha256": "cf7d1cd4a57321f12f2e3ef73eddce13ee4c7b4d5f636537f81e587306b24128"
+      "sha256": "333b5945b616d147f24e1c3d2ca6a1194c50c48d3b74d4fe6639773402f34448",
+      "publicUrl": "https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/evidence/2011/ucoz-ulearn.pdf"
     },
     {
       "documentId": "scuba-space",
-      "documentVersion": "0.2.0",
+      "documentVersion": "0.2.1",
       "publicPath": "en/evidence/2017/scuba-space.pdf",
-      "sha256": "acded056a4f7081ebf93c0f16e4b3c57476adeed457b0ddfd72b18f51d89fc94"
+      "sha256": "e70ce8be931c2a632a3c7afd0ae8fc3b0e9b0b758ad6a97b1a54a0455d5db0fe",
+      "publicUrl": "https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/evidence/2017/scuba-space.pdf"
     },
     {
       "documentId": "scuba-space-team-feedback",
-      "documentVersion": "0.2.0",
+      "documentVersion": "0.2.1",
       "publicPath": "en/evidence/2017/scuba-space-team-feedback.pdf",
-      "sha256": "8612ca6b8190819aeb626ffea730dd9ecd506e0e0a339913795e2fac8ad83be3"
+      "sha256": "96c67ccdff270e93ea50f8eea326d6c0ae85dc2cb2e6960e74880a8104214d9b",
+      "publicUrl": "https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/evidence/2017/scuba-space-team-feedback.pdf"
     },
     {
       "documentId": "glenbotal",
-      "documentVersion": "0.2.0",
+      "documentVersion": "0.2.1",
       "publicPath": "en/evidence/2019/glenbotal.pdf",
-      "sha256": "1853899f85749abf6933ff13df6658e01505f843a47c50ea9860ec1931ee7a5a"
+      "sha256": "a26d1454ce398806e94b45ae41f95ea4014083fc6ae5696d3f908f72d5ca9426",
+      "publicUrl": "https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/evidence/2019/glenbotal.pdf"
     }
   ],
-  "acceptanceSha256": "dec742e4420cfd874c91ac1ac23baec22cf81d4aef5c1ef8edd251261fcb457d"
+  "acceptanceSha256": "91f630e23060de3830f75bc84692371ffed01a4a117bbc7d188e0486699c6bdc"
 }

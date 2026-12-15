@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from publication_state import (
     ACCEPTANCES, APPROVED, ARTIFACT_INDEX, DRAFT, RELEASE, ROOT, PublicationError,
-    acceptance_payload, canonical, digest, edition_inputs, file_from, hash_file, load_acceptance,
+    acceptance_payload, canonical, digest, document_url, edition_inputs, edition_metadata, file_from, hash_file, load_acceptance,
     load_manifest, read_index, read_json, release_documents, replace_directory, utc_now,
     validate_public_text, verified_pdfs, write_json,
 )
@@ -55,6 +55,8 @@ def verify_sources(manifest):
     for doc in documents:
         source = file_from(ROOT, doc["source"]).read_text(encoding="utf-8-sig")
         validate_public_text(source, doc["source"])
+        if manifest["pagesPreview"]["url"].removesuffix("/") in source:
+            raise PublicationError(f"{doc['source']} links to the suspended Pages channel.")
         for image in doc.get("images", []):
             if not file_from(ROOT, image).is_file():
                 raise PublicationError(f"Missing documentary media for {doc['documentId']}.")
@@ -96,18 +98,21 @@ def build(args, manifest, snapshot, news):
         for doc in documents:
             output = file_from(stage, doc["publicPath"])
             render_pdf(doc, manifest, snapshot, documents, record, pipeline, tmp, output, map_image)
-            rows.append({
+            row = {
                 "documentId": doc["documentId"], "documentVersion": doc["documentVersion"],
                 "publicPath": doc["publicPath"], "sha256": hash_file(output),
-            })
+            }
+            if not draft:
+                row["publicUrl"] = document_url(manifest, doc)
+            rows.append(row)
         index = {
-            "schemaVersion": 1, "mode": args.mode, "inputs": current,
+            "schemaVersion": 1, "mode": args.mode, **edition_metadata(manifest), "inputs": current,
             "mapFormat": map_format, "toolVersions": versions, "documents": rows,
         }
         if record:
             index["acceptanceSha256"] = digest(record)
         verified_pdfs(stage, index, manifest, documents)
-        readme_projection(ROOT / "README.md", news, manifest["documents"], manifest["siteUrl"])
+        readme_projection(ROOT / "README.md", news, manifest)
         # In addition to input hashing, detect a change to the external checkout during compilation.
         find_pipeline(pipeline, manifest["pipeline"])
         write_json(stage / ARTIFACT_INDEX, index)
@@ -160,7 +165,8 @@ def verify(manifest, draft=False, site=False):
         with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
             stage = Path(tmp) / "site"
             stage.mkdir()
-            generate_site(stage, manifest, documents, index, agreement)
+            preview = {**manifest, "siteUrl": manifest["pagesPreview"]["url"]}
+            generate_site(stage, preview, documents, index, agreement)
             replace_directory(stage, target)
         print("Generated site/public for the verified release.")
     print(f"Verified the SHA-256 and manual acceptance of all {len(documents)} release PDFs.")
@@ -197,16 +203,15 @@ def main():
         manifest = load_manifest()
         if args.command != "recommendations" or args.mode == "Offline":
             snapshot = validate_approved(read_json(APPROVED), manifest["contextIds"])
-        if (args.command in {"review", "_record-acceptance"}
-            or (args.command == "build" and args.mode == "Release")
-            or (args.command == "verify" and not (args.sources or args.governance or args.draft))):
-            require_ratification(ROOT)
         if args.command in {"build", "review", "_record-acceptance", "verify"}:
             news = load_news(manifest)
             manifest["documents"] = recommendation_documents(manifest, snapshot)
+            if (args.command in {"review", "_record-acceptance"}
+                or (args.command == "build" and args.mode == "Release")
+                or (args.command == "verify" and not (args.sources or args.governance or args.draft))):
+                require_ratification(ROOT, manifest)
             verify_sources(manifest)
-            readme_projection(ROOT / "README.md", news, manifest["documents"], manifest["siteUrl"],
-                              update=args.command == "build")
+            readme_projection(ROOT / "README.md", news, manifest, update=args.command == "build")
         if args.command == "review":
             print(canonical(acceptance_review(manifest)).decode("utf-8"))
         elif args.command == "build":
@@ -220,7 +225,8 @@ def main():
                 print("Publication Chronicle snapshot and generated README are current.")
             elif args.governance:
                 checks = verify_governance(ROOT, manifest)
-                print(f"Verified both gitlinks, P01–P18 and {checks} publishing rules in the recorded local edition.")
+                print(f"Verified both gitlinks, P01–P18 and {checks} publishing rules.")
+                print("Verified the preserved P10 corpus, P11 approval and rights continuity. Entry into force is pending.")
             else:
                 verify(manifest, args.draft, args.site)
         elif args.mode == "Offline":

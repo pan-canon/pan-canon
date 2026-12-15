@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "cb-rights-continuity-0.2.1",
+  "edition": "0.2.1",
+  "decision": {
+    "owner": "Sam Starling",
+    "result": "approved",
+    "date": "2026-12-15",
+    "precision": "day",
+    "scope": "continuity-only",
+    "additionalReproductionRights": false,
+    "thirdPartyPermissionsIndependentlyVerified": false,
+    "publicationAuthority": "separate"
+  },
+  "decisionSource": "Owner instruction dated 2026-12-15, Canon Beruf 0.2.1 — Amendment Adoption and Acceptance Preparation, Decision II",
+  "basis": {
+    "edition": "0.2.0",
+    "commit": "4f1ea1bfa40c9343c26e92764b37f62ce8b590e6",
+    "path": "RIGHTS.md"
+  },
+  "documentIds": [
+    "beruf",
+    "ucoz-ulearn",
+    "scuba-space",
+    "scuba-space-team-feedback",
+    "glenbotal"
+  ],
+  "limitations": [
+    "The previously approved editorial and media scope carries over to this edition with its original restrictions.",
+    "The third-party quotation and third-party elements of the historical images retain their separate rights. They fall outside the project’s CC BY-SA grant.",
+    "The commissioned Hel artwork and its existing technical derivatives retain their separate rights regime.",
+    "Closed materials, private contact details, identifiable feedback and unpublished recommendation texts remain outside the approved edition.",
+    "The owner’s confirmation does not independently verify third-party permissions or grant additional reproduction rights."
+  ],
+  "quotation": {
+    "source": "README.md",
+    "anchor": "hel-symbol",
+    "sha256": "5c852d8e4ba14e3bdd267c08feca1f914066b3752f9576bd798ff92b359c929e"
+  },
+  "materialSha256": {
+    "assets/beruf-map-v.0.1.7.svg": "ca1c1f1f291523518cb5938292f4d3f1d39b0f40bbc161f418bf7e04b3df6069",
+    "publication/branding/canon-beruf/hel.png": "573a1e1185c10936121e57c9c1cb96c982fa58983ddd91f757b51fe216688ccf",
+    "publication/branding/canon-beruf/photo_2025-12-13_01-59-22.webp": "45ff5875423ec32881d892f030fc0f56a90cf2bd7a3a34134703a695f3a81064",
+    "publication/content/evidence/glenbotal.md": "981f6eb9ddbf9a70bf6583034122247a7f0ef06176ed81d9a646587cd459aa34",
+    "publication/content/evidence/media/glenbotal/full-experience.png": "df350dc443f80ea1620073a4e0db872943e53908a533ae96466cbb710898f78b",
+    "publication/content/evidence/media/glenbotal/homepage.png": "40970e86d8d3147952385c1b06b2219abe40ca5f50b93fffdf0d45de0bf23907",
+    "publication/content/evidence/media/glenbotal/how-it-works.png": "ab8ae4d7d5c04482df8d2ab12dcd14a4e88220403414056b45eba9f3cbaf4613",
+    "publication/content/evidence/media/glenbotal/newsletter.png": "4dd609f7904a5ff422c603830b4bc5ff8d39a56e4a782348845a7ff4cc2fe6ca",
+    "publication/content/evidence/media/glenbotal/previous-shares.png": "3b1f7bf9f2e8c9045d6270b426586eeb8a2d885151cecb129a73591457f1c0cd",
+    "publication/content/evidence/media/glenbotal/product.png": "0480631f654eb537028d91bf609a62503dc4e0753dd792f3bfbf0822f26347c5",
+    "publication/content/evidence/media/glenbotal/shop.png": "afcfe2ccda5aa4863dc780cdd0d94eac547bc6f00d30904290f4d2249659fb07",
+    "publication/content/evidence/media/glenbotal/what-you-get.png": "0374b4040bff9294c89de66a54b3404a109a5e75742446e6513354441cabd181",
+    "publication/content/evidence/media/scuba-space/club.png": "75e9d27a9f8d347c3b8c86d3fcc3828827fb121d6190675cbec29ef67782d0bd",
+    "publication/content/evidence/media/scuba-space/discover.png": "8169373ff8eb01fa81e2633dfdb6baf9b48fbf81bf2f8c55af550c07538ef271",
+    "publication/content/evidence/media/scuba-space/dive-shops.png": "ae36d8443e6b807c4b6fab3c5b06ced1e3444826ba8948e443b83ae448b17d37",
+    "publication/content/evidence/media/ucoz-ulearn/invitation.png": "d7b427b27627b6e2b208c47ed965d23c5ca83aa324739781e97dc79a6c0eb0d4",
+    "publication/content/evidence/media/ucoz-ulearn/newsletter-2016-01-11.png": "20d85aad9a04963e2075aaae13b656756f0ae95ba5ee14df2824964acc4afe89",
+    "publication/content/evidence/scuba-space-team-feedback.md": "7e0d79f6f12aa52b9753ea61ebb034cd3578b4f4af82c3faa08b18d6b059ee54",
+    "publication/content/evidence/scuba-space.md": "3b06012fde9576eac3ced4896ef4e6c89b06e41aefaddd04b36c1aca321ba098",
+    "publication/content/evidence/ucoz-ulearn.md": "9736e02a722df9b1899f2dcc2f93976e611950bfce0214ad7dc049a5a7fd1353",
+    "site/assets/favicon.ico": "4a4cbca4b19278a614c1c8799a6968c7f6cf5e7def29510dd4462adf8fb6d168",
+    "site/assets/social-card.png": "812bab399423e96e25d6434767d1ecd06d1a49cec1719f920eb682c17271b8d9"
+  }
+}

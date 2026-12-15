@@ -11,7 +11,7 @@ Use the CORTEX `control-plane/project-context-router.yaml` from its canonical re
 
 Only published posts with specific permalinks belong in the snapshot. Keep plans, draft text, internal comments, profile homepages, raw screenshots and private links in their source registers. A plan marked APPROVED still needs confirmation of publication.
 
-## Documentary archive and recommendations
+## Documentary Evidence and recommendations
 
 Use `publication/content/evidence/` for Markdown articles cleared for the intended review or release. `publication/manifest.json` supplies the YAML title, abstract, language, route, historical context and rights status. Add only verified public source links and list the cleared image files in the document's `images`. Use PDF, PNG or JPEG files for XeLaTeX media. Give archive records stable IDs and keep permission and source evidence in the private workspace. The compile step stages each image alongside its article.
 

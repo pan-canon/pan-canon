@@ -1,3 +1,11 @@
+<!-- BEGIN GENERATED: PUBLICATION HEADER -->
+# Canon Beruf
+
+[Sam Starling](https://github.com/pan-canon) — Professional History & Documentary Evidence
+
+**Edition 0.2.1 · English edition** · **[Download PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/beruf.pdf)**
+<!-- END GENERATED: PUBLICATION HEADER -->
+
 <h2 id="beruf-map">BERUF Map</h2>
 
 <p align="center">
@@ -336,7 +344,7 @@ the professional account.
 | 2015 | [Software Test Engineer](#role-2015-software-test) | [uKit](#ukit) |
 | 2015 | [Marriage](#role-2015-marriage) | [C1] [LEBENSBUND](#lebensbund) |
 | 2011 | [Technical Help Desk Specialist](#role-2011-help-desk) | [uCoz](#ucoz) |
-| Documentary archive | [Evidence and recommendations](#documentary-archive) | [Evidence methodology](#evidence-methodology) · [Professional recommendations](#professional-recommendations) |
+| Documentary evidence | [Evidence and recommendations](#documentary-archive) | [Evidence methodology](#evidence-methodology) · [Professional recommendations and references](#professional-recommendations) |
 | Selected work | [Selected Projects & Artifacts](#selected-work) | [Projects](#selected-projects); [artifacts](#selected-artifacts); [public records](#public-records) |
 | Participation | [Competitions & Collaborative Events](#external-participation) | [uCoz uHackathon](#record-uhackathon); [literary submission](#record-literary-submission) |
 | Technical reference | [Stack Model](#stack-model) | [STACKSET registry](#stackset-registry); [C++ runtime formalization](#stackset-cpp-status) |
@@ -1952,19 +1960,25 @@ uCOZ
 
 ---
 
-<h2 id="documentary-archive">Documentary Archive</h2>
+<h2 id="documentary-archive">Documentary Evidence</h2>
 
-| Career context | Documentary record |
-| --- | --- |
-| [uCoz](#ucoz) and [uKit](#ukit) | [uCoz / uLearn](#evidence-ucoz-ulearn) |
-| [Scuba Space](#scuba-space) and [independent activity](#russia-independent-work) | [Project record and historical team feedback](#evidence-scuba-space) |
-| [Glenbotal](#glenbotal) | [Project record](#evidence-glenbotal) |
-| [Freelance](#freelance), [FOP Oksana Dubinetska](#fop-oksana-dubinetska) and [IRONCREED](#ironcreed) | [Professional recommendations](#professional-recommendations) |
+<!-- BEGIN GENERATED: DOCUMENTARY EVIDENCE -->
+| Career context | Documentary record | PDF Edition |
+| ------------- | ----------------- | ------ |
+| **Professional & Project Records** |  |  |
+| [uCoz](#ucoz) · [uKit](#ukit) | [uCoz / uLearn — Professional Experience Record](#evidence-ucoz-ulearn) | [PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/evidence/2011/ucoz-ulearn.pdf) |
+| [Scuba Space](#scuba-space) | [Scuba Space — Project Record](#evidence-scuba-space) | [PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/evidence/2017/scuba-space.pdf) |
+| [Glenbotal](#glenbotal) | [Glenbotal — Project Record](#evidence-glenbotal) | [PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/evidence/2019/glenbotal.pdf) |
+| **Historical Feedback** |  |  |
+| [Scuba Space](#scuba-space) · [Independent activity](#russia-independent-work) | [Scuba Space — Historical Team Feedback](#evidence-scuba-space) | [PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/evidence/2017/scuba-space-team-feedback.pdf) |
+| **Professional Recommendations & References** |  |  |
+| [Freelance](#freelance) · [FOP Oksana Dubinetska](#fop-oksana-dubinetska) · [IRONCREED](#ironcreed) | [Recommendations and reference readiness](#professional-recommendations) | — |
+<!-- END GENERATED: DOCUMENTARY EVIDENCE -->
 
 <h3 id="evidence-ucoz-ulearn">uCoz / uLearn</h3>
 
-The archive records the distinction between historical project material and a
-former colleague's consent to act as a reference when contacted. That consent
+The record distinguishes historical project material from a former colleague's
+consent to act as a reference when contacted. That consent
 covers direct confirmation in the circumstances agreed with the colleague.
 
 <h3 id="evidence-scuba-space">Scuba Space</h3>
@@ -1980,7 +1994,7 @@ The project record connects the active trade name and publicly documented
 business to the work described by the author. The record describes the
 November 2019–August 2021 engagement and its scope as author-supplied.
 
-<h3 id="professional-recommendations">Professional Recommendations</h3>
+<h3 id="professional-recommendations">Professional Recommendations &amp; References</h3>
 
 Professional recommendations use Evidence links to the work they concern.
 The acknowledgement identifies the original recipient, the contributor whose
@@ -1989,6 +2003,9 @@ text is reproduced in its original language when included in an edition.
 A translation is a separately identified editorial contribution.
 
 [Recommendations on Sam Starling’s LinkedIn profile](https://www.linkedin.com/in/pan-canon/details/recommendations/).
+
+The [uCoz / uLearn record](#evidence-ucoz-ulearn) documents reference readiness
+and the scope of consent for direct confirmation of experience.
 
 <!-- BEGIN GENERATED: PROFESSIONAL RECOMMENDATIONS -->
 <!-- canon-beruf:recommendations -->
@@ -2003,7 +2020,6 @@ A historical fact, an author's statement, a technical verification result and a
 third-party recommendation each retain their own evidentiary scope. Permission
 to publish and acceptance of the assembled edition are separate decisions.
 
-Documents cleared for publication are linked from the PDF edition.
 
 ---
 

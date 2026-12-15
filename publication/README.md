@@ -1,8 +1,9 @@
 # Canon Beruf
 
 Canon Beruf publishes BERUF as a versioned PDF edition. The root [README](../README.md)
-and its SVG remain the canonical content for the English edition. The Chronicle
-and recommendation index are generated from the approved snapshots. The PDF
+and its SVG remain the canonical content for the English edition. The publication
+header and Documentary Evidence index use the manifest. The Chronicle and
+recommendation index use the approved snapshots. The PDF
 projection expands the disclosure sections, keeps internal links and adds a PDF
 contents page, bookmarks and a landscape vector map. The Mermaid
 text source stays exclusively in the GitHub README; the PDF contains the SVG map.
@@ -52,7 +53,7 @@ Mermaid stays on GitHub. Evidence documents retain the AI preparation notice.
 The main PDF records the acceptance status.
 
 `Build-Beruf.ps1` validates the offline Chronicle and recommendation snapshots,
-updates the two marked README blocks, and records the resulting input hashes.
+updates the four marked README blocks, and records the resulting input hashes.
 The authored sections retain their original bytes. `Test-Beruf.ps1 -Mode Sources`
 detects a stale projection. A snapshot change requires a fresh review. See the
 [synchronization procedure](SYNCHRONIZATION.md).
@@ -77,9 +78,10 @@ discovery is unavailable.
 ```
 
 Open `.beruf/draft/en/beruf.pdf`. The documentary records and any approved
-personal recommendations are linked from the main draft. The README uses
-their stable Pages paths, which become available after the verified release
-is deployed. Drafts show **DRAFT / NOT ACCEPTED**. If vector export is
+personal recommendations are linked from the main draft. The draft document links
+are relative to the local edition. The README opens committed PDFs in the GitHub
+viewer. Until a new release is approved and integrated, those paths show the
+currently committed edition. Drafts show **DRAFT / NOT ACCEPTED**. If vector export is
 incompatible with the local Inkscape installation, rebuild with `-RasterMap`
 and inspect the 3,630-pixel-wide projection. The selected map format is part
 of the acceptance record.
@@ -132,7 +134,9 @@ and `publicationStatus: "ready-for-acceptance"`. Leave any item awaiting
 publication consent in `pending-publication-approval`. The main edition includes
 direct release links to the cleared documents for its locale. Add permitted
 source images by listing their repository-relative paths in the document's
-`images` array and linking them from its Markdown.
+`images` array and linking them from its Markdown. The approved 0.2.1
+continuity record limits this edition to the already cleared materials.
+A change to their scope requires its own clearance.
 
 Generate a new draft after any source, permission or selection change. Review
 the documents listed by the acceptance script and type the exact word `PASS`
@@ -142,22 +146,54 @@ in the interactive PowerShell session once the review is complete.
 .\publication\scripts\Accept-Beruf.ps1
 .\publication\scripts\Build-Beruf.ps1 -Mode Release -PipelinePath 'D:\Persons\Sam\Projects\prod\Gamedev\Zhovten Games\zg-journal-template'
 .\publication\scripts\Test-Beruf.ps1 -Mode Release
-.\publication\scripts\Test-Beruf.ps1 -Mode Site
 ```
 
 The acceptance record binds document IDs and versions, reviewed draft SHA-256
-values, substantive sources, images, the Chronicle and recommendation snapshots, the
-pipeline commit, map format, tool versions and acceptance time. Text hashes
+values, substantive sources, images, the Chronicle and recommendation snapshots,
+the amendment and rights clearance records, the pipeline commit, map format,
+tool versions and acceptance time. Text hashes
 normalize line endings so the same revision can be verified on Windows and in
 CI. Final PDF SHA-256 values are separate from the acceptance record and are
-written to `publication/releases/edition.json`.
+written to `publication/releases/edition.json`. The release index also records
+the author profile, repository, release ref, version and resolved PDF viewer
+URL for each accepted document.
 
-The manually triggered workflow on `main` requires the verified release PDFs,
-their index, and `publication/overrides/acceptance/records.json` in the checkout.
-It creates the viewer and deploys the verified projection when GitHub Pages has
-been configured to use GitHub Actions. The preview files in `site/public` and all
-drafts remain local. The stable base is `/pan-canon/`. Only editions present in
-a verified release produce language routes and alternate metadata.
+## Repository publication
+
+The manifest distinguishes the GitHub author profile, repository and release ref.
+The profile identifies the author on the PDF cover and in the README header.
+Current PDF viewer URLs resolve from the repository and `main` to
+`publication/releases/<publicPath>`. The README-only download header is omitted
+from the PDF. Documentary Evidence appears in both formats with a single link
+per document.
+
+Commit the verified Release PDFs, their index and the corresponding acceptance
+record together only after explicit owner authorisation. The Git tree for an
+accepted edition retains its files, source and acceptance evidence. Use a commit
+SHA instead of `main` when citing a particular accepted edition. [Accepted 0.2.0 PDF](https://github.com/pan-canon/pan-canon/blob/4f1ea1bfa40c9343c26e92764b37f62ce8b590e6/publication/releases/en/beruf.pdf) · [Acceptance record](https://github.com/pan-canon/pan-canon/blob/4f1ea1bfa40c9343c26e92764b37f62ce8b590e6/publication/overrides/acceptance/records.json).
+
+Sam Starling approved the amendment and confirmed continuity of the rights
+clearance on 2026-12-15. Entry into force occurs when the accepted 0.2.1
+edition is integrated into `main`. The integration event is pending. Interactive
+author acceptance and subsequent local Release generation prepare that
+transition. Public integration requires separate owner authorisation.
+[P11 approval](../governance/amendments/repository-first-0.2.1.json) · [Rights clearance](../RIGHTS.md#edition-021--continuity-of-owner-clearance).
+
+## Suspended GitHub Pages channel
+
+The Pages workflow is filed under `publication/suspended-pages/`. Repository-first
+publication uses the committed PDFs directly. The generator can create
+`site/public` as an optional local preview from a verified Release.
+
+```powershell
+.\publication\scripts\Test-Beruf.ps1 -Mode Site
+```
+
+For an owner-approved reactivation, set the manifest’s `pagesPreview.status` to
+`active`, restore the workflow to `.github/workflows/` and verify it in the
+authorised branch. Regenerate and verify an accepted Release for the changed
+inputs. After approval to deploy, select GitHub Actions as the Pages source and
+dispatch the restored workflow on `main`. [Configuring a Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ## Verification
 
@@ -165,7 +201,8 @@ a verified release produce language routes and alternate metadata.
 python -X utf8 -m unittest discover -s publication/tests -v
 ```
 
-Review the generated PDFs and site artifacts against their manifest and source
-revision. Upstream font dependencies and the visual check belong to the
-XeLaTeX build. The unpublished rights statuses and missing manual acceptance
-are tested independently of the renderer.
+Review all five PDFs, including the local documentary links and return links,
+against their manifest and source revision. Run `publication/tests/audit_pdf.py`
+with the actual Draft directory and PyMuPDF. Review the optional preview only
+when it is part of the authorised delivery. The XeLaTeX run establishes visual
+and font compatibility. Rights and manual acceptance checks run separately.
