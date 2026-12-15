@@ -333,7 +333,7 @@ def recommendation_documents(manifest, snapshot):
     return result
 
 
-def recommendation_article(doc, row):
+def recommendation_article(doc, row, repository_url):
     names = f"Author — {inline(row['author'])}\n\nOriginal recipient — {inline(row['recipient'])}"
     provenance = ", ".join(inline(row[key]) for key in ("authorRole", "authorOrganization") if row.get(key))
     if provenance:
@@ -343,7 +343,7 @@ def recommendation_article(doc, row):
     if doc["publicSource"]:
         source += f"\n\n[LinkedIn source]({doc['publicSource']})"
     projects = ", ".join(f"`{item}`" for item in row["projectIds"])
-    contexts = ", ".join(f"[`{item}`](https://github.com/pan-canon/pan-canon#{item})" for item in row["careerContextIds"])
+    contexts = ", ".join(f"[`{item}`]({repository_url}#{item})" for item in row["careerContextIds"])
     work = f"{inline(row['periodNote'])}\n\n{inline(row['projectContribution'])}"
     if row.get("relationshipStart"):
         work += f"\n\nFirst documented collaboration — {row['relationshipStart']}."

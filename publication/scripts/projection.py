@@ -4,7 +4,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from html import unescape
 from html.parser import HTMLParser
-import posixpath
 import re
 
 from publication_state import PublicationError
@@ -329,13 +328,7 @@ def project_tables(markdown):
     return "\n".join(output)
 
 
-def publish_readme(root, mermaid_disclosure, manifest, doc, related, map_image, draft, recommendations):
-    evidence = {}
-    for item in related:
-        url = (posixpath.relpath(item["publicPath"], start=posixpath.dirname(doc["publicPath"])) if draft
-               else manifest["siteUrl"] + item["publicPath"])
-        evidence.setdefault(item["indexAnchor"], []).append("- " + markdown_link(item.get("linkTitle", item["title"]), url))
-
+def publish_readme(root, mermaid_disclosure, manifest, map_image):
     def render(node):
         if isinstance(node, str):
             # The class supplies its own heading rules. This operates on prose
@@ -354,7 +347,7 @@ def publish_readme(root, mermaid_disclosure, manifest, doc, related, map_image, 
         if node.tag == "fence":
             return "".join(node.children)
         if node.tag == "comment":
-            return recommendations if node.attrs["text"] == RECOMMENDATIONS else ""
+            return ""
         if node.tag in HEADINGS:
             anchor_id = node.attrs["id"]
             title = "Context Index" if anchor_id == "contents" else plain_text(node)
@@ -377,13 +370,4 @@ def publish_readme(root, mermaid_disclosure, manifest, doc, related, map_image, 
             return "**" + contents + "**"
         return "\n\n" + contents + "\n\n"
 
-    output, pending_links = [], []
-    for child in root.children:
-        if isinstance(child, Element) and child.tag in HEADINGS:
-            output.extend(pending_links)
-            pending_links = ["\n\n" + link + "\n" for link in evidence.pop(child.attrs["id"], [])]
-        output.append(render(child))
-    output.extend(pending_links)
-    if evidence:
-        raise PublicationError("Documentary evidence must attach to a top-level README heading.")
-    return project_tables("".join(output))
+    return project_tables("".join(render(child) for child in root.children))

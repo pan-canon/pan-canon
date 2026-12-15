@@ -11,12 +11,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import chronicle
 from managed_readme import (
-    CHRONICLE, RECOMMENDATIONS, RECOMMENDATION_MARKER, project_readme, readme_projection, replace_region,
+    CHRONICLE, EVIDENCE, HEADER, RECOMMENDATIONS, RECOMMENDATION_MARKER,
+    project_readme, readme_projection, replace_region,
 )
 import publication_state as state
 from projection import TreeLine, related_boundaries
 from recommendations import recommendation_documents
-from render import pdf_body, prepare_article
+from render import edition_line, pdf_body, prepare_article
 
 
 def confirmed(number):
@@ -30,6 +31,9 @@ def confirmed(number):
 
 
 EMPTY_README = (
+    '<!-- BEGIN GENERATED: PUBLICATION HEADER -->\n<!-- END GENERATED: PUBLICATION HEADER -->\n\n'
+    '<h2 id="documentary-archive">Documentary Evidence</h2>\n\n'
+    '<!-- BEGIN GENERATED: DOCUMENTARY EVIDENCE -->\n<!-- END GENERATED: DOCUMENTARY EVIDENCE -->\n\n'
     '<h3 id="professional-recommendations">Professional Recommendations</h3>\n\n'
     'Author paragraph.\n\n<!-- BEGIN GENERATED: PROFESSIONAL RECOMMENDATIONS -->\n'
     f'{RECOMMENDATION_MARKER}\n<!-- END GENERATED: PROFESSIONAL RECOMMENDATIONS -->\n\n'
@@ -81,20 +85,22 @@ class ChronicleTests(unittest.TestCase):
             chronicle.validate_news(news, ["ironcreed"])
 
     def test_projection_preserves_crlf_and_author_text_and_is_idempotent(self):
-        site = "https://pan-canon.github.io/pan-canon/"
+        manifest = state.load_manifest()
         staged = EMPTY_README.replace("\n", "\r\n")
         news = {"schemaVersion": 1, "entries": [confirmed(1)]}
         with TemporaryDirectory() as dest:
             readme = Path(dest) / "README.md"
             readme.write_bytes(staged.encode())
             with self.assertRaisesRegex(state.PublicationError, "README is stale"):
-                readme_projection(readme, news, [], site)
-            readme_projection(readme, news, [], site, update=True)
+                readme_projection(readme, news, manifest)
+            readme_projection(readme, news, manifest, update=True)
             after = readme.read_bytes()
-            new_line = next(chronicle.chronicle_lines(news)).encode() + b"\r\n"
-            self.assertEqual(after.replace(new_line, b""), staged.encode())
+            cleared = after.decode()
+            for name in (HEADER, EVIDENCE, CHRONICLE):
+                cleared = replace_region(cleared, name, ())
+            self.assertEqual(cleared, staged)
             self.assertEqual(readme.stat().st_size, len(after))
-            readme_projection(readme, news, [], site, update=True)
+            readme_projection(readme, news, manifest, update=True)
             self.assertEqual(readme.read_bytes(), after)
         authorial = staged.replace("<!-- END GENERATED: " + CHRONICLE, "Keep this text.\r\n<!-- END GENERATED: " + CHRONICLE)
         with self.assertRaisesRegex(state.PublicationError, "unrecognized authorial text"):
@@ -106,7 +112,7 @@ class ChronicleTests(unittest.TestCase):
         manifest = state.load_manifest()
         source = (state.ROOT / "README.md").read_text(encoding="utf-8")
         news = chronicle.load_news(manifest)
-        self.assertEqual(project_readme(source, news, manifest["documents"], manifest["siteUrl"]), source)
+        self.assertEqual(project_readme(source, news, manifest), source)
         body = pdf_body(source, manifest["documents"][0], manifest, {"recommendations": []}, manifest["documents"], "map.pdf", True)
         lines = list(chronicle.chronicle_lines(news))
         self.assertEqual([line for line in source.splitlines() if line in lines], lines)
@@ -119,11 +125,12 @@ class ChronicleTests(unittest.TestCase):
         self.assertIn("```mermaid", source)
         self.assertNotIn("```mermaid", body)
 
-    def test_news_or_approved_snapshot_change_invalidates_the_reviewed_inputs(self):
+    def test_snapshot_manifest_or_owner_decision_invalidates_the_reviewed_inputs(self):
         manifest = state.load_manifest()
         original = state.edition_inputs(manifest)
         same_hash = state.hash_text
-        for change in (state.NEWS, state.APPROVED):
+        decisions = [state.ROOT / name for name in manifest["governance"].values()]
+        for change in (state.NEWS, state.APPROVED, state.MANIFEST, *decisions):
             with patch.object(state, "hash_text", side_effect=lambda path: "9" * 64 if path == change else same_hash(path)):
                 updated = state.edition_inputs(manifest)
             self.assertNotEqual(original, updated)
@@ -150,11 +157,14 @@ class DocumentaryProjectionTests(unittest.TestCase):
         self.assertEqual(doc["publicPath"], "en/evidence/2024/fixture-recommendation.pdf")
         self.assertIsNone(doc["publicSource"])
         source = (state.ROOT / "README.md").read_text(encoding="utf-8")
-        readme = project_readme(source, chronicle.load_news(manifest), documents, manifest["siteUrl"])
+        readme = project_readme(source, chronicle.load_news(manifest), {**manifest, "documents": documents})
         body = pdf_body(readme, documents[0], manifest, snapshot, documents, "map.pdf", True)
+        release_projection = pdf_body(readme, documents[0], manifest, snapshot, documents, "map.pdf", False)
         original = pdf_body("", doc, manifest, snapshot, documents, "map.pdf", True)
-        self.assertIn(manifest["siteUrl"] + doc["publicPath"], readme)
-        self.assertIn("](" + doc["publicPath"].removeprefix("en/") + ")", body)
+        self.assertEqual(readme.count(state.document_url(manifest, doc)), 1)
+        self.assertEqual(body.count("](" + doc["publicPath"].removeprefix("en/") + ")"), 1)
+        self.assertEqual(release_projection.count(state.document_url(manifest, doc)), 1)
+        self.assertIn("(../../beruf.pdf)", edition_line(doc, manifest, True))
         self.assertIn("Original recipient — Fixture Recipient", original)
         self.assertIn("Fixture original text.", original)
         self.assertIn("https://github.com/pan-canon/pan-canon#ironcreed", original)

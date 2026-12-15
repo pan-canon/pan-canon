@@ -1,4 +1,5 @@
 """Regression checks for the correction and the staged governance contract."""
+from copy import deepcopy
 import os
 from pathlib import Path
 import re
@@ -10,9 +11,9 @@ from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from governance import check_candidate
+import governance
 from projection import ReadmeParser, parse_readme
-from publication_state import ROOT, PublicationError, read_json, replace_directory
+from publication_state import ROOT, PublicationError, load_manifest, read_json, replace_directory
 
 
 class RevisionTests(unittest.TestCase):
@@ -52,16 +53,19 @@ class RevisionTests(unittest.TestCase):
             self.assertTrue(staged.is_dir())
 
     def test_governance_record_is_ratified_and_bound_to_content(self):
+        manifest = load_manifest()
         sources = read_json(ROOT / "governance/SOURCES.json")
-        check_candidate(ROOT, sources)
-        self.assertEqual(read_json(ROOT / "governance/adoption-candidate.json")["status"], "ratified")
-        with patch("governance.hash_text", return_value="0" * 64):
-            with self.assertRaisesRegex(PublicationError, "Candidate text changed"):
-                check_candidate(ROOT, sources)
+        foundation = governance.check_candidate(ROOT, sources, manifest["baselineCommit"])
+        self.assertEqual(foundation["status"], "ratified")
+        governance.check_amendment(ROOT, manifest, foundation)
+        hash_source = governance.hash_text
+        act = ROOT / "governance/legislation/PUBLISHING.md"
+        with patch.object(governance, "hash_text", side_effect=lambda p: "0" * 64 if p == act else hash_source(p)):
+            with self.assertRaisesRegex(PublicationError, "Governance text changed"):
+                governance.check_amendment(ROOT, manifest, foundation)
 
     def test_ratification_rejects_fabricated_receipt_and_pending_status(self):
-        from copy import deepcopy
-        import governance
+        manifest = load_manifest()
         sources = read_json(ROOT / "governance/SOURCES.json")
         real = governance.read_json
         path = ROOT / "governance/adoption-candidate.json"
@@ -71,12 +75,62 @@ class RevisionTests(unittest.TestCase):
             invalid["ratification"].update(change)
             with patch("governance.read_json", side_effect=lambda p: invalid if p == path else real(p)):
                 with self.assertRaises(PublicationError):
-                    governance.check_candidate(ROOT, sources)
+                    governance.check_candidate(ROOT, sources, manifest["baselineCommit"])
         invalid = deepcopy(record)
         invalid["status"] = "draft"
         with patch("governance.read_json", side_effect=lambda p: invalid if p == path else real(p)):
             with self.assertRaises(PublicationError):
-                governance.require_ratification(ROOT)
+                governance.require_ratification(ROOT, manifest)
+
+    def test_p11_rejects_a_fabricated_time_or_incomplete_vote(self):
+        manifest = load_manifest()
+        record_path = ROOT / manifest["governance"]["amendment"]
+        read_record = governance.read_json
+        for changes in ({"date": "2026-12-15T00:00:00Z"}, {"weight": 0}, {"threshold": {"inFavor": 0, "required": 1}}):
+            with self.subTest(changes=changes):
+                record = read_record(record_path)
+                record["decision"].update(changes)
+                with patch.object(governance, "read_json", side_effect=lambda p: record if p == record_path else read_record(p)):
+                    with self.assertRaises(PublicationError):
+                        governance.require_ratification(ROOT, manifest)
+
+    def test_p11_rejects_a_substituted_or_premature_effective_event(self):
+        manifest = load_manifest()
+        record_path = ROOT / manifest["governance"]["amendment"]
+        read_record = governance.read_json
+        for changes in ({"ref": "refs/heads/review"}, {"status": "observed", "observedCommit": manifest["baselineCommit"]}):
+            with self.subTest(changes=changes):
+                record = read_record(record_path)
+                record["entryIntoForce"].update(changes)
+                with patch.object(governance, "read_json", side_effect=lambda p: record if p == record_path else read_record(p)):
+                    with self.assertRaisesRegex(PublicationError, "records no observed entry into force"):
+                        governance.require_ratification(ROOT, manifest)
+
+    def test_continuity_rejects_expanded_rights_and_changed_material(self):
+        manifest = load_manifest()
+        amendment = read_json(ROOT / manifest["governance"]["amendment"])
+        foundation = read_json(ROOT / governance.FOUNDATION)
+        rights_path = ROOT / manifest["governance"]["rightsClearance"]
+        read_record = governance.read_json
+        for key in ("additionalReproductionRights", "thirdPartyPermissionsIndependentlyVerified"):
+            with self.subTest(key=key):
+                record = read_record(rights_path)
+                record["decision"][key] = True
+                with patch.object(governance, "read_json", return_value=record):
+                    with self.assertRaisesRegex(PublicationError, "preserve the 0.2.0 scope"):
+                        governance.check_rights(ROOT, manifest, foundation, amendment["supersedes"])
+        changed = deepcopy(manifest)
+        changed["documents"][1]["images"].pop()
+        with self.assertRaisesRegex(PublicationError, "documentary scope differs"):
+            governance.check_rights(ROOT, changed, foundation, amendment["supersedes"])
+        extended = deepcopy(manifest)
+        extended["documents"].append({**extended["documents"][1], "documentId": "additional-record"})
+        with self.assertRaisesRegex(PublicationError, "documentary scope differs"):
+            governance.require_ratification(ROOT, extended)
+        quote = read_record(rights_path)["quotation"]["sha256"]
+        with patch.object(governance, "quotation_sha256", side_effect=(quote, "0" * 64)):
+            with self.assertRaisesRegex(PublicationError, "attributed Hel quotation differs"):
+                governance.check_rights(ROOT, manifest, foundation, amendment["supersedes"])
 
     def test_unsupported_markup_and_nested_mermaid_fail_closed(self):
         with self.assertRaisesRegex(PublicationError, "Mismatched"):

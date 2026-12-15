@@ -13,7 +13,7 @@
       "ru": ".code-constitution/locales/ru/CONSTITUTION_CODE.md",
       "uk": ".code-constitution/locales/uk/CONSTITUTION_CODE.md"
     },
-    "selection": "Pinned Russian universal normative corpus. English is the local normative language; the upstream English text is a reference translation. Upstream repository-specific DEVELOPMENT and portable INTERFACE drafts remain study references. Local enactment follows P10."
+    "selection": "Pinned Russian universal normative corpus. English is the local normative language. The upstream English text is a reference translation. Upstream repository-specific DEVELOPMENT and portable INTERFACE drafts remain study references. P10 governs founding ratification and P11 governs amendments."
   },
   "licensingPolicy": {
     "repository": "https://github.com/FOP-Oksana-Dubinetska/repository-licensing-policy.git",

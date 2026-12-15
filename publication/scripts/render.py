@@ -9,11 +9,8 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-from managed_readme import (
-    CHRONICLE, RECOMMENDATIONS, RECOMMENDATION_MARKER, opening, project_journal_chronicle,
-    recommendation_lines, replace_region,
-)
-from publication_state import ROOT, PublicationError, file_from, tool_environment, validate_public_text
+from managed_readme import LANGUAGES, project_journal_readme
+from publication_state import ROOT, PublicationError, document_url, file_from, tool_environment, validate_public_text
 from projection import parse_readme, publish_readme
 from recommendations import recommendation_article
 
@@ -112,21 +109,17 @@ def validate_readme(source, evidence_anchors=()):
 
 
 def pdf_body(source, doc, manifest, snapshot, documents, map_image, draft):
+    if doc["documentType"] == "main":
+        source = project_journal_readme(source, manifest, doc, documents, draft)
+        related = [item["indexAnchor"] for item in documents
+                   if item["routeLocale"] == doc["routeLocale"] and item["documentType"] != "main"]
+        root, _, mermaid = parse_readme(source, related)
+        return publish_readme(root, mermaid, manifest, map_image)
+
     if doc["documentType"] == "personal-recommendation":
         row = next(item for item in snapshot["recommendations"] if item["reviewId"] == doc["documentId"])
-        return recommendation_article(doc, row)
-    if doc["documentType"] != "main":
-        return source
-    same_route = [item for item in documents if item["routeLocale"] == doc["routeLocale"]]
-    related = [item for item in same_route if item["documentType"] not in {"main", "personal-recommendation"}]
-    if opening(RECOMMENDATIONS) in source:
-        source = replace_region(source, RECOMMENDATIONS, (RECOMMENDATION_MARKER,))
-    if opening(CHRONICLE) in source:
-        source = project_journal_chronicle(source)
-    root, _, mermaid = parse_readme(source, [item["indexAnchor"] for item in related])
-    lines = recommendation_lines(same_route, manifest["siteUrl"], doc["publicPath"] if draft else None)
-    index = "\n\n" + "\n".join(lines) + "\n\n"
-    return publish_readme(root, mermaid, manifest, doc, related, map_image, draft, index)
+        return recommendation_article(doc, row, manifest["repositoryUrl"])
+    return source
 
 
 def render_map(manifest, working, map_format):
@@ -137,6 +130,16 @@ def render_map(manifest, working, map_format):
     if not mapped.is_file() or mapped.stat().st_size == 0:
         raise PublicationError("Inkscape did not write the BERUF map.")
     return filename
+
+
+def edition_line(doc, manifest, draft):
+    line = f"`{doc['documentId']} · {doc['documentVersion']}`"
+    if doc["documentType"] != "main":
+        main = next(item for item in manifest["documents"]
+                    if item["documentType"] == "main" and item["routeLocale"] == doc["routeLocale"])
+        url = document_url(manifest, main, draft_from=doc if draft else None)
+        line += f" · [BERUF · {LANGUAGES[main['locale']]} edition]({url})"
+    return line
 
 
 def front_page(doc, manifest, agreement):
@@ -159,7 +162,7 @@ def front_page(doc, manifest, agreement):
         status = ("**DRAFT / NOT ACCEPTED**" if draft else
                   f"Manual acceptance — **PASS**. Accepted by {agreement['acceptedBy']} on {agreement['acceptedAt']}.")
     page = [
-        f"`{doc['documentId']} · {doc['documentVersion']}`",
+        edition_line(doc, manifest, draft),
         status,
     ]
     if doc["documentType"] != "main":

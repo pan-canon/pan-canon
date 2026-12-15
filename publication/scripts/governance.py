@@ -2,12 +2,28 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime
+import json
+from datetime import date, datetime
 import re
 import subprocess
 from pathlib import Path
 
-from publication_state import PublicationError, file_from, hash_text, read_json, tool_environment
+from publication_state import (
+    PublicationError, canonical, eligible, file_from, hash_file, hash_text, read_json, tool_environment,
+)
+
+FOUNDATION = "governance/adoption-candidate.json"
+ACTS = "governance/acts.json"
+PROPOSAL = "governance/proposals/repository-first-0.2.1.md"
+AMENDMENT = "cb-amend-repository-first-001"
+RIGHTS = "cb-rights-continuity-0.2.1"
+PAGES_WORKFLOW = ".github/workflows/canon-beruf-pages.yml"
+ARCHIVED_WORKFLOW = "publication/suspended-pages/canon-beruf-pages.yml"
+BOUND_CORPUS = {
+    "AGENTS.md", "governance/README.md", "governance/SOURCES.json", ACTS,
+    "governance/OVERRIDES.md", "governance/LICENSE.md", "manifest/dependencies.json",
+    "manifest/rule-checks.json", "LICENSE", "LICENSE.md", "LICENSING-OVERRIDES.md", "RIGHTS.md",
+}
 
 
 def git(cwd, *args):
@@ -41,72 +57,190 @@ def check_blob(checkout, path, sha256):
         raise PublicationError(f"The pinned source's SHA-256 changed: {checkout.name}/{path}.")
 
 
-def check_candidate(root, sources):
-    candidate = read_json(root / "governance/adoption-candidate.json")
-    status = candidate["status"]
-    locale = candidate["normativeLocale"]
-    revision = candidate["candidateRevision"]
-    if candidate["constitutionRevision"] != sources["constitution"]["revision"]:
-        raise PublicationError("The adoption record must name the exact pinned universal source.")
-    if status == "draft":
-        if candidate["ratification"] is not None or candidate["effectiveAt"] is not None or locale not in {"en", "ru"}:
-            raise PublicationError("A draft cannot assert ratification or an effective time.")
-    elif status == "ratified":
-        receipt = candidate["ratification"]
-        if (locale != "en" or revision.endswith("-draft") or not isinstance(receipt, dict)
-                or receipt.get("ratifier") != candidate["proposedRatifier"]
-                or receipt.get("ratifier") != "Sam Starling" or receipt.get("decision") != "adopt"
-                or receipt.get("quorum") != 1 or receipt.get("threshold") != 1 or receipt.get("weight") != 1
-                or receipt.get("edition") != revision or receipt.get("actIds") != candidate["actIds"]
-                or receipt.get("roles") != ["founder", "editor", "sole ratifier", "transition owner"]
-                or not isinstance(receipt.get("basis"), str) or not receipt["basis"].strip()
-                or not isinstance(receipt.get("decisionDate"), str)
-                or receipt.get("recordedAt") != candidate["effectiveAt"]
-                or receipt.get("publicationAuthority") != "separate"
-                or candidate.get("transitionStatus") != "ratified"):
-            raise PublicationError("Incomplete or inconsistent P10 ratification record.")
-        try:
-            stamp = datetime.fromisoformat(receipt["recordedAt"])
-            if stamp.utcoffset() is None or stamp.date().isoformat() != receipt["decisionDate"]:
-                raise ValueError("missing offset or decision date mismatch")
-        except (TypeError, ValueError, KeyError) as exc:
-            raise PublicationError("Invalid P10 attestation time.") from exc
-    else:
-        raise PublicationError("Unsupported adoption status.")
+def normalized_text(data):
+    return data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
 
-    registry = read_json(root / "governance/acts.json")
+
+def text_sha256(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def check_acts(read_text, status, locale, revision, act_ids):
+    registry = json.loads(read_text(ACTS))
     if registry["schemaVersion"] != "1.1.0":
         raise PublicationError("Unexpected governance acts registry version.")
     entries = {}
     for act in registry["acts"]:
         act_id = act["id"]
-        document = file_from(root, act["path"]).read_text(encoding="utf-8")
+        document = read_text(act["path"])
         if (not re.fullmatch(r"cb-[a-z-]+-\d{3}", act_id) or act_id in entries
                 or act["status"] != status or act["language"] != locale or act["revision"] != revision
                 or any(term not in document for term in (act_id, act["revision"], act["status"]))):
             raise PublicationError(f"Inconsistent local act: {act_id}.")
         entries[act_id] = act["path"]
-    if set(entries) != set(candidate["actIds"]):
-        raise PublicationError("Candidate and applicable acts disagree.")
-    profile = file_from(root, entries["cb-profile-001"]).read_text(encoding="utf-8")
+    if set(entries) != set(act_ids) or len(entries) != len(act_ids):
+        raise PublicationError("The decision and applicable acts disagree.")
+    profile = read_text(entries["cb-profile-001"])
     if re.findall(r"(?m)^## (P\d{2})\.", profile) != [f"P{number:02d}" for number in range(1, 19)]:
         raise PublicationError("The founding profile must contain each P01–P18 field once in order.")
-
-    required = {*entries.values(), "governance/acts.json", "governance/SOURCES.json",
-                "governance/OVERRIDES.md", "manifest/dependencies.json", "manifest/rule-checks.json",
-                "LICENSE", "LICENSE.md", "LICENSING-OVERRIDES.md", "RIGHTS.md"}
-    if not required <= candidate["fileSha256"].keys():
-        raise PublicationError("The candidate receipt does not bind every declared act and licensing source.")
-    for name, expected in candidate["fileSha256"].items():
-        if hash_text(file_from(root, name)) != expected:
-            raise PublicationError(f"Candidate text changed since the recorded edition: {name}.")
+    return set(entries.values())
 
 
-def require_ratification(root: Path):
+def check_bindings(expected, required, hash_source):
+    if not required <= expected.keys():
+        raise PublicationError("The governance receipt does not bind every applicable source.")
+    for name, digest in expected.items():
+        if hash_source(name) != digest:
+            raise PublicationError(f"Governance text changed since the recorded edition: {name}.")
+
+
+def check_candidate(root, sources, baseline):
+    def read_baseline(name):
+        return normalized_text(git(root, "show", f"{baseline}:{name}"))
+
+    candidate = read_json(root / FOUNDATION)
+    if candidate != json.loads(read_baseline(FOUNDATION)):
+        raise PublicationError("The P10 ratification receipt differs from the immutable baseline.")
+    locale = candidate["normativeLocale"]
+    revision = candidate["candidateRevision"]
+    if candidate["constitutionRevision"] != sources["constitution"]["revision"]:
+        raise PublicationError("The adoption record must name the exact pinned universal source.")
+    receipt = candidate["ratification"]
+    if (candidate["status"] != "ratified" or locale != "en" or revision.endswith("-draft")
+            or not isinstance(receipt, dict) or receipt.get("ratifier") != candidate["proposedRatifier"]
+            or receipt.get("ratifier") != "Sam Starling" or receipt.get("decision") != "adopt"
+            or receipt.get("quorum") != 1 or receipt.get("threshold") != 1 or receipt.get("weight") != 1
+            or receipt.get("edition") != revision or receipt.get("actIds") != candidate["actIds"]
+            or receipt.get("roles") != ["founder", "editor", "sole ratifier", "transition owner"]
+            or not isinstance(receipt.get("basis"), str) or not receipt["basis"].strip()
+            or not isinstance(receipt.get("decisionDate"), str)
+            or receipt.get("recordedAt") != candidate["effectiveAt"]
+            or receipt.get("publicationAuthority") != "separate" or candidate.get("transitionStatus") != "ratified"):
+        raise PublicationError("Incomplete or inconsistent P10 ratification record.")
+    try:
+        stamp = datetime.fromisoformat(receipt["recordedAt"])
+        if stamp.utcoffset() is None or stamp.date().isoformat() != receipt["decisionDate"]:
+            raise ValueError("missing offset or decision date mismatch")
+    except (TypeError, ValueError, KeyError) as exc:
+        raise PublicationError("Invalid P10 attestation time.") from exc
+    acts = check_acts(read_baseline, "ratified", locale, revision, candidate["actIds"])
+    check_bindings(candidate["fileSha256"], BOUND_CORPUS | acts, lambda name: text_sha256(read_baseline(name)))
+    return candidate
+
+
+def check_day(value):
+    try:
+        if date.fromisoformat(value).isoformat() != value:
+            raise ValueError("expected an ISO calendar day")
+    except (ValueError, TypeError) as exc:
+        raise PublicationError("A date-precision decision requires a YYYY-MM-DD day.") from exc
+
+
+def cleared_documents(manifest):
+    fields = ("documentId", "documentType", "locale", "source", "publicPath", "sourceProvenance")
+    return [{**{key: doc[key] for key in fields}, "images": doc.get("images", [])}
+            for doc in manifest["documents"] if eligible(doc)]
+
+
+def material_paths(manifest, documents):
+    return {
+        manifest["map"], *(manifest["brand"][key] for key in ("original", "logo", "favicon", "socialImage")),
+        *(doc["source"] for doc in documents if doc["documentType"] != "main"),
+        *(image for doc in documents for image in doc["images"]),
+    }
+
+
+def quotation_sha256(readme):
+    match = re.search(r'(?ms)^<h3 id="hel-symbol">.*?(?=^<h[234] id=|\Z)', readme)
+    if not match:
+        raise PublicationError("The attributed Hel quotation section is missing.")
+    return text_sha256(match[0])
+
+
+def check_rights(root, manifest, foundation, supersedes):
+    baseline = supersedes["commit"]
+    clearance = read_json(file_from(root, manifest["governance"]["rightsClearance"]))
+    decision = clearance["decision"]
+    check_day(decision["date"])
+    expected = {
+        "owner": foundation["ratification"]["ratifier"], "result": "approved", "date": decision["date"],
+        "precision": "day", "scope": "continuity-only", "additionalReproductionRights": False,
+        "thirdPartyPermissionsIndependentlyVerified": False, "publicationAuthority": "separate",
+    }
+    if (clearance["schemaVersion"] != 1 or clearance["id"] != RIGHTS
+            or clearance["edition"] != manifest["editionVersion"] or canonical(decision) != canonical(expected)
+            or clearance["basis"] != {"edition": supersedes["edition"], "commit": baseline, "path": "RIGHTS.md"}):
+        raise PublicationError("The rights clearance must preserve the 0.2.0 scope and its limitations.")
+    previous = json.loads(git(root, "show", f"{baseline}:publication/manifest.json"))
+    documents = cleared_documents(manifest)
+    old_documents = cleared_documents(previous)
+    paths = material_paths(manifest, documents)
+    if (documents != old_documents or clearance["documentIds"] != [doc["documentId"] for doc in documents]
+            or paths != material_paths(previous, old_documents) or paths != clearance["materialSha256"].keys()):
+        raise PublicationError("The documentary scope differs from the owner-cleared baseline.")
+    for name, expected_hash in clearance["materialSha256"].items():
+        path = file_from(root, name)
+        old = git(root, "show", f"{baseline}:{name}")
+        if path.suffix in {".md", ".svg"}:
+            historic_hash, current_hash = text_sha256(normalized_text(old)), hash_text(path)
+        else:
+            historic_hash, current_hash = hashlib.sha256(old).hexdigest(), hash_file(path)
+        if expected_hash != historic_hash or expected_hash != current_hash:
+            raise PublicationError(f"Cleared documentary material changed: {name}.")
+    old_readme = normalized_text(git(root, "show", f"{baseline}:README.md"))
+    current_readme = file_from(root, "README.md").read_text(encoding="utf-8-sig")
+    original_quote = quotation_sha256(old_readme)
+    if (clearance["quotation"] != {"source": "README.md", "anchor": "hel-symbol", "sha256": original_quote}
+            or quotation_sha256(current_readme) != original_quote):
+        raise PublicationError("The attributed Hel quotation differs from the cleared baseline.")
+
+
+def check_amendment(root, manifest, foundation):
+    records = manifest["governance"]
+    amendment = read_json(file_from(root, records["amendment"]))
+    edition = manifest["editionVersion"]
+    baseline = manifest["baselineCommit"]
+    supersedes = {"edition": foundation["candidateRevision"], "commit": baseline,
+                  "tree": git(root, "rev-parse", baseline + "^{tree}").decode().strip()}
+    decision = amendment["decision"]
+    check_day(decision["date"])
+    ratification = foundation["ratification"]
+    expected = {
+        "ratifier": ratification["ratifier"], "result": "approved", "date": decision["date"], "precision": "day",
+        "weight": ratification["weight"], "quorum": {"present": 1, "required": ratification["quorum"]},
+        "threshold": {"inFavor": 1, "required": ratification["threshold"]}, "scope": "all-proposed-provisions",
+    }
+    if (amendment["schemaVersion"] != 1 or amendment["id"] != AMENDMENT or amendment["edition"] != edition
+            or amendment["normativeLocale"] != foundation["normativeLocale"]
+            or amendment["constitutionRevision"] != foundation["constitutionRevision"]
+            or amendment["proposal"] != PROPOSAL or amendment["actIds"] != foundation["actIds"]
+            or amendment["supersedes"] != supersedes or amendment["rightsClearance"] != records["rightsClearance"]
+            or amendment["publicationAuthority"] != "separate"
+            or canonical(decision) != canonical(expected)):
+        raise PublicationError("Incomplete or inconsistent P11 amendment approval.")
+    pending = {
+        "event": "integration-of-accepted-edition", "edition": edition, "ref": "refs/heads/main",
+        "status": "pending", "observedCommit": None, "observedAt": None,
+    }
+    if amendment["entryIntoForce"] != pending or amendment.get("effectiveAt") is not None:
+        raise PublicationError("The P11 decision requires integration into main and records no observed entry into force.")
+    if (amendment["pagesStatus"] != "suspended" or manifest["pagesPreview"]["status"] != "suspended"
+            or (root / PAGES_WORKFLOW).exists()):
+        raise PublicationError("GitHub Pages is suspended for the repository-first edition.")
+    old_workflow = normalized_text(git(root, "show", f"{baseline}:{PAGES_WORKFLOW}"))
+    if hash_text(file_from(root, ARCHIVED_WORKFLOW)) != text_sha256(old_workflow):
+        raise PublicationError("The archived Pages workflow differs from the baseline.")
+    acts = check_acts(lambda name: file_from(root, name).read_text(encoding="utf-8-sig"),
+                      "approved", amendment["normativeLocale"], edition, amendment["actIds"])
+    required = BOUND_CORPUS | acts | {PROPOSAL, FOUNDATION, "publication/manifest.json", records["rightsClearance"]}
+    check_bindings(amendment["fileSha256"], required, lambda name: hash_text(file_from(root, name)))
+    check_rights(root, manifest, foundation, supersedes)
+
+
+def require_ratification(root: Path, manifest):
     sources = read_json(root / "governance/SOURCES.json")
-    check_candidate(root, sources)
-    if read_json(root / "governance/adoption-candidate.json")["status"] != "ratified":
-        raise PublicationError("Publication requires the P10 ratification record.")
+    foundation = check_candidate(root, sources, manifest["baselineCommit"])
+    check_amendment(root, manifest, foundation)
 
 
 def verify_governance(root: Path, manifest):
@@ -141,7 +275,7 @@ def verify_governance(root: Path, manifest):
             if git(checkout, "show", "HEAD:POLICY_VERSION").decode().strip() != source["version"]:
                 raise PublicationError("The pinned licensing policy version differs from its registry.")
 
-    check_candidate(root, sources)
+    require_ratification(root, manifest)
     overrides = (root / "governance/OVERRIDES.md").read_text(encoding="utf-8")
     ids = re.findall(r"(?m)^\| (CB-PUB-\d{3}) \|", overrides)
     rules = read_json(root / "manifest/rule-checks.json")

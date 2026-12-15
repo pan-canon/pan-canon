@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import posixpath
 import re
 import shutil
 import tempfile
@@ -23,6 +24,7 @@ APPROVED = PUBLICATION / "overrides/recommendations/approved.json"
 ACCEPTANCES = PUBLICATION / "overrides/acceptance/records.json"
 ARTIFACT_INDEX = "edition.json"
 SAFE_SEGMENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
+VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 CLOSED_REFERENCE = re.compile(
     r"(?i)(?:docs|drive)\.google\.com|(?:https?://)?t\.me/(?:c/|joinchat/|\+)|mailto:")
@@ -92,14 +94,40 @@ def eligible(document):
     return document["publicationStatus"] == "ready-for-acceptance" and document["rightsStatus"] == "approved"
 
 
+def document_url(manifest, document, *, draft_from=None):
+    route = document["publicPath"]
+    if draft_from is not None:
+        return posixpath.relpath(route, posixpath.dirname(draft_from["publicPath"]))
+    release_dir = RELEASE.relative_to(ROOT).as_posix()
+    return f"{manifest['repositoryUrl']}/blob/{manifest['releaseRef']}/{release_dir}/{route}"
+
+
+def edition_metadata(manifest):
+    return {key: manifest[key] for key in ("editionVersion", "profileUrl", "repositoryUrl", "releaseRef", "baselineCommit")}
+
+
 def load_manifest():
     data = read_json(MANIFEST)
     if data["schemaVersion"] != 1 or data["defaultLocale"] not in data["supportedLocales"]:
         raise PublicationError("Unsupported publication schema or default locale.")
     expected_contexts = set(data["contextIds"])
-    site = urlsplit(data["siteUrl"])
-    if site.scheme != "https" or site.netloc != "pan-canon.github.io" or site.path != "/pan-canon/" or site.query or site.fragment:
-        raise PublicationError("siteUrl must identify the Canon Beruf HTTPS project site.")
+    if (data["profileUrl"] != "https://github.com/pan-canon"
+            or data["repositoryUrl"] != "https://github.com/pan-canon/pan-canon" or data["releaseRef"] != "main"):
+        raise PublicationError("The public author profile, repository and release ref must identify Canon Beruf.")
+    preview = urlsplit(data["pagesPreview"]["url"])
+    if (preview.scheme != "https" or preview.netloc != "pan-canon.github.io" or preview.path != "/pan-canon/"
+            or preview.query or preview.fragment or data["pagesPreview"]["status"] not in {"suspended", "active"}):
+        raise PublicationError("The optional Pages preview must identify the Canon Beruf project site and its status.")
+    if not VERSION.fullmatch(data["editionVersion"]) or not re.fullmatch(r"[a-f0-9]{40}", data["baselineCommit"]):
+        raise PublicationError("An edition requires a version and an immutable baseline commit.")
+    records = data["governance"]
+    if (set(records) != {"amendment", "rightsClearance"} or len(set(records.values())) != 2
+            or any(not valid_path(path) or not path.startswith("governance/") or not path.endswith(".json")
+                   for path in records.values())):
+        raise PublicationError("The edition requires separate amendment and rights clearance records.")
+    labels = data["evidenceContextLabels"]
+    if set(labels) != expected_contexts or any(not isinstance(label, str) or not label.strip() for label in labels.values()):
+        raise PublicationError("Every evidence context requires its public label.")
     if not re.fullmatch(r"[a-f0-9]{40}", data["pipeline"]["commit"]):
         raise PublicationError("The publisher must be pinned to a full ZG Journal Template Git commit.")
     main_locales = set()
@@ -122,8 +150,8 @@ def load_manifest():
             raise PublicationError(f"Incomplete provenance or unknown career context for {key}.")
         if not isinstance(entry.get("abstract"), str) or not entry["abstract"].strip():
             raise PublicationError(f"The upstream builder requires a non-empty abstract for {key}.")
-        if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", entry["documentVersion"]):
-            raise PublicationError(f"Invalid document version for {key}.")
+        if entry["documentVersion"] != data["editionVersion"]:
+            raise PublicationError(f"Document {key} must use the configured edition version.")
         if entry["documentType"] == "main":
             if route != f"{locale}/beruf.pdf" or locale != entry["locale"] or locale in main_locales:
                 raise PublicationError(f"Invalid route for main document {key}.")
@@ -142,6 +170,9 @@ def load_manifest():
         if entry["routeLocale"] not in main_locales:
             raise PublicationError("Every archive route needs a corresponding BERUF edition.")
     source = data["brand"]
+    brand = file_from(ROOT, source["profile"]).read_text(encoding="utf-8-sig")
+    if re.findall(r"(?m)^zg_brand_url:[ \t]*(.*)$", brand) != [json.dumps(data["profileUrl"])]:
+        raise PublicationError("The journal brand URL must identify the public author profile.")
     if hash_file(file_from(ROOT, source["original"])) != source["originalSha256"]:
         raise PublicationError("The original supplied brand image differs from the recorded SHA-256.")
     return data
@@ -159,6 +190,7 @@ def edition_inputs(manifest):
     files.update({"AGENTS.md", "governance/adoption-candidate.json", "governance/SOURCES.json", "governance/acts.json",
                   "governance/PROFILE.md", "governance/README.md", "governance/OVERRIDES.md", "governance/LICENSE.md",
                   "governance/legislation/PUBLISHING.md", "manifest/dependencies.json", "manifest/rule-checks.json"})
+    files.update(manifest["governance"].values())
     for folder, extension in (
         ("publication/scripts", "*.py"),
         ("publication/scripts", "*.ps1"),
@@ -203,11 +235,14 @@ def read_index(directory, kind):
 
 def verified_pdfs(directory, index, manifest, documents):
     rows = index["documents"]
-    if len(rows) != len(documents) or index["inputs"] != edition_inputs(manifest):
+    if (len(rows) != len(documents) or index["inputs"] != edition_inputs(manifest)
+            or any(index.get(key) != value for key, value in edition_metadata(manifest).items())):
         raise PublicationError("Edition files or publication inputs changed. Rebuild the draft and review the current sources.")
     for row, document in zip(rows, documents, strict=True):
         if any(row[key] != document[key] for key in ("documentId", "documentVersion", "publicPath")):
             raise PublicationError(f"Unexpected edition record for {document['documentId']}.")
+        if index["mode"] == "Release" and row.get("publicUrl") != document_url(manifest, document):
+            raise PublicationError(f"Incorrect repository PDF URL for {document['documentId']}.")
         path = file_from(directory, document["publicPath"])
         if not path.is_file() or not SHA256.fullmatch(row["sha256"]) or hash_file(path) != row["sha256"]:
             raise PublicationError(f"PDF is missing or failed the SHA-256 check: {document['publicPath']}.")

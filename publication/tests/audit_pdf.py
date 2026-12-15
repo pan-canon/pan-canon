@@ -18,7 +18,9 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "publication/scripts"))
 from chronicle import latest, load_news
-from publication_state import APPROVED, PublicationError, load_manifest, read_json, validate_public_text
+from publication_state import (
+    APPROVED, PublicationError, document_url, edition_metadata, load_manifest, read_json, validate_public_text,
+)
 from recommendations import recommendation_documents, validate_approved
 
 PT_PER_MM = 72 / 25.4
@@ -124,12 +126,49 @@ def check_chronicle(document, news):
     return {"page": first.number + 1, "entries": len(expected), "links": sum(urls.values())}
 
 
+def check_document_links(document, manifest, entry, documents, draft_path=None):
+    same_locale = [doc for doc in documents if doc["routeLocale"] == entry["routeLocale"]]
+    if entry["documentType"] == "main":
+        related = [doc for doc in same_locale if doc["documentType"] != "main"]
+    else:
+        related = [doc for doc in same_locale if doc["documentType"] == "main"]
+    draft_from = entry if draft_path is not None else None
+    expected = Counter(document_url(manifest, doc, draft_from=draft_from) for doc in related)
+    own_url = document_url(manifest, entry)
+    root = own_url.removesuffix(entry["publicPath"])
+    pages_address = manifest["pagesPreview"]["url"].removesuffix("/")
+    observed = []
+    for page in document:
+        for link in page.get_links():
+            address = link.get("uri", "")
+            if pages_address in address or address == own_url:
+                raise ValueError(f"{entry['documentId']}: a PDF points to its own viewer or to suspended Pages.")
+            if address.startswith(root) or link.get("file"):
+                is_file = bool(link.get("file"))
+                if is_file != (draft_path is not None):
+                    raise ValueError(f"{entry['documentId']}: unexpected PDF annotation type.")
+                target = link["file"] if is_file else address
+                if is_file and not (draft_path.parent / target).is_file():
+                    raise ValueError(f"{entry['documentId']}: missing local PDF destination {target}.")
+                observed.append({"page": page.number + 1, "target": target,
+                                 "annotation": "relative-file" if is_file else "https-uri"})
+    if Counter(link["target"] for link in observed) != expected:
+        raise ValueError(f"{entry['documentId']}: missing, duplicated or incorrect documentary destination.")
+    if sum(link.get("uri") == manifest["profileUrl"] for link in document[0].get_links()) != 1:
+        raise ValueError(f"{entry['documentId']}: the cover must identify the public author profile.")
+    if pages_address in str(document.metadata):
+        raise ValueError(f"{entry['documentId']}: suspended Pages address in PDF metadata.")
+    return observed
+
+
 def audit(draft, output=None):
     draft = draft.resolve()
     index = json.loads((draft / "edition.json").read_text(encoding="utf-8"))
     if index["mode"] != "Draft":
         raise ValueError("Select a draft edition.")
     manifest = load_manifest()
+    if any(index.get(key) != value for key, value in edition_metadata(manifest).items()):
+        raise ValueError("Draft index does not identify the configured edition.")
     snapshot = validate_approved(read_json(APPROVED), manifest["contextIds"])
     declared = {item["documentId"]: item for item in recommendation_documents(manifest, snapshot)}
     news = load_news(manifest)
@@ -152,6 +191,7 @@ def audit(draft, output=None):
             language = document.xref_get_key(document.pdf_catalog(), "Lang")[1]
             if (document.metadata["author"] != manifest["author"] or document.metadata["title"] != expected["title"]
                     or language != expected["locale"] or "DRAFT / NOT ACCEPTED" not in first
+                    or f"version {expected['documentVersion']}" not in document.metadata["subject"]
                     or "ISSN:" in first or "DOI:" in first):
                 raise ValueError(f"{key}: inconsistent publisher, language or draft metadata.")
             if not document[0].get_images() or document[0].get_xobjects():
@@ -167,7 +207,7 @@ def audit(draft, output=None):
             local_jumps = [link for link in links if link["kind"] in (fitz.LINK_GOTO, fitz.LINK_NAMED)]
             if any(link.get("page", -1) < 0 and link.get("nameddest") not in names for link in local_jumps):
                 raise ValueError(f"{key}: unresolved PDF destination.")
-            evidence = [link["file"] for link in links if link.get("file")]
+            evidence = check_document_links(document, manifest, expected, declared.values(), path)
             contents_count = frame_count = 0
             chronicle = None
             scuba = None
@@ -181,14 +221,12 @@ def audit(draft, output=None):
                 vector = index["mapFormat"] == "vector"
                 if vector and (maps[0].get_images() or len(maps[0].get_drawings()) < 20):
                     raise ValueError("The landscape map has lost its vector projection.")
-                archive = {(path.parent / href).resolve() for href in evidence}
                 profile = "https://www.linkedin.com/in/pan-canon/details/recommendations/"
                 if sum(link.get("uri") == profile for link in links) != 1:
                     raise ValueError("The public LinkedIn Recommendations index is missing or duplicated.")
-                related = {draft / item["publicPath"] for item in declared.values()
-                           if item["documentType"] != "main" and item["routeLocale"] == expected["routeLocale"]}
-                if archive != related or not all(item.is_file() for item in archive):
-                    raise ValueError("The documentary links do not resolve to the filed evidence.")
+                bookmarks = {title for _, title, _ in document.get_toc()}
+                if not {"Documentary Evidence", "Professional Recommendations & References"} <= bookmarks:
+                    raise ValueError("The documentary headings are missing from the PDF contents.")
                 body = "\n".join(p.get_text() for p in document)
                 note = [page.number + 1 for page in document if page.search_for("organization-level tooling remains omitted")
                         and page.search_for("unless supported by a historical source")]
@@ -205,6 +243,7 @@ def audit(draft, output=None):
                     raise ValueError("The Scuba Space status is split from its value.")
                 scuba = {"statusPage": status[0], "notePage": note[0]}
                 if ("ChatGPT helped assemble" in body or "Mermaid Map" in body or "block-beta" in body
+                        or "Download PDF" in body or "PDF Edition" not in body
                         or "Context Index" not in body or "@interdead/" not in body
                         or "fig. 1" not in body or "Chronology and institutional lineages" not in body):
                     raise ValueError("The main PDF leaked GitHub-only material or lost its intended content.")
