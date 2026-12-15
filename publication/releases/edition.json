@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "mode": "Release",
+  "inputs": {
+    "sourceSha256": "8e97817fb7a92560762a64f413bca448085581bb9308fed43513309a56683354",
+    "imageSha256": {
+      "assets/beruf-map-v.0.1.7.svg": "ca1c1f1f291523518cb5938292f4d3f1d39b0f40bbc161f418bf7e04b3df6069",
+      "publication/branding/canon-beruf/hel.png": "573a1e1185c10936121e57c9c1cb96c982fa58983ddd91f757b51fe216688ccf",
+      "publication/branding/canon-beruf/photo_2025-12-13_01-59-22.webp": "45ff5875423ec32881d892f030fc0f56a90cf2bd7a3a34134703a695f3a81064",
+      "publication/content/evidence/media/glenbotal/full-experience.png": "df350dc443f80ea1620073a4e0db872943e53908a533ae96466cbb710898f78b",
+      "publication/content/evidence/media/glenbotal/homepage.png": "40970e86d8d3147952385c1b06b2219abe40ca5f50b93fffdf0d45de0bf23907",
+      "publication/content/evidence/media/glenbotal/how-it-works.png": "ab8ae4d7d5c04482df8d2ab12dcd14a4e88220403414056b45eba9f3cbaf4613",
+      "publication/content/evidence/media/glenbotal/newsletter.png": "4dd609f7904a5ff422c603830b4bc5ff8d39a56e4a782348845a7ff4cc2fe6ca",
+      "publication/content/evidence/media/glenbotal/previous-shares.png": "3b1f7bf9f2e8c9045d6270b426586eeb8a2d885151cecb129a73591457f1c0cd",
+      "publication/content/evidence/media/glenbotal/product.png": "0480631f654eb537028d91bf609a62503dc4e0753dd792f3bfbf0822f26347c5",
+      "publication/content/evidence/media/glenbotal/shop.png": "afcfe2ccda5aa4863dc780cdd0d94eac547bc6f00d30904290f4d2249659fb07",
+      "publication/content/evidence/media/glenbotal/what-you-get.png": "0374b4040bff9294c89de66a54b3404a109a5e75742446e6513354441cabd181",
+      "publication/content/evidence/media/scuba-space/club.png": "75e9d27a9f8d347c3b8c86d3fcc3828827fb121d6190675cbec29ef67782d0bd",
+      "publication/content/evidence/media/scuba-space/discover.png": "8169373ff8eb01fa81e2633dfdb6baf9b48fbf81bf2f8c55af550c07538ef271",
+      "publication/content/evidence/media/scuba-space/dive-shops.png": "ae36d8443e6b807c4b6fab3c5b06ced1e3444826ba8948e443b83ae448b17d37",
+      "publication/content/evidence/media/ucoz-ulearn/invitation.png": "d7b427b27627b6e2b208c47ed965d23c5ca83aa324739781e97dc79a6c0eb0d4",
+      "publication/content/evidence/media/ucoz-ulearn/newsletter-2016-01-11.png": "20d85aad9a04963e2075aaae13b656756f0ae95ba5ee14df2824964acc4afe89",
+      "site/assets/favicon.ico": "4a4cbca4b19278a614c1c8799a6968c7f6cf5e7def29510dd4462adf8fb6d168",
+      "site/assets/social-card.png": "812bab399423e96e25d6434767d1ecd06d1a49cec1719f920eb682c17271b8d9"
+    },
+    "recommendationSnapshotSha256": "aac38e52cd548a104214321dea8ab42f026f8f52f21b1f8ac924654d194563d8",
+    "publicationChronicleSha256": "4bb246e55a2f7392f5ec1d5ef67e7dddbfcda14a1c9d3926423e76ebfe7e7c16",
+    "pipelineCommit": "976d86ad35555923aa5e36c0027829b57ff30902"
+  },
+  "mapFormat": "vector",
+  "toolVersions": {
+    "pandoc": "pandoc 3.8.3",
+    "xelatex": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
+    "inkscape": "Inkscape 1.4.4 (dcaf3e7, 2026-05-05)",
+    "pandoc-crossref": "pandoc-crossref v0.3.22 git commit c927e7341fa84bce65897e79511eff202c6a6c5e (HEAD) built with Pandoc v3.8.3, pandoc-types v1.23.1 and GHC 9.8.4",
+    "pwsh": "PowerShell 7.6.11"
+  },
+  "documents": [
+    {
+      "documentId": "beruf",
+      "documentVersion": "0.2.0",
+      "publicPath": "en/beruf.pdf",
+      "sha256": "a478d8b87d5617cfec8233856df1382361241c7c5529f83fd62e72a37f777c32"
+    },
+    {
+      "documentId": "ucoz-ulearn",
+      "documentVersion": "0.2.0",
+      "publicPath": "en/evidence/2011/ucoz-ulearn.pdf",
+      "sha256": "cf7d1cd4a57321f12f2e3ef73eddce13ee4c7b4d5f636537f81e587306b24128"
+    },
+    {
+      "documentId": "scuba-space",
+      "documentVersion": "0.2.0",
+      "publicPath": "en/evidence/2017/scuba-space.pdf",
+      "sha256": "acded056a4f7081ebf93c0f16e4b3c57476adeed457b0ddfd72b18f51d89fc94"
+    },
+    {
+      "documentId": "scuba-space-team-feedback",
+      "documentVersion": "0.2.0",
+      "publicPath": "en/evidence/2017/scuba-space-team-feedback.pdf",
+      "sha256": "8612ca6b8190819aeb626ffea730dd9ecd506e0e0a339913795e2fac8ad83be3"
+    },
+    {
+      "documentId": "glenbotal",
+      "documentVersion": "0.2.0",
+      "publicPath": "en/evidence/2019/glenbotal.pdf",
+      "sha256": "1853899f85749abf6933ff13df6658e01505f843a47c50ea9860ec1931ee7a5a"
+    }
+  ],
+  "acceptanceSha256": "dec742e4420cfd874c91ac1ac23baec22cf81d4aef5c1ef8edd251261fcb457d"
+}

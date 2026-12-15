@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "title": "Canon Beruf",
+  "author": "Sam Starling",
+  "subtitle": "Sam Starling — Professional History & Documentary Archive",
+  "siteTitle": "Canon Beruf — Sam Starling",
+  "keywords": [
+    "Sam Starling",
+    "Canon Beruf",
+    "BERUF",
+    "software engineering",
+    "full-stack development",
+    "systems design",
+    "IRONCREED",
+    "Zhovten Games",
+    "professional portfolio"
+  ],
+  "siteUrl": "https://pan-canon.github.io/pan-canon/",
+  "defaultLocale": "en",
+  "supportedLocales": [
+    "en",
+    "uk",
+    "ru",
+    "be"
+  ],
+  "baselineCommit": "04aee015b4c5d5a644b92582f38d130b0179e57c",
+  "pipeline": {
+    "repository": "https://github.com/Zhovten-Games/zg-journal-template",
+    "commit": "976d86ad35555923aa5e36c0027829b57ff30902",
+    "template": "template/ZGtemplate_pandoc.tex"
+  },
+  "brand": {
+    "profile": "publication/branding/canon-beruf/brand.yml",
+    "original": "publication/branding/canon-beruf/photo_2025-12-13_01-59-22.webp",
+    "originalSha256": "45ff5875423ec32881d892f030fc0f56a90cf2bd7a3a34134703a695f3a81064",
+    "logo": "publication/branding/canon-beruf/hel.png",
+    "favicon": "site/assets/favicon.ico",
+    "socialImage": "site/assets/social-card.png"
+  },
+  "map": "assets/beruf-map-v.0.1.7.svg",
+  "contextIds": [
+    "ucoz",
+    "ukit",
+    "scuba-space",
+    "russia-independent-work",
+    "glenbotal",
+    "freelance",
+    "role-2022-middle-full-stack",
+    "fop-oksana-dubinetska",
+    "ironcreed"
+  ],
+  "documents": [
+    {
+      "documentVersion": "0.2.0",
+      "acceptanceStatus": "pending",
+      "sha256": null,
+      "documentId": "beruf",
+      "documentType": "main",
+      "title": "BERUF",
+      "locale": "en",
+      "routeLocale": "en",
+      "careerContextIds": [],
+      "historicalPeriod": {
+        "start": "2011",
+        "end": null
+      },
+      "sourceProvenance": "Author-maintained BERUF and its authored map.",
+      "publicationStatus": "ready-for-acceptance",
+      "rightsStatus": "approved",
+      "publicPath": "en/beruf.pdf",
+      "source": "README.md",
+      "description": "Professional history, engineering practice, institutional lineage and documentary archive of Sam Starling.",
+      "abstract": "BERUF documents the chronological relation between professional work, continuing personal commitments and institutional practice. The edition combines a structural map, a professional record, versioned technical contexts and links to documentary evidence."
+    },
+    {
+      "documentVersion": "0.2.0",
+      "acceptanceStatus": "pending",
+      "sha256": null,
+      "documentId": "ucoz-ulearn",
+      "documentType": "reference-readiness",
+      "title": "uCoz / uLearn — Professional Experience Record",
+      "locale": "en",
+      "routeLocale": "en",
+      "careerContextIds": [
+        "ucoz",
+        "ukit"
+      ],
+      "historicalPeriod": {
+        "start": "2011-12",
+        "end": "2017-09"
+      },
+      "sourceProvenance": "Author's account, archived newsletter and consent to act as a reference.",
+      "publicationStatus": "ready-for-acceptance",
+      "rightsStatus": "approved",
+      "publicPath": "en/evidence/2011/ucoz-ulearn.pdf",
+      "source": "publication/content/evidence/ucoz-ulearn.md",
+      "indexAnchor": "evidence-ucoz-ulearn",
+      "editorialRecordDate": "2026-12-15",
+      "sourceMaterialDate": "2016-01-11",
+      "linkTitle": "uCoz / uLearn — Professional Experience Record",
+      "abstract": "This record describes the uCoz and uKit professional context, historical uLearn materials and the conditions for confirmation of experience by a former colleague.",
+      "images": [
+        "publication/content/evidence/media/ucoz-ulearn/invitation.png",
+        "publication/content/evidence/media/ucoz-ulearn/newsletter-2016-01-11.png"
+      ]
+    },
+    {
+      "documentVersion": "0.2.0",
+      "acceptanceStatus": "pending",
+      "sha256": null,
+      "documentId": "scuba-space",
+      "documentType": "documentary-record",
+      "title": "Scuba Space — Project Record",
+      "locale": "en",
+      "routeLocale": "en",
+      "careerContextIds": [
+        "scuba-space"
+      ],
+      "historicalPeriod": {
+        "start": "2017-10",
+        "end": "2018-09"
+      },
+      "sourceProvenance": "Author's account and historical public project references.",
+      "publicationStatus": "ready-for-acceptance",
+      "rightsStatus": "approved",
+      "publicPath": "en/evidence/2017/scuba-space.pdf",
+      "source": "publication/content/evidence/scuba-space.md",
+      "indexAnchor": "evidence-scuba-space",
+      "editorialRecordDate": "2026-12-15",
+      "sourceMaterialDate": "2019",
+      "linkTitle": "Scuba Space — Project Record",
+      "abstract": "This record describes Scuba Space, the author’s work with the editorial team and the limits of available documentary evidence.",
+      "images": [
+        "publication/content/evidence/media/scuba-space/discover.png",
+        "publication/content/evidence/media/scuba-space/dive-shops.png",
+        "publication/content/evidence/media/scuba-space/club.png"
+      ]
+    },
+    {
+      "documentVersion": "0.2.0",
+      "acceptanceStatus": "pending",
+      "sha256": null,
+      "documentId": "scuba-space-team-feedback",
+      "documentType": "historical-team-feedback",
+      "title": "Scuba Space — Historical Team Feedback",
+      "locale": "en",
+      "routeLocale": "en",
+      "careerContextIds": [
+        "scuba-space",
+        "russia-independent-work"
+      ],
+      "historicalPeriod": {
+        "start": "2017-10",
+        "end": "2018-09"
+      },
+      "sourceProvenance": "Historical screenshots and author's account of their collection.",
+      "publicationStatus": "ready-for-acceptance",
+      "rightsStatus": "approved",
+      "publicPath": "en/evidence/2017/scuba-space-team-feedback.pdf",
+      "source": "publication/content/evidence/scuba-space-team-feedback.md",
+      "indexAnchor": "evidence-scuba-space",
+      "editorialRecordDate": "2026-12-15",
+      "sourceMaterialDate": "2018-11-06/2018-11-09",
+      "linkTitle": "Scuba Space — Historical Team Feedback",
+      "abstract": "This collection describes the provenance of historical editorial team feedback, its relationship to the project and attribution limits."
+    },
+    {
+      "documentVersion": "0.2.0",
+      "acceptanceStatus": "pending",
+      "sha256": null,
+      "documentId": "glenbotal",
+      "documentType": "documentary-record",
+      "title": "Glenbotal — Project Record",
+      "locale": "en",
+      "routeLocale": "en",
+      "careerContextIds": [
+        "glenbotal"
+      ],
+      "historicalPeriod": {
+        "start": "2019-11",
+        "end": "2021-08"
+      },
+      "sourceProvenance": "Author's account and public sources on the project.",
+      "publicationStatus": "ready-for-acceptance",
+      "rightsStatus": "approved",
+      "publicPath": "en/evidence/2019/glenbotal.pdf",
+      "source": "publication/content/evidence/glenbotal.md",
+      "indexAnchor": "evidence-glenbotal",
+      "editorialRecordDate": "2026-12-15",
+      "sourceMaterialDate": null,
+      "linkTitle": "Glenbotal — Project Record",
+      "abstract": "This record describes the Glenbotal professional context, historical project materials and the limits of evidence for the author’s personal contribution.",
+      "images": [
+        "publication/content/evidence/media/glenbotal/full-experience.png",
+        "publication/content/evidence/media/glenbotal/homepage.png",
+        "publication/content/evidence/media/glenbotal/what-you-get.png",
+        "publication/content/evidence/media/glenbotal/previous-shares.png",
+        "publication/content/evidence/media/glenbotal/shop.png",
+        "publication/content/evidence/media/glenbotal/product.png",
+        "publication/content/evidence/media/glenbotal/how-it-works.png",
+        "publication/content/evidence/media/glenbotal/newsletter.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+% Local typography and front matter override for ZGtemplate_pandoc.tex.
+\usepackage{pdflscape}
+\renewcommand{\ZGCJKProfile}{auto}
+\xeCJKDeclareCharClass{Default}{"2018, "2019, "201C, "201D, "2013, "2014, "2026}
+% Inherit the upstream 156 x 234 mm geometry, running headers and title positioning.
+% The upstream template unconditionally assigns a CC BY-SA icon after
+% header-includes. Clear it at document start; no new license is asserted.
+\AtBeginDocument{\renewcommand{\ccbox}{}}
+% ZG supplies targets before sectioning. titlesec can move the title afterwards.
+% Attach the same native target to the title line, leaving labels and formatting intact.
+\makeatletter
+\newcommand*{\BerufAnchorPatchError}{%
+  \PackageError{canon-beruf}{The heading anchor hook has changed}{Check the pinned ZG class and titlesec.}}
+\patchcmd{\section}{\phantomsection}{}{}{\BerufAnchorPatchError}
+\patchcmd{\subsection}{\phantomsection}{}{}{\BerufAnchorPatchError}
+\patchcmd{\subsubsection}{\phantomsection}{}{}{\BerufAnchorPatchError}
+\patchcmd{\ttl@straight@ii}{\ttl@select{#6}{#1}{#2}{#7}}%
+  {\ttl@select{#6}{#1}{#2}{\phantomsection#7}}{}{\BerufAnchorPatchError}
+\makeatother
+\newcommand{\BerufCodeSize}{\small}
+% Reuse the journal's canonical Shaded box, even for linked tree fragments.
+% In an all-linked document Pandoc may not emit highlighting macros.
+\ifcsname Shaded\endcsname\else
+  \newenvironment{Shaded}{}{}%
+  \zgapplycontentstyles
+\fi
+\newenvironment{BerufTree}{%
+  \begin{Shaded}%
+  \begingroup\raggedright\ttfamily\BerufCodeSize%
+  \setlength{\parskip}{0pt}\setlength{\leftmargini}{0pt}%
+  \setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}%
+}{\par\endgroup\end{Shaded}}
+\setcounter{tocdepth}{2}
