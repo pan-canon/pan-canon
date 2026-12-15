@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "fb-sam-002",
+      "publishedAt": "2026-09-28",
+      "title": "InterDead website — personal commentary",
+      "language": "en",
+      "category": "game-development",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "fb-sam-002",
+          "platform": "facebook",
+          "publishedAt": "2026-09-28",
+          "url": "https://www.facebook.com/share/p/19PsVBxrFe/"
+        }
+      ]
+    },
+    {
+      "id": "fb-sam-003",
+      "publishedAt": "2026-09-29",
+      "title": "Building a publishing pipeline for PDF articles",
+      "language": "en",
+      "category": "technical-publishing",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "fb-sam-003",
+          "platform": "facebook",
+          "publishedAt": "2026-09-29",
+          "url": "https://www.facebook.com/share/p/14uVeDMHnVH/"
+        }
+      ]
+    },
+    {
+      "id": "fb-sam-004",
+      "publishedAt": "2026-09-29",
+      "title": "Ada’s Machine Requiem — personal commentary",
+      "language": "en",
+      "category": "research",
+      "publishingIdentity": "Sam Starling",
+      "careerContextIds": [
+        "ironcreed"
+      ],
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "fb-sam-004",
+          "platform": "facebook",
+          "publishedAt": "2026-09-29",
+          "url": "https://www.facebook.com/share/p/1SRyAPm26W/"
+        }
+      ]
+    },
+    {
+      "id": "fb-sam-005",
+      "publishedAt": "2026-09-29",
+      "title": "Literate Programming — personal research note",
+      "language": "en",
+      "category": "research",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "fb-sam-005",
+          "platform": "facebook",
+          "publishedAt": "2026-09-29",
+          "url": "https://www.facebook.com/share/p/1F8DWeHx8s/"
+        }
+      ]
+    },
+    {
+      "id": "fb-sam-008",
+      "publishedAt": "2026-11-01",
+      "title": "InterDead closed beta announcement",
+      "language": "en",
+      "category": "game-development",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "fb-sam-008",
+          "platform": "facebook",
+          "publishedAt": "2026-11-01",
+          "url": "https://www.facebook.com/share/p/1KMLpkgS5q/"
+        }
+      ]
+    },
+    {
+      "id": "fb-sam-009",
+      "publishedAt": "2026-12-10",
+      "title": "Software Archaeology — CWEB 3.0 and 3.1",
+      "language": "en",
+      "category": "software-history",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "fb-sam-009",
+          "platform": "facebook",
+          "publishedAt": "2026-12-10",
+          "url": "https://www.facebook.com/share/p/19qn47gWe6/"
+        },
+        {
+          "id": "li-sam-017",
+          "platform": "linkedin",
+          "publishedAt": "2026-12-10",
+          "url": "https://www.linkedin.com/posts/pan-canon_cweb-30-august-1993-sources-found-in-ctans-activity-7536843597804113920-raKn"
+        }
+      ]
+    },
+    {
+      "id": "fb-sam-010",
+      "publishedAt": "2026-12-10",
+      "title": "Preliterate Programming — New Year’s gift",
+      "language": "en",
+      "category": "software-history",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "fb-sam-010",
+          "platform": "facebook",
+          "publishedAt": "2026-12-10",
+          "url": "https://www.facebook.com/share/p/1c8xLbwhpx/"
+        },
+        {
+          "id": "li-sam-018",
+          "platform": "linkedin",
+          "publishedAt": "2026-12-10",
+          "url": "https://www.linkedin.com/posts/pan-canon_preliterate-programming-activity-7536888236833579008-oEqP"
+        }
+      ]
+    },
+    {
+      "id": "stl-telegram-10",
+      "publishedAt": "2026-12-10",
+      "title": "The Journey of a Single Click — 01. Who Else Hears Our Signal?",
+      "language": "ru",
+      "category": "it-culture",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "stl-telegram-10",
+          "platform": "telegram",
+          "publishedAt": "2026-12-10",
+          "url": "https://t.me/systems_thinking_log/10"
+        }
+      ]
+    },
+    {
+      "id": "stl-telegram-12",
+      "publishedAt": "2026-12-11",
+      "title": "The Fragmented World of Literate Programming",
+      "language": "ru",
+      "category": "research",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "stl-telegram-12",
+          "platform": "telegram",
+          "publishedAt": "2026-12-11",
+          "url": "https://t.me/systems_thinking_log/12"
+        }
+      ]
+    },
+    {
+      "id": "stl-telegram-13",
+      "publishedAt": "2026-12-11",
+      "title": "A Map of Literate Programming",
+      "language": "ru",
+      "category": "research",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "stl-telegram-13",
+          "platform": "telegram",
+          "publishedAt": "2026-12-11",
+          "url": "https://t.me/systems_thinking_log/13"
+        }
+      ]
+    },
+    {
+      "id": "stl-telegram-2",
+      "publishedAt": "2026-12-02",
+      "title": "The Journey of a Single Click — 00. Why Someone Needed Our Click",
+      "language": "ru",
+      "category": "it-culture",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "stl-telegram-2",
+          "platform": "telegram",
+          "publishedAt": "2026-12-02",
+          "url": "https://t.me/systems_thinking_log/2"
+        }
+      ]
+    },
+    {
+      "id": "stl-telegram-7",
+      "publishedAt": "2026-12-08",
+      "title": "Clean Architecture — 01. What Are Design and Architecture?",
+      "language": "ru",
+      "category": "reading-notes",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "stl-telegram-7",
+          "platform": "telegram",
+          "publishedAt": "2026-12-08",
+          "url": "https://t.me/systems_thinking_log/7"
+        }
+      ]
+    },
+    {
+      "id": "li-sam-013",
+      "publishedAt": "2026-11-22",
+      "title": "IRONCREED Request Log — personal commentary",
+      "language": "en",
+      "category": "engineering",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "li-sam-013",
+          "platform": "linkedin",
+          "publishedAt": "2026-11-22",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530078367753211904/"
+        }
+      ],
+      "careerContextIds": [
+        "ironcreed"
+      ]
+    },
+    {
+      "id": "li-sam-014",
+      "publishedAt": "2026-11-22",
+      "title": "Literate Programming — methodological continuation: SPIDER and HMAP",
+      "language": "en",
+      "category": "research",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "li-sam-014",
+          "platform": "linkedin",
+          "publishedAt": "2026-11-22",
+          "url": "https://lnkd.in/p/eVb4_Ygu"
+        }
+      ]
+    },
+    {
+      "id": "li-sam-016",
+      "publishedAt": "2026-12-08",
+      "title": "Cold Outreach Automation — Personalization",
+      "language": "en",
+      "category": "engineering",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "li-sam-016",
+          "platform": "linkedin",
+          "publishedAt": "2026-12-08",
+          "url": "https://lnkd.in/p/dvfNbGXJ"
+        }
+      ]
+    }
+  ]
+}

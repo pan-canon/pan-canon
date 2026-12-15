@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "mappings": [
+    {
+      "reviewId": "bogdan-petrosiuk-linkedin-sam-2026-12-11",
+      "author": "Bogdan Petrosiuk",
+      "recipient": "Sam Starling",
+      "clientId": "embo-studio",
+      "projectIds": ["embo-bogdan"],
+      "careerContextIds": ["role-2022-middle-full-stack", "freelance", "fop-oksana-dubinetska", "ironcreed"],
+      "relationshipStart": "2024-08-02",
+      "periodNote": "The working relationship began during the 2022–2026 international Middle Full-Stack Web Engineer period and continued into IRONCREED’s later engineering practice.",
+      "projectContribution": "Sam handled infrastructure architecture, WordPress work, security, incident response and technical documentation for the EMBO Studio relationship.",
+      "contractualContext": "FOP Oksana Dubinetska (subsequent contractual context)",
+      "executor": "Sam Starling",
+      "attribution": "personal"
+    },
+    {
+      "reviewId": "illia-humeniuk-linkedin-2026",
+      "author": "Illia Humeniuk",
+      "recipient": "Sam Starling",
+      "clientId": "illia-humeniuk",
+      "projectIds": ["illia-humeniuk-ecommerce"],
+      "careerContextIds": ["role-2022-middle-full-stack", "freelance", "fop-oksana-dubinetska", "ironcreed"],
+      "relationshipStart": null,
+      "periodNote": "The source recommendation dates to July 2026, within the international Middle Full-Stack Web Engineer period. The project start is unconfirmed. The link to IRONCREED records continuity of engineering practice.",
+      "projectContribution": "Sam supported analysis, planning and implementation for the Helpsinistre WordPress insurance portal.",
+      "contractualContext": "FOP Oksana Dubinetska (institutional context)",
+      "executor": "Sam Starling",
+      "attribution": "personal"
+    }
+  ]
+}

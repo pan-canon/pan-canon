@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source_registry": "governance/SOURCES.json",
+  "dependencies": [
+    {"source_key": "constitution", "kind": "gitlink", "path": ".code-constitution", "scope": "Universal normative source and reference texts"},
+    {"source_key": "licensingPolicy", "kind": "gitlink", "path": ".licensing-policy", "scope": "Root licensing map and original notices"},
+    {"source_key": "publisher", "kind": "external-checkout", "path": "utilities/journal-builder/builder.ps1", "scope": "Native compiler adapter and publisher-owned assets"}
+  ],
+  "indirect_references": [
+    {
+      "parent_source_key": "constitution",
+      "path": ".code-constitution/.licensing-policy",
+      "revision": "6e4c2627717c079827ed4aa9044a5346b3ea3ddb",
+      "scope": "Upstream Constitution's own policy reference, optional for this checkout"
+    }
+  ],
+  "runtime": {
+    "python": "3.11+",
+    "powershell": "7.4+",
+    "pandoc": "3.1+ with matching pandoc-crossref",
+    "pandoc-crossref": "0.3.16+ built for the active Pandoc",
+    "xelatex": "TeX Live 2024+ or locally verified MiKTeX 25.12+",
+    "inkscape": "1.2+",
+    "libraries": "Standard library for publication and governance CLI. PyMuPDF is optional for the rendered PDF audit."
+  }
+}

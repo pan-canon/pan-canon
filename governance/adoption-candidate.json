@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "project": "Canon Beruf",
+  "status": "ratified",
+  "candidateRevision": "0.2.0",
+  "normativeLocale": "en",
+  "constitutionRevision": "7ee225ba60dbade07b4a9941b090e5597d02cd89",
+  "actIds": [
+    "cb-profile-001",
+    "cb-act-publishing-001"
+  ],
+  "ratification": {
+    "ratifier": "Sam Starling",
+    "decision": "adopt",
+    "decisionDate": "2026-12-15",
+    "recordedAt": "2026-12-15T13:33:35+00:00",
+    "edition": "0.2.0",
+    "actIds": [
+      "cb-profile-001",
+      "cb-act-publishing-001"
+    ],
+    "quorum": 1,
+    "threshold": 1,
+    "weight": 1,
+    "roles": [
+      "founder",
+      "editor",
+      "sole ratifier",
+      "transition owner"
+    ],
+    "basis": "Explicit owner confirmation in conversation on 2026-12-15, with English local edition requested.",
+    "publicationAuthority": "separate",
+    "roleCombination": "Expressly confirmed; no additional material conflict disclosed.",
+    "recordNote": "Records the owner’s express decision; timestamp is preparation of this attestation, not a claimed exact message timestamp. No PDF acceptance or third-party permission is inferred."
+  },
+  "effectiveAt": "2026-12-15T13:33:35+00:00",
+  "proposedRatifier": "Sam Starling",
+  "transitionStatus": "ratified",
+  "fileSha256": {
+    "AGENTS.md": "7696097b52e575a83d7f3584f27870c4ff920cfbac48c6d26eed4af0d66244d3",
+    "governance/README.md": "e322e7d4c223a44499216eb12908007d0c6182be1f93e897fc40f78620321a87",
+    "governance/PROFILE.md": "1d0eea59c6a4e1153cfeaa1d9b651fa510aae349ba8e64c5159e1fbb3b39f351",
+    "governance/SOURCES.json": "f31e1ed29ad80374b953ba5364be357c454508d146ee4cdefcc498bac2ebb6b8",
+    "governance/acts.json": "b7dbe1934f662e981250bb76e513fe0ce0f5d79d3c564ff7d45c4c817a410067",
+    "governance/OVERRIDES.md": "b5e25b3f934a13ce0a336f325037b9a4d40561764dab87a02a59a378c0ee74c1",
+    "governance/LICENSE.md": "75e9df5a6cce42e57b5b22cbd2ac34567f8b5cbec2631d6a1f66a9b37e583933",
+    "governance/legislation/PUBLISHING.md": "e49283ad2e4d3bfa6c76fdea0f57d7fb8f96dab015bfef75deb0e21b521711b6",
+    "manifest/dependencies.json": "819983dc8af8852e11e255b55f7e4f45efc54b62b33baea30ede3330dfd1fa99",
+    "manifest/rule-checks.json": "2457fd8227dcc08affccb22567b9d411138917f04964c9e05e0e67485d469383",
+    "LICENSE": "9194bf3593af55bf80180f7a851f2286cff96615fca85c1c135d68bda0a56112",
+    "LICENSE.md": "ed1aa2488147d91cbf1766c3f0eeebad381d228c230bcf1dad0a9e941eb4e38b",
+    "LICENSING-OVERRIDES.md": "3bcd51f827a8e24c696c85ff5da77be08ebe69c8d4f575badee910d8607d0131",
+    "RIGHTS.md": "73481b27f1457791d1e4ba5d4eb8717dc453da01d28b6cd0a396b8ef5ce561bc"
+  }
+}

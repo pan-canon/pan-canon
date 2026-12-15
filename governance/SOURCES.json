@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "constitution": {
+    "repository": "https://github.com/FOP-Oksana-Dubinetska/code-constitution.git",
+    "gitlink": ".code-constitution",
+    "revision": "7ee225ba60dbade07b4a9941b090e5597d02cd89",
+    "normativePath": ".code-constitution/locales/ru/CONSTITUTION_CODE.md",
+    "normativeLocale": "ru",
+    "normativeSha256": "864bf72a9072d394d77d09de40089f8f0f3ecc0ff8f77c41ef173f0852adf2ee",
+    "locales": {
+      "be": ".code-constitution/locales/be/CONSTITUTION_CODE.md",
+      "en": ".code-constitution/locales/en/CONSTITUTION_CODE.md",
+      "ru": ".code-constitution/locales/ru/CONSTITUTION_CODE.md",
+      "uk": ".code-constitution/locales/uk/CONSTITUTION_CODE.md"
+    },
+    "selection": "Pinned Russian universal normative corpus. English is the local normative language; the upstream English text is a reference translation. Upstream repository-specific DEVELOPMENT and portable INTERFACE drafts remain study references. Local enactment follows P10."
+  },
+  "licensingPolicy": {
+    "repository": "https://github.com/FOP-Oksana-Dubinetska/repository-licensing-policy.git",
+    "gitlink": ".licensing-policy",
+    "revision": "7f8362eb8717256148555bbebae95c6801b9dc47",
+    "version": "1.0.0",
+    "policyPath": ".licensing-policy/README.md",
+    "policySha256": "a364210bde8c82f0a8c3fb3cedacfd726870118a0f2156a4b16238dfcd2751a3",
+    "selection": "Scope map, precedence and reference texts. The Canon Beruf licensing model was approved on 2026-12-15; document rights remain independently controlled."
+  },
+  "publisher": {
+    "repository": "https://github.com/Zhovten-Games/zg-journal-template",
+    "revision": "976d86ad35555923aa5e36c0027829b57ff30902",
+    "selection": "Native builder, classes, Pandoc template, fonts and the inline-path filter. Local extensions are recorded in governance/OVERRIDES.md."
+  },
+  "references": [
+    "https://github.com/pan-canon/TheWorldOfCanon/tree/main/at-work/blog-articles",
+    "https://github.com/pan-canon/TheWorldOfCanon/tree/main/at-work/cloudflare",
+    "https://github.com/Zhovten-Games/InterDead/tree/main/governance",
+    "https://github.com/Zhovten-Games/UNAE/tree/main/governance"
+  ],
+  "publicationData": {
+    "chronicle": {
+      "authority": "Current registers of published instances and Adaptations under CORTEX.",
+      "publicSnapshot": "publication/content/news.json",
+      "identities": [
+        "Sam Starling",
+        "Zhovten Games",
+        "IRONCREED"
+      ],
+      "selection": "Verified original dates, public permalinks and explicit eligibility."
+    },
+    "recommendations": {
+      "authority": "Reviews & References — Master Registry for originals and permission. Sales-Department client-base for project relationships.",
+      "publicSnapshot": "publication/overrides/recommendations/approved.json",
+      "selection": "A verified original, an explicit reproduction grant, and a canonical career mapping."
+    },
+    "archive": {
+      "authority": "Documentary source records and rights declarations in the owner’s archive.",
+      "publicDraftSources": "publication/content/evidence/",
+      "selection": "Documentary provenance, source dates, and explicit clearance for reproduced materials."
+    }
+  }
+}

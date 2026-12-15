@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "ruleId": "CB-PUB-001",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "media-boxes",
+          "mechanism": "automated",
+          "command": "python publication/tests/audit_pdf.py .beruf/draft",
+          "fixtureIds": [],
+          "evidence": "Inspect the physical MediaBox on every page and the map rotation."
+        },
+        {
+          "invariantId": "media-boxes-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Inspect the physical MediaBox on every page and the map rotation. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-002",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "native-color-and-code",
+          "mechanism": "automated",
+          "command": "python publication/tests/audit_pdf.py .beruf/draft",
+          "fixtureIds": [],
+          "evidence": "Inspect painted text, code frames, and absence of nested minipage."
+        },
+        {
+          "invariantId": "native-color-and-code-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Inspect painted text, code frames, and absence of nested minipage. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-003",
+      "coverageStatus": "implemented",
+      "invariants": [
+        {
+          "invariantId": "native-build",
+          "mechanism": "automated",
+          "command": ".\\publication\\scripts\\Build-Beruf.ps1 -Mode Draft",
+          "fixtureIds": [],
+          "evidence": "Use the pinned upstream builder and retain its Pandoc and XeLaTeX logs, including any convergence retry."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-004",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "canonical-brand",
+          "mechanism": "automated",
+          "command": "python publication/tests/audit_pdf.py .beruf/draft",
+          "fixtureIds": [],
+          "evidence": "Confirm Hel, title, author and the declared rights label in the raster."
+        },
+        {
+          "invariantId": "canonical-brand-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Confirm Hel, title, author and the declared rights label in the raster. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-005",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "glyphs-and-typography",
+          "mechanism": "automated",
+          "command": "python publication/tests/audit_pdf.py .beruf/draft",
+          "fixtureIds": [],
+          "evidence": "Read rendered headings, small labels, context and document margins."
+        },
+        {
+          "invariantId": "glyphs-and-typography-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Read rendered headings, small labels, context and document margins. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-006",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "navigation",
+          "mechanism": "automated",
+          "command": "python publication/tests/audit_pdf.py .beruf/draft",
+          "fixtureIds": [],
+          "evidence": "Resolve internal destinations, verify printed contents against target pages and retain the four English evidence links."
+        },
+        {
+          "invariantId": "navigation-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Resolve internal destinations, external URLs and four English evidence links. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-007",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "longtable",
+          "mechanism": "automated",
+          "command": "python publication/tests/audit_pdf.py .beruf/draft",
+          "fixtureIds": [],
+          "evidence": "Check five tables and STACKSET destinations against native TeX and painted PDF."
+        },
+        {
+          "invariantId": "longtable-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Check five tables and STACKSET destinations against native TeX and painted PDF. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-008",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "vector-map",
+          "mechanism": "automated",
+          "command": "python publication/tests/audit_pdf.py .beruf/draft",
+          "fixtureIds": [],
+          "evidence": "Inspect the landscape vector map for semantic routing and clipping."
+        },
+        {
+          "invariantId": "vector-map-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Inspect the landscape vector map for semantic routing and clipping. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-009",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "tree-semantics",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Preserve tree rows, anchor related content across page cuts and validate non-empty native Shaded fragments."
+        },
+        {
+          "invariantId": "tree-semantics-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Preserve authored lines and matched continuation markers in linked and plain trees. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-010",
+      "coverageStatus": "implemented",
+      "invariants": [
+        {
+          "invariantId": "native-yaml",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Pandoc parses raw header-includes, authors, abstract and language."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-011",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "human-gates",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Refuse release for missing rights and missing or stale author acceptance."
+        },
+        {
+          "invariantId": "human-gates-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Refuse release for missing rights and missing or stale author acceptance. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-012",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "language",
+          "mechanism": "automated",
+          "command": "python publication/tests/audit_pdf.py .beruf/draft",
+          "fixtureIds": [],
+          "evidence": "Check Cyrillic, native spelling, quote and PDF language metadata."
+        },
+        {
+          "invariantId": "language-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Check Cyrillic, native spelling, quote and PDF language metadata. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-013",
+      "coverageStatus": "implemented",
+      "invariants": [
+        {
+          "invariantId": "soul",
+          "mechanism": "automated",
+          "command": ".\\publication\\scripts\\Build-Beruf.ps1 -Mode Draft",
+          "fixtureIds": [],
+          "evidence": "Verify that the legacy package and real soul implementation load."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-014",
+      "coverageStatus": "implemented",
+      "invariants": [
+        {
+          "invariantId": "literal-paths",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Parse scoped technical tokens without generating Cite nodes."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-015",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "one-canon",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Preserve authorial README bytes, derive identical Chronicle selections and remove the GitHub-only Mermaid disclosure from the PDF projection."
+        },
+        {
+          "invariantId": "one-canon-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Verify that disclosure and Mermaid project correctly and README anchors survive. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-016",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "portable-cli",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Run isolated Python and verify HELGA tool version parsing and explicit selection."
+        },
+        {
+          "invariantId": "portable-cli-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Run isolated Python and verify HELGA tool version parsing and explicit selection. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-017",
+      "coverageStatus": "implemented",
+      "invariants": [
+        {
+          "invariantId": "safe-replace",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Simulate a blocked rename and preserve the previous and staged editions."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-018",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "governance",
+          "mechanism": "automated",
+          "command": ".\\publication\\scripts\\Test-Beruf.ps1 -Mode Governance",
+          "fixtureIds": [],
+          "evidence": "Validate gitlinks, sources, P01–P18, ratification state, file hashes and rule coverage."
+        },
+        {
+          "invariantId": "governance-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Review subject: Validate gitlinks, sources, P01–P18, ratification state, file hashes and rule coverage. Publisher acceptance is attributed separately."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-019",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "public-snapshots",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Validate Chronicle metadata, deterministic selection, managed README bytes and acceptance input invalidation."
+        },
+        {
+          "invariantId": "public-snapshots-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Check the rendered Chronicle, English labels and exact destination URLs."
+        }
+      ]
+    },
+    {
+      "ruleId": "CB-PUB-020",
+      "coverageStatus": "partial",
+      "invariants": [
+        {
+          "invariantId": "documentary-routes",
+          "mechanism": "automated",
+          "command": "python -m unittest discover -s publication/tests -v",
+          "fixtureIds": [],
+          "evidence": "Verify the public recommendation snapshot, independent documentary routes, media staging and closed-source exclusion."
+        },
+        {
+          "invariantId": "documentary-routes-review",
+          "mechanism": "human-review",
+          "fixtureIds": [],
+          "evidence": "Check the source and payload of each independently cleared document."
+        }
+      ]
+    }
+  ]
+}

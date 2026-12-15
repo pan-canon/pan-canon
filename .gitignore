@@ -1,0 +1,4 @@
+/.beruf/
+/site/public/
+**/__pycache__/
+*.py[cod]
