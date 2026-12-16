@@ -121,10 +121,12 @@ def load_manifest():
     if not VERSION.fullmatch(data["editionVersion"]) or not re.fullmatch(r"[a-f0-9]{40}", data["baselineCommit"]):
         raise PublicationError("An edition requires a version and an immutable baseline commit.")
     records = data["governance"]
-    if (set(records) != {"amendment", "rightsClearance"} or len(set(records.values())) != 2
+    required_records = {"amendment", "rightsClearance"}
+    if (set(records) not in (required_records, required_records | {"editorialApproval"})
+            or len(set(records.values())) != len(records)
             or any(not valid_path(path) or not path.startswith("governance/") or not path.endswith(".json")
                    for path in records.values())):
-        raise PublicationError("The edition requires separate amendment and rights clearance records.")
+        raise PublicationError("The edition requires separate governance decision records.")
     labels = data["evidenceContextLabels"]
     if set(labels) != expected_contexts or any(not isinstance(label, str) or not label.strip() for label in labels.values()):
         raise PublicationError("Every evidence context requires its public label.")

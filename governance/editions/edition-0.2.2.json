@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "cb-editorial-approval-0.2.2",
+  "edition": "0.2.2",
+  "decision": {
+    "editor": "Sam Starling",
+    "result": "approved",
+    "date": "2026-12-16",
+    "precision": "day",
+    "scope": "reviewed-editorial-tree"
+  },
+  "decisionSource": "Owner instruction dated 2026-12-16, Canon Beruf 0.2.2, Candidate Tree 0f2e90bade0b57d74dbf82340e30c812bc9e5492, Decision I — Editorial Approval: approved.",
+  "reviewedEditorialTree": "0f2e90bade0b57d74dbf82340e30c812bc9e5492",
+  "reviewedReadmeSha256": "bd59827570bc84c02b6d66b3aeabbe4a26f5d5b5452de7607dfbe13c8393cd3d",
+  "previousAcceptedEdition": {
+    "edition": "0.2.1",
+    "commit": "71d46521d01a9bcf9ee480d3b0afe59161f2db07",
+    "tree": "f2efd83d46d0c762ac1941298bb27f24011647f0"
+  },
+  "rightsClearance": "governance/rights/edition-0.2.2.json",
+  "approvedScope": [
+    "Separate indexes for professional chronology, enduring structures and documentary and technical references.",
+    "Corrected professional intervals and documented intersections.",
+    "The transition from Scuba Space to Glenbotal in 2018–2019, including independent PHP and backend studies and trade-related experience at Carlsberg Ukraine.",
+    "Consistency across the README, SVG map, Mermaid and PDF projections.",
+    "The documented integration of the accepted 0.2.1 edition and entry into force of the repository-first P11 amendment.",
+    "Updated research and publication hierarchy, work in progress, and research statuses, including the frozen Prompt-Literate Workflow.",
+    "Updated professional chronology, international freelance context, interrupted university studies, and ongoing collection of historical evidence.",
+    "Horizontal Manifestation Map and its C++ and WebAssembly practice; expanded publication chronicle and introductory guidance for AI-assisted reading of the main PDF.",
+    "Editorial audit additions to the research and article lineages, attribution, and selected-project cross-index; inherited rights limitations remain applicable."
+  ],
+  "biographicalSource": {
+    "source": "README.md",
+    "anchor": "development-2018-2019",
+    "provenance": "author-supplied",
+    "independentlyVerified": false
+  },
+  "entryIntoForce": {
+    "amendment": "cb-amend-repository-first-001",
+    "source": "governance/observations/repository-first-0.2.1.md",
+    "ref": "refs/heads/main",
+    "pullRequest": 2,
+    "mergeCommit": "71d46521d01a9bcf9ee480d3b0afe59161f2db07",
+    "mergedTree": "f2efd83d46d0c762ac1941298bb27f24011647f0",
+    "acceptedReleaseCommit": "d0dab301de3dad92b8e2f647a3e2b1f33aa06f7a",
+    "observedAt": "2026-12-15T17:42:33Z"
+  },
+  "fileSha256": {
+    "README.md": "4e5b4c03f4a095e5607c5b360b76de631b7376fa2536545d8c68c22687767afb",
+    "RIGHTS.md": "9c1fe19e1e65fd66bd25c59d8227457f65142f5c9cdcca244f41a260ff3df6d8",
+    "governance/README.md": "6484fbceed4d6d25b5ef4e6125a54b2561928c0965fa8ca1a1bc414e27b67913",
+    "governance/amendments/repository-first-0.2.1.json": "4ffbeda67b129cc67a56fb9075961f6e5b8f76ea6976925b6f87f3b85ab0e2e1",
+    "governance/observations/repository-first-0.2.1.md": "49db4fbe223d251f6ad72cbb5a727c0333f670a2478db7d760ff551198df0b5f",
+    "governance/rights/edition-0.2.1.json": "80829e3968dd5b34887467501bff72629bf07e6011bb21b5bd224da4f5214e3e",
+    "governance/rights/edition-0.2.2.json": "9c947f5b005a7dd01bb02d18a0df1e830c8c48f72899c6ab9137f164bd9650e4",
+    "publication/content/news.json": "d78d9e970b9353c5b1d6e14a3009863d681bf15523c4b60f45bf9e8b68381987",
+    "publication/manifest.json": "89a8a94a4dc818959b14fd20d4f5cf04f606136e5af858421dbcc8330edb789d",
+    "publication/overrides/recommendations/approved.json": "aac38e52cd548a104214321dea8ab42f026f8f52f21b1f8ac924654d194563d8",
+    "publication/scripts/chronicle.py": "16fac913de2565d27b650bf5c2a90b9629c038d56371f30daa74f7c82f34b9f5",
+    "publication/scripts/projection.py": "5b39d3ebd6cb12d9538f3fd7f40b142634426c191ab08145ec685d355fa06ef1",
+    "publication/scripts/render.py": "5e74a12c4592edb68f977390f2330b5d591452b596d47e157f6338c85cc3d02e",
+    "publication/tests/test_chronicle.py": "69f564e46a3e4cc4e6cfbbbbc095b4dd50049318e17147268e945a82bd5422e7"
+  }
+}

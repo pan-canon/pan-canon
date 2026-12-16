@@ -25,6 +25,7 @@ SHORT_TREE_ROWS = 12
 INDEPENDENT_TREE_SECTIONS = {
     "LINEAGE COLOR SYSTEM": {"STRUCTURAL IDS", "RULES", "OUTSIDE THE MAP"},
     "BERUF :: CONTENTS": {"SELECTED PROJECTS & ARTIFACTS"},
+    "Glenbotal": {"├── RESPONSIBILITY :: SAM"},
     "SCUBA SPACE": {"├── STATUS"},
     "STACK MODEL": {"EFFECTIVE STACK"},
     "STACKSET CREATION RULE": {"COMPOSITION OVER INHERITANCE"},
@@ -351,8 +352,11 @@ def publish_readme(root, mermaid_disclosure, manifest, map_image):
         if node.tag in HEADINGS:
             anchor_id = node.attrs["id"]
             title = "Context Index" if anchor_id == "contents" else plain_text(node)
-            start = (latex_block(r"\begin{landscape}" + "\n" + r"\thispagestyle{empty}") + "\n\n"
-                     if anchor_id == "beruf-map" else "")
+            start = ""
+            if anchor_id == "beruf-map":
+                start = latex_block(r"\begin{landscape}" + "\n" + r"\thispagestyle{empty}") + "\n\n"
+            elif anchor_id == "documentary-archive":
+                start = latex_block(r"\clearpage") + "\n\n"
             return f"\n\n{start}{HEADINGS[node.tag]} {title} {{#{anchor_id}}}\n\n"
         if node.tag == "img":
             if manifest.get("map") and node.attrs.get("src", "").removeprefix("./") != manifest["map"]:

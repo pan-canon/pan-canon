@@ -168,6 +168,7 @@ def front_page(doc, manifest, agreement):
     if doc["documentType"] != "main":
         page.append(disclosure)
     if doc["documentType"] == "main":
+        page.append('This document is a machine-readable, AI-assisted projection of my professional biography. For targeted reading, you may provide it to your AI assistant and ask questions about the experience, projects, publications or documentary evidence relevant to you. Please consult the linked original sources for verification.')
         page += ["\\clearpage", "\\tableofcontents", "\\clearpage"]
     return "\n\n".join(page) + "\n\n"
 

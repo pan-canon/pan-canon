@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "cb-edition-rights-0.2.2",
+  "edition": "0.2.2",
+  "decision": {
+    "owner": "Sam Starling",
+    "result": "approved",
+    "date": "2026-12-16",
+    "precision": "day",
+    "scope": "reviewed-editorial-content-and-inherited-materials",
+    "additionalReproductionRights": false,
+    "thirdPartyPermissionsIndependentlyVerified": false,
+    "publicationAuthority": "separate"
+  },
+  "decisionSource": "Owner instruction dated 2026-12-16, Canon Beruf 0.2.2, Candidate Tree 0f2e90bade0b57d74dbf82340e30c812bc9e5492, Decision II — Edition Rights Clearance: approved.",
+  "basis": {
+    "edition": "0.2.1",
+    "commit": "71d46521d01a9bcf9ee480d3b0afe59161f2db07",
+    "path": "governance/rights/edition-0.2.1.json"
+  },
+  "editorialApproval": "governance/editions/edition-0.2.2.json",
+  "reviewedEditorialTree": "0f2e90bade0b57d74dbf82340e30c812bc9e5492",
+  "authoredMaterial": {
+    "source": "README.md",
+    "sha256": "4e5b4c03f4a095e5607c5b360b76de631b7376fa2536545d8c68c22687767afb"
+  },
+  "documentIds": [
+    "beruf",
+    "ucoz-ulearn",
+    "scuba-space",
+    "scuba-space-team-feedback",
+    "glenbotal"
+  ],
+  "limitations": [
+    "The owner clears the reviewed editorial content, including the author-supplied 2018–2019 autobiographical account.",
+    "The four documentary texts, 13 historical images, commissioned Hel artwork and derivatives, and attributed contextual quotation retain the 0.2.1 clearance and its rights limits.",
+    "Third-party material and the Hel artwork retain their separate rights regimes. Their reuse remains subject to the existing terms and independently established permissions.",
+    "Closed archives, private contact details, identifiable feedback and unpublished recommendation texts remain outside the cleared material.",
+    "Fresh interactive author acceptance and authorisation for repository integration are separate decisions.",
+    "The revised authored material includes the updated research, publication, professional and educational accounts. Existing attribution, co-authorship and third-party rights limitations remain in force; this decision establishes no new reproduction rights or independent permissions."
+  ]
+}

@@ -3,8 +3,17 @@
 
 [Sam Starling](https://github.com/pan-canon) — Professional History & Documentary Evidence
 
-**Edition 0.2.1 · English edition** · **[Download PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/beruf.pdf)**
+**Edition 0.2.2 · English edition** · **[Download PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/beruf.pdf)**
 <!-- END GENERATED: PUBLICATION HEADER -->
+
+<p><strong>Work in Progress</strong></p>
+
+<p>
+<strong>Programming Languages as Dialects of Formal Grammar</strong> — ongoing research.
+<a href="#artifact-code-constitution">Code Constitution</a> serves as its living core,
+connecting the developing theoretical framework with practical software governance,
+implementation and verification. See <a href="#publication-chronicle">research and publications</a>.
+</p>
 
 <h2 id="beruf-map">BERUF Map</h2>
 
@@ -181,17 +190,20 @@ identifiers preserve the distinction between the **C1 / LEBENSBUND** lineage
 and the **C2 / FOP institutional** lineage, including the individual identity
 of descendants situated at the same depth.
 
-The sections below follow the chronology in reverse order. The carrier
-separates two Middle Full-Stack Web Engineer contexts: 2021–2022 in the
-Russian Federation and 2022–2026 in international practice. Freelance below
-the first node records the historical Russian independent-work context. The
-FOP frame branches above the [international context](#role-2022-middle-full-stack)
-and continues across subsequent roles. The [suspension in 2022](#russia-independent-work)
-marks the transition between these contexts. The dates of formal registration
-and deregistration remain unconfirmed. Institutional descent is recorded by
-the C2 identifiers; the position of a section records its relation to the
-chronology. Technical contexts are specified locally through `STACK` and
-the versioned `STACKSET` definitions in the [technical reference](#stack-model).
+The carrier orders role starts and milestones. Its compact labels use entry
+years or broad phases. The [professional chronology](#professional-chronology)
+gives the recorded duration of each role and shows where roles overlap.
+
+The carrier separates two phases of the same Middle Full-Stack Web Engineer
+role. The Russian Federation phase covers September 2021–2022. The
+international phase covers 2022–August 2026. The lower Freelance node denotes
+the Russian phase. The FOP line branches from the
+[international phase](#role-2022-middle-full-stack) and continues across
+subsequent roles. The [transition in 2022](#russia-independent-work) marks
+the beginning of the international freelance phase. Tax and legal registration dates and individual
+contract dates remain subject to separate evidence. The C1 and C2 identifiers
+express lineage. Technical contexts use local `STACK` entries and versioned
+`STACKSET` definitions in the [technical reference](#stack-model).
 
 <details>
 <summary><strong>Map Annotations: Relations and Entity Types</strong></summary>
@@ -200,7 +212,7 @@ the versioned `STACKSET` definitions in the [technical reference](#stack-model).
 
 | Element | Interpretation |
 | --- | --- |
-| BERUF carrier | Professional and personal chronology; allocation of finite time. |
+| BERUF carrier | Order of entry into professional roles and personal milestones. Role duration appears in the professional chronology. |
 | Above the carrier | Continuing life structures, intentional undertakings, personal milestones and systems extending beyond a single role or period. |
 | Below the carrier | Historical work contexts, attached to the roles in which the work was performed. |
 | Vertical connections | Derivation, attachment, ownership or emergence, as specified by the connected entities. |
@@ -211,7 +223,7 @@ the versioned `STACKSET` definitions in the [technical reference](#stack-model).
 | Subproject | An independently identifiable project layer within a larger project or system. |
 | Artifact | A bounded output capable of outliving its production period: repository, application, publication, build, pipeline, specification or release. |
 | Evidence | A documentary relation to the professional context the material supports. It establishes the scope of that support. Institutional affiliation follows the C1/C2 model. |
-| Editorial-team continuity | A historical relation between Scuba Space and later independent work based on recurring personnel and organizational experience. |
+| Editorial-team continuity | A historical relation between Scuba Space and later independent work through recurring collaborators and working practices. Each role retains its own period. |
 
 <p>
 The upper institutional line connects entities with distinct functions.
@@ -301,9 +313,9 @@ Monospace trees keep the same IDs where doing so improves orientation.
 
 <p>
 The visible reading sequence comprises the authored SVG map, the collapsed
-Mermaid representation, explanatory notes, contents, chronological sections and the
-selected-work overview. The STACKSET registry and its methodological
-definitions form the technical reference at the end of the document.
+Mermaid representation, explanatory notes, contents and the detailed role and
+context records. The contents lead from professional chronology through
+enduring structures to the documentary and technical references.
 </p>
 
 <p>
@@ -317,7 +329,7 @@ visible when the associated records are collapsed.
 
 | Heading | Structural function |
 | --- | --- |
-| H2 | BERUF role, personal milestone, cross-period institutional frame or major document section. |
+| H2 | BERUF role, personal milestone, transition note, cross-period institutional frame or major document section. |
 | H3 | Directly associated organization, practice or context; subdivision of a major document section. |
 | H4 | Project or subsystem nested within an H3 context. |
 
@@ -332,22 +344,45 @@ the professional account.
 
 <h2 id="contents">Contents</h2>
 
-| Period or scope | Role or institutional frame | Associated context |
+<h3 id="professional-chronology">Professional Chronology</h3>
+
+| Period | Role | Context |
 | --- | --- | --- |
-| 2026 | [Senior Full-Stack Web Engineer / Engineering Mentor / Co-Founder](#role-2026-senior-full-stack) | [C2.1.2] [IRONCREED](#ironcreed) |
-| 2025 | [Game Systems Designer / Co-Founder](#role-2025-game-systems-designer) | [C2.1] [Zhovten Games](#zhovten-games); [C2.1.1] [InterDead](#interdead-project-map) |
-| 2022–2026 | [Middle Full-Stack Web Engineer — International](#role-2022-middle-full-stack) | [C2] [FOP Oksana Dubinetska](#fop-oksana-dubinetska) |
-| 2021–2022 | [Middle Full-Stack Web Engineer](#role-2021-middle-full-stack) — Russian Federation | [Freelance](#freelance); [2022 transition](#russia-independent-work) |
-| Cross-period; international-work entry | [C2] [FOP Oksana Dubinetska](#fop-oksana-dubinetska) | Legal and contractual frame for subsequent roles and systems |
-| 2019 | [Junior Full-Stack Web Engineer — WordPress](#role-2019-junior-full-stack) | [Glenbotal](#glenbotal) |
-| 2017 | [Project Manager / Copywriting Team](#role-2017-project-manager) | [Scuba Space](#scuba-space) |
-| 2015 | [Software Test Engineer](#role-2015-software-test) | [uKit](#ukit) |
-| 2015 | [Marriage](#role-2015-marriage) | [C1] [LEBENSBUND](#lebensbund) |
-| 2011 | [Technical Help Desk Specialist](#role-2011-help-desk) | [uCoz](#ucoz) |
-| Documentary evidence | [Evidence and recommendations](#documentary-archive) | [Evidence methodology](#evidence-methodology) · [Professional recommendations and references](#professional-recommendations) |
-| Selected work | [Selected Projects & Artifacts](#selected-work) | [Projects](#selected-projects); [artifacts](#selected-artifacts); [public records](#public-records) |
-| Participation | [Competitions & Collaborative Events](#external-participation) | [uCoz uHackathon](#record-uhackathon); [literary submission](#record-literary-submission) |
-| Technical reference | [Stack Model](#stack-model) | [STACKSET registry](#stackset-registry); [C++ runtime formalization](#stackset-cpp-status) |
+| Aug 2026–present | [Senior Full-Stack Web Engineer / Engineering Mentor / Co-Founder](#role-2026-senior-full-stack) | [IRONCREED](#ironcreed) |
+| Oct 2025–present | [Game Systems Designer / Co-Founder](#role-2025-game-systems-designer) | [Zhovten Games](#zhovten-games) |
+| 2022–Aug 2026 | [Middle Full-Stack Web Engineer — International](#role-2022-middle-full-stack) | [FOP Oksana Dubinetska](#fop-oksana-dubinetska) |
+| Sep 2021–2022 | [Middle Full-Stack Web Engineer — Russian Federation](#role-2021-middle-full-stack) | [Freelance](#freelance), [Russian phase](#russia-independent-work) |
+| Nov 2019–Aug 2021 | [Junior Full-Stack Web Engineer — WordPress](#role-2019-junior-full-stack) | [Glenbotal](#glenbotal) |
+| Oct 2017–Sep 2018 | [Project Manager / Copywriting Team](#role-2017-project-manager) | [Scuba Space](#scuba-space) |
+| Oct 2015–Sep 2017 | [Software Test Engineer](#role-2015-software-test) | [uKit](#ukit) |
+| Dec 2011–Oct 2015 | [Technical Help Desk Specialist](#role-2011-help-desk) | [uCoz](#ucoz) |
+
+[2018–2019 · Professional Development](#development-2018-2019) covers the
+interval between Scuba Space and Glenbotal.
+
+<h3 id="enduring-structures">Enduring Structures &amp; Institutional Lineages</h3>
+
+| ID | Structure | Relation to BERUF |
+| --- | --- | --- |
+| C1 | [LEBENSBUND](#lebensbund) | Continuing shared-life structure since [marriage](#role-2015-marriage) in 2015 |
+| C1.1 | Family Relocation to Spouse's Home Country | Shared-life undertaking within C1 |
+| C1.2 | Parenthood · Tykhon | Parental commitment within C1 since 2017 |
+| C2 | [FOP Oksana Dubinetska](#fop-oksana-dubinetska) | Enters the professional model through the [international phase](#role-2022-middle-full-stack) in 2022 |
+| C2.1 | [Zhovten Games](#zhovten-games) | Studio and production system within the C2 lineage |
+| C2.1.1 | [InterDead](#interdead-project-map) | Game project within Zhovten Games |
+| C2.1.2 | [IRONCREED](#ironcreed) | Applied IT and engineering practice within Zhovten Games |
+
+The <a href="#hel-symbol">Origin of the Hel symbol</a> describes the brand's
+relation to the shared-life and institutional lineages.
+
+<h3 id="documentary-technical-reference">Documentary &amp; Technical Reference</h3>
+
+- [Education](#education)
+- [Documentary Evidence](#documentary-archive) · [Evidence methodology](#evidence-methodology) · [Professional recommendations and references](#professional-recommendations)
+- [Selected Projects & Artifacts](#selected-work) · [Projects](#selected-projects) · [Artifacts](#selected-artifacts) · [Public records](#public-records)
+- [Competitions & Collaborative Events](#external-participation) · [uCoz uHackathon](#record-uhackathon) · [Literary submission](#record-literary-submission)
+- [Stack Model](#stack-model) · [STACKSET registry](#stackset-registry) · [C++ runtime formalization](#stackset-cpp-status)
+- [Publication Chronicle](#publication-chronicle)
 
 <details>
 <summary><strong>Detailed Index: Stacks, Runtime Surfaces and Evidence</strong></summary>
@@ -357,7 +392,7 @@ the professional account.
 <pre>
 BERUF :: CONTENTS
 │
-├── 2026 · <a href="#role-2026-senior-full-stack">Senior Full-Stack Web Engineer / Engineering Mentor / Co-Founder</a>
+├── <a href="#role-2026-senior-full-stack">Senior Full-Stack Web Engineer / Engineering Mentor / Co-Founder</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-web-fullstack-v1">WEB-FULLSTACK@1</a>
@@ -379,7 +414,7 @@ BERUF :: CONTENTS
 │           ├── USE → <a href="#stackset-llm-engineering-v1">LLM-ENGINEERING@1</a>
 │           └── <a href="#ironcreed-stack">OVERRIDE</a>
 │
-├── 2025 · <a href="#role-2025-game-systems-designer">Game Systems Designer / Co-Founder</a>
+├── <a href="#role-2025-game-systems-designer">Game Systems Designer / Co-Founder</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-game-systems-v1">GAME-SYSTEMS@1</a>
@@ -405,11 +440,11 @@ BERUF :: CONTENTS
 │           │
 │           └── <a href="#interdead-research">Research / Engineering Support</a>
 │
-├── 2022–2026 · <a href="#role-2022-middle-full-stack">Middle Full-Stack Web Engineer — International</a>
+├── <a href="#role-2022-middle-full-stack">Middle Full-Stack Web Engineer — International</a>
 │   ├── shared technical role and independent client work
 │   └── [C2] <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>
 │
-├── 2021–2022 · <a href="#role-2021-middle-full-stack">Middle Full-Stack Web Engineer</a> — Russian Federation
+├── <a href="#role-2021-middle-full-stack">Middle Full-Stack Web Engineer</a> — Russian Federation
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-web-fullstack-v1">WEB-FULLSTACK@1</a>
@@ -422,11 +457,7 @@ BERUF :: CONTENTS
 │       ├── client / project work
 │       └── <a href="#russia-independent-work">Russian freelance</a>
 │
-├── [C2] <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>
-│   ├── legal / contractual frame spanning later roles and systems
-│   └── <a href="#hel-symbol">Origin of the Hel symbol</a>
-│
-├── 2019 · <a href="#role-2019-junior-full-stack">Junior Full-Stack Web Engineer — WordPress</a>
+├── <a href="#role-2019-junior-full-stack">Junior Full-Stack Web Engineer — WordPress</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-web-fullstack-v1">WEB-FULLSTACK@1</a>
@@ -438,7 +469,7 @@ BERUF :: CONTENTS
 │       ├── premium-spirits subscription-commerce platform
 │       └── <a href="#evidence-glenbotal">Glenbotal documentary record</a>
 │
-├── 2017 · <a href="#role-2017-project-manager">Project Manager / Copywriting Team</a>
+├── <a href="#role-2017-project-manager">Project Manager / Copywriting Team</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-editorial-pm-v1">EDITORIAL-PM@1</a>
@@ -448,7 +479,7 @@ BERUF :: CONTENTS
 │       ├── <a href="#scuba-space-stack">STACK / OVERRIDE</a>
 │       └── <a href="#evidence-scuba-space">Scuba Space records</a>
 │
-├── 2015 · <a href="#role-2015-software-test">Software Test Engineer</a>
+├── <a href="#role-2015-software-test">Software Test Engineer</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-qa-web-v1">QA-WEB@1</a>
@@ -457,13 +488,7 @@ BERUF :: CONTENTS
 │   └── <a href="#ukit">uKit</a>
 │       └── <a href="#ukit-stack">STACK / OVERRIDE</a>
 │
-├── 2015 · <a href="#role-2015-marriage">Marriage</a>
-│   │
-│   └── [C1] <a href="#lebensbund">LEBENSBUND</a>
-│       ├── [C1.1] Family Relocation to Spouse's Home Country
-│       └── [C1.2] 2017 · Parenthood · Tykhon
-│
-└── 2011 · <a href="#role-2011-help-desk">Technical Help Desk Specialist</a>
+└── <a href="#role-2011-help-desk">Technical Help Desk Specialist</a>
     │
     ├── STACK
     │   ├── USE → <a href="#stackset-support-web-v1">SUPPORT-WEB@1</a>
@@ -479,11 +504,12 @@ BERUF :: CONTENTS
 │
 ├── <a href="#selected-projects">Projects</a>
 │   ├── <a href="#project-interdead">InterDead</a>
-│   └── <a href="#project-elaris-process-optimization">003 · Process Optimization — Elaris Studio Games</a>
+│   ├── <a href="#project-elaris-process-optimization">003 · Process Optimization — Elaris Studio Games</a>
+│   └── <a href="#project-hmap">Horizontal Manifestation Map (HMAP)</a>
 │
 ├── <a href="#selected-artifacts">Artifacts</a>
 │   ├── <a href="#artifact-ukit-kb">uKit Knowledge Base</a>
-│   ├── <a href="#glenbotal">Glenbotal</a>
+│   ├── <a href="#glenbotal">Glenbotal subscription platform</a>
 │   ├── <a href="#artifact-psyframework">PsyFramework</a>
 │   ├── <a href="#artifact-safe-blind-zones">Safe / Blind Zones — Live Tester</a>
 │   ├── <a href="#artifact-request-log">IRONCREED Request Log</a>
@@ -683,6 +709,7 @@ IRONCREED
 │       └── <a href="https://github.com/IRONCREED/prompt-literate-workflow">Prompt-Literate Workflow</a>
 │           bounded generation / review /
 │           validation / traceable acceptance
+│           published method; development on hold
 │
 ├── SYSTEMS / METHODS
 │   ├── <a href="https://wordpress.org/plugins/ironcreed-request-log/">IRONCREED Request Log</a>
@@ -1101,8 +1128,7 @@ INTERDEAD
 <h2 id="role-2022-middle-full-stack">2022–2026 · Middle Full-Stack Web Engineer — International</h2>
 
 <p>
-After the suspension of my earlier Russian business activity in 2022,
-my independent client work continued in the international context through
+From 2022, my independent client work developed in the international context through
 <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>. The international
 phase extended through August 2026, when IRONCREED became the primary
 branded engineering practice. The year 2022 marks a professional transition;
@@ -1111,9 +1137,10 @@ separate evidence.
 </p>
 
 <p>
-The shared engineering responsibilities, STACK and STACKSET references for the
-September 2021–August 2026 professional period are recorded in the
-<a href="#role-2021-middle-full-stack">Middle Full-Stack Web Engineer</a> role record below.
+Both phases share one technical record for September 2021–August 2026.
+The <a href="#role-2021-middle-full-stack">Middle Full-Stack Web Engineer</a>
+record below documents the common engineering responsibilities, STACK and
+STACKSET references.
 </p>
 
 ---
@@ -1127,16 +1154,15 @@ September 2021–August 2026 professional period are recorded in the
 <br>
 
 <p>
-From September 2021 to August 2026, I worked independently across
-client-side and server-side web development, integrations, deployment,
-existing infrastructure, and ongoing production support. The role covers
-the Russian Federation context in 2021–2022 and the international context
-in 2022–2026. Its shared technical record applies to both phases.
+The Russian phase began in September 2021 and ran until the professional
+transition in 2022. Across both phases, from September 2021 to August 2026,
+I worked independently in client-side and server-side web development,
+integrations, deployment, existing infrastructure and production support.
 </p>
 
 <p>
-This period became the bridge between employment-based engineering and
-the later IRONCREED practice. The work remained client- and project-oriented,
+This period connected my earlier WordPress contract work with the later
+IRONCREED practice. The work remained client- and project-oriented,
 but expanded from implementation into consulting, code review, onboarding,
 technical decisions, delivery, and practical knowledge transfer.
 </p>
@@ -1144,8 +1170,9 @@ technical decisions, delivery, and practical knowledge transfer.
 <pre>
 ROLE :: MIDDLE FULL-STACK WEB ENGINEER
 │
-├── PERIOD
-│   └── September 2021–August 2026
+├── SHARED ROLE PERIOD
+│   ├── September 2021–2022 · Russian Federation
+│   └── <a href="#role-2022-middle-full-stack">2022–August 2026 · International</a>
 │
 ├── CONTEXT
 │   └── <a href="#freelance">Self-Employed / Freelance</a>
@@ -1186,7 +1213,7 @@ ROLE :: MIDDLE FULL-STACK WEB ENGINEER
     ├── <a href="#freelance">Freelance</a>
     ├── <a href="#lebensbund">LEBENSBUND</a>
     └── <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>
-        legal / contractual frame that continues into later systems
+        legal / contractual frame for the international phase and later systems
 </pre>
 
 </details>
@@ -1267,19 +1294,19 @@ FREELANCE
 <h3 id="russia-independent-work">Russian freelance — historical context</h3>
 
 <details>
-<summary><strong>Post–Scuba Space work, suspension in 2022 and international freelance</strong></summary>
+<summary><strong>Collaborator continuity and transition to international freelance</strong></summary>
 
 <br>
 
-After my work at Scuba Space, I continued independent professional activity,
-including work under the Russian Federation's self-employed tax status.
 At Scuba Space I led the team of writers and editors that produced and
 maintained the catalogue's written material. I kept in touch professionally
-with several colleagues after their time on that team, and some worked with
-me again on independent projects.
+with several former colleagues, and some later worked with me on independent
+projects. My Russian independent activity included work under the Russian
+Federation's self-employed tax status. The dates for the full-stack phase
+belong to its [role record](#role-2021-middle-full-stack).
 
-I suspended my earlier business activity in the Russian Federation in 2022.
-The 2022 boundary on the carrier records the suspension of that activity. The dates of tax registration
+The 2022 boundary on the carrier marks the transition to international freelance.
+The dates of tax registration
 and formal termination of the status remain unconfirmed, as do the end dates of
 individual engagements. Subsequent international freelance developed within
 the institutional and contractual framework of [FOP Oksana
@@ -1343,6 +1370,8 @@ FOP OKSANA DUBINETSKA
 │   └── [C2] FOP Oksana Dubinetska
 │       └── [C2.1] <a href="#zhovten-games">Zhovten Games</a>
 │           studio / production system
+│           ├── [C2.1.1] <a href="#interdead-project-map">InterDead</a>
+│           │   game project
 │           └── [C2.1.2] <a href="#ironcreed">IRONCREED</a>
 │               applied IT / engineering practice
 │
@@ -1399,7 +1428,7 @@ ROLE :: JUNIOR FULL-STACK WEB ENGINEER — WORDPRESS
 ├── PERIOD
 │   └── November 2019–August 2021
 │
-├── EMPLOYMENT
+├── ENGAGEMENT TYPE
 │   └── Contract
 │
 ├── LOCATION
@@ -1472,18 +1501,16 @@ Glenbotal
 ├── TYPE
 │   └── premium-spirits business / subscription commerce
 │
-├── PERIOD
+├── ENGAGEMENT PERIOD
 │   └── November 2019–August 2021
 │
-├── EMPLOYMENT
+├── ENGAGEMENT TYPE
 │   └── Contract
 │
-├── LOCATION
+├── PROJECT LOCATION
 │   └── United Kingdom / Remote
 │
-├── STATUS
-│   └── completed / historical
-│
+├── ENGAGEMENT STATUS · completed / historical
 ├── RESPONSIBILITY :: SAM
 │   ├── Junior Full-Stack Web Engineer — WordPress
 │   ├── WordPress / WooCommerce development
@@ -1510,6 +1537,15 @@ Glenbotal
 </pre>
 
 </details>
+
+---
+
+<h2 id="development-2018-2019">2018–2019 · Professional Development</h2>
+
+After finishing my work with [Scuba Space](#scuba-space) in September
+2018, I focused on learning backend development and PHP. I also gained
+trade-related work experience at Carlsberg Ukraine outside software
+engineering. My [Glenbotal](#glenbotal) contract began in November 2019.
 
 ---
 
@@ -1595,11 +1631,11 @@ SCUBA SPACE
 ├── TYPE
 │   └── historical organization / contract context
 │
-├── PERIOD
+├── ENGAGEMENT PERIOD
 │   └── October 2017–September 2018
 │
 ├── STATUS
-│   └── completed / historical
+│   └── completed / historical engagement
 │
 ├── RESPONSIBILITY :: SAM
 │   ├── Project Manager, Copywriting Team
@@ -1758,14 +1794,14 @@ intersect with professional systems while retaining their own scope.
 <pre>
 MILESTONE :: MARRIAGE
 │
-├── PERIOD
-│   └── 2015–present
+├── EVENT
+│   └── 2015 · marriage
 │
 ├── TYPE
 │   └── personal milestone / shared-life origin
 │
 ├── CONTEXT
-│   └── [C1] <a href="#lebensbund">LEBENSBUND</a>
+│   └── [C1] <a href="#lebensbund">LEBENSBUND</a> · continuing shared-life structure
 │
 ├── BERUF SEMANTICS
 │   ├── consumes and organizes the same finite time resource
@@ -1791,8 +1827,9 @@ MILESTONE :: MARRIAGE
 
 <p>
 LEBENSBUND represents the enduring shared-life and future-building axis
-that begins with marriage and continues through family relocation,
-parenthood with Tykhon, and the later professional trajectory.
+that begins with the <a href="#role-2015-marriage">Marriage</a> milestone
+and continues through family relocation, parenthood with Tykhon, and
+the later professional trajectory.
 </p>
 
 <p>
@@ -1960,7 +1997,17 @@ uCOZ
 
 ---
 
+<h2 id="education">Education</h2>
+
+<p><strong>Ufa State University of Economics and Service (USUES)</strong> · 2012–2014</p>
+
+<p>Studies in Informatics and Information Technology, 2012–2014. Education was interrupted due to relocation to another country. No academic degree was awarded.</p>
+
+---
+
 <h2 id="documentary-archive">Documentary Evidence</h2>
+
+<p>The collection of historical documentary evidence is ongoing. The materials below represent the evidence collected and cleared for publication to date; further records may be added as they are recovered and reviewed.</p>
 
 <!-- BEGIN GENERATED: DOCUMENTARY EVIDENCE -->
 | Career context | Documentary record | PDF Edition |
@@ -1977,22 +2024,28 @@ uCOZ
 
 <h3 id="evidence-ucoz-ulearn">uCoz / uLearn</h3>
 
-The record distinguishes historical project material from a former colleague's
-consent to act as a reference when contacted. That consent
-covers direct confirmation in the circumstances agreed with the colleague.
+The uLearn examples illustrate newsletter layout work. The January 2016
+newsletter dates from the QA period. The role dates and individual work
+described in the record come from the author's account. A former colleague's
+consent covers direct confirmation in the agreed circumstances.
 
 <h3 id="evidence-scuba-space">Scuba Space</h3>
 
-The project record documents the service and the author's account of his work.
-The November 2018 team feedback concerns earlier editorial collaboration and,
-in some cases, cooperation outside Scuba Space. Attribution of each original
-item and permission to reproduce it are reviewed individually.
+The project record covers the service and the author's October 2017–September
+2018 account. The 2019 public reference documents the product. A secondary
+register places the Cypriot company's registration in April 2018. The
+contracting party remains unconfirmed. The team feedback was collected on
+6–9 November 2018 and concerns earlier editorial
+collaboration, including some work outside Scuba Space. The relation to
+later independent work concerns recurring collaborators. Attribution and
+permission to reproduce original material are assessed by item.
 
 <h3 id="evidence-glenbotal">Glenbotal</h3>
 
-The project record connects the active trade name and publicly documented
-business to the work described by the author. The record describes the
-November 2019–August 2021 engagement and its scope as author-supplied.
+The project record uses the Glenbotal trade name for the author's
+November 2019–August 2021 engagement. The UK corporate register dates the
+company's incorporation to November 2020. Identifying the specific
+contracting party requires separate evidence.
 
 <h3 id="professional-recommendations">Professional Recommendations &amp; References</h3>
 
@@ -2027,10 +2080,10 @@ to publish and acceptance of the assembled edition are separate decisions.
 <h2 id="selected-work">Selected Projects &amp; Artifacts</h2>
 <a id="project-interdead"></a>
 <a id="project-elaris-process-optimization"></a>
+<a id="project-hmap"></a>
 <a id="artifact-ukit-kb"></a>
 <a id="artifact-psyframework"></a>
 <a id="artifact-request-log"></a>
-<a id="record-uhackathon"></a>
 <a id="record-wordpress-profile"></a>
 <a id="artifact-safe-blind-zones"></a>
 <a id="artifact-code-constitution"></a>
@@ -2067,7 +2120,7 @@ remain available.
 <a id="selected-artifacts"></a>
 <a id="public-records"></a>
 <details>
-<summary><strong>2 selected projects · 11 selected artifacts · 2 public records</strong></summary>
+<summary><strong>3 selected projects · 11 selected artifacts · 2 public records</strong></summary>
 
 <br>
 
@@ -2090,34 +2143,48 @@ SELECTED WORK
 │   │   └── INTERNAL MAP
 │   │       └── <a href="#interdead-project-map">architecture, runtimes and research contours</a>
 │   │
-│   └── 003 · Process Optimization — Elaris Studio Games
+│   ├── 003 · Process Optimization — Elaris Studio Games
+│   │   │
+│   │   ├── TYPE
+│   │   │   └── completed consulting project
+│   │   │
+│   │   ├── PERIOD
+│   │   │   └── October 2025–September 2026
+│   │   │
+│   │   ├── CONTEXT
+│   │   │   └── Elaris Studio Games
+│   │   │
+│   │   ├── SCOPE
+│   │   │   ├── task decomposition
+│   │   │   ├── backlog structuring
+│   │   │   ├── phase planning
+│   │   │   ├── risk identification
+│   │   │   ├── acceptance criteria
+│   │   │   └── workflow stabilization
+│   │   │
+│   │   ├── RESULT
+│   │   │   └── a more explicit and predictable development workflow
+│   │   │       during a period of organizational difficulty
+│   │   │
+│   │   └── STACK
+│   │       ├── USE → <a href="#stackset-process-optimization-v1">PROCESS-OPTIMIZATION@1</a>
+│   │       └── OVERRIDE
+│   │           └── NOTE → project-management tooling is omitted
+│   │                      where it is not independently documented
+│
+│   └── <a href="https://github.com/FOP-Oksana-Dubinetska/horizontal-manifestation-map">Horizontal Manifestation Map (HMAP)</a>
 │       │
 │       ├── TYPE
-│       │   └── completed consulting project
+│       │   └── C++ learning and architecture-planning project
 │       │
 │       ├── PERIOD
-│       │   └── October 2025–September 2026
+│       │   └── begun in 2026
 │       │
 │       ├── CONTEXT
-│       │   └── Elaris Studio Games
-│       │
-│       ├── SCOPE
-│       │   ├── task decomposition
-│       │   ├── backlog structuring
-│       │   ├── phase planning
-│       │   ├── risk identification
-│       │   ├── acceptance criteria
-│       │   └── workflow stabilization
-│       │
-│       ├── RESULT
-│       │   └── a more explicit and predictable development workflow
-│       │       during a period of organizational difficulty
+│       │   └── independent C++ and WebAssembly practice
 │       │
 │       └── STACK
-│           ├── USE → <a href="#stackset-process-optimization-v1">PROCESS-OPTIMIZATION@1</a>
-│           └── OVERRIDE
-│               └── NOTE → project-management tooling is omitted
-│                          where it is not independently documented
+│           └── <a href="#stackset-cpp-status">C++20 core / native CLI / WebAssembly projection</a>
 │
 ├── PUBLIC RECORDS
 │   │
@@ -2167,7 +2234,7 @@ SELECTED WORK
     │       └── product Q&amp;A / help content created before the
     │           transition into dedicated uKit software testing
     │
-    ├── <a href="#glenbotal">Glenbotal</a>
+    ├── <a href="#glenbotal">Glenbotal subscription platform</a>
     │   │
     │   ├── ORIGIN
     │   │   └── <a href="#role-2019-junior-full-stack">November 2019–August 2021 · WordPress engineering contract</a>
@@ -2244,6 +2311,7 @@ SELECTED WORK
     │   │
     │   ├── STATUS
     │   │   └── published in the WordPress.org Plugin Directory / maintained
+    │   │       public SVN release v1.0.0 · 2026-09-22
     │   │
     │   └── RESULT
     │       └── structured logging for requests that reach WordPress,
@@ -2299,7 +2367,7 @@ SELECTED WORK
     │       ├── USE → <a href="#stackset-research-publishing-v1">RESEARCH-PUBLISHING@1</a>
     │       └── OVERRIDE
     │           └── NOTE → Prompt-Literate Workflow emerged as
-    │                      a separately maintained applied method
+    │                      a separately published applied method
     │
     ├── <a href="https://github.com/IRONCREED/prompt-literate-workflow">Prompt-Literate Workflow</a>
     │   │
@@ -2310,11 +2378,14 @@ SELECTED WORK
     │   │   └── engineering methodology / repository
     │   │
     │   ├── STATUS
-    │   │   └── released / maintained
+    │   │   └── published / development on hold
     │   │
     │   ├── RESULT
     │   │   └── bounded human-authored workflow for LLM-assisted
     │   │       generation, review, testing and traceable acceptance
+    │   │
+    │   ├── REFERENCE
+    │   │   └── DOI → <a href="https://doi.org/10.5281/zenodo.20684079">10.5281/zenodo.20684079</a>
     │   │
     │   └── STACK
     │       ├── USE → <a href="#stackset-llm-engineering-v1">LLM-ENGINEERING@1</a>
@@ -2335,6 +2406,9 @@ SELECTED WORK
     │   ├── RESULT
     │   │   └── research on language, perception and media channels
     │   │       as systems of vulnerability in horror / science fiction
+    │   │
+    │   ├── REFERENCE
+    │   │   └── DOI → <a href="https://doi.org/10.5281/zenodo.19773963">10.5281/zenodo.19773963</a>
     │   │
     │   └── STACK
     │       ├── USE → <a href="#stackset-research-publishing-v1">RESEARCH-PUBLISHING@1</a>
@@ -2405,6 +2479,7 @@ and selected work. Entries connect each event with its professional context
 and published record.
 </p>
 
+<a id="record-uhackathon"></a>
 <details>
 <summary><strong>2015 · uCoz uHackathon · team participation</strong></summary>
 
@@ -2792,7 +2867,7 @@ LLM-ENGINEERING@1
 <h3 id="stackset-cpp-status">C++ Runtime Formalization</h3>
 
 <details>
-<summary><strong>C++ normalization status and future STACKSET</strong></summary>
+<summary><strong>C++ practice and InterDead runtime normalization</strong></summary>
 
 <br>
 
@@ -2804,7 +2879,16 @@ definition of a sufficiently stable implementation environment.
 </p>
 
 <p>
-The stack model records verified technical contexts. A C++ STACKSET
+<a href="https://github.com/FOP-Oksana-Dubinetska/horizontal-manifestation-map">Horizontal Manifestation Map (HMAP)</a>
+is a separate practical C++ learning and architecture-planning project begun in 2026.
+Its C++20 core supports a native CLI and a WebAssembly projection with a TypeScript
+interface. The implementation uses CMake, Ninja, Emscripten, Catch2 and CTest.
+HMAP records intentions, components, contracts and their relations; it provides
+practical experience in C++ and WebAssembly outside the InterDead runtime contour.
+</p>
+
+<p>
+The stack model records verified technical contexts. The planned InterDead C++ runtime STACKSET
 therefore requires an account of the implemented runtime environment:
 build system, tests, dependency model, WebAssembly boundary, Unreal
 adapter, runtime contracts and associated tooling. These components
@@ -2812,7 +2896,7 @@ establish the scope and evidential basis of the canonical bundle.
 </p>
 
 <pre>
-C++ STATUS
+INTERDEAD C++ STATUS
 
 C++
 │
@@ -2863,9 +2947,104 @@ has already been established.
 
 <h2 id="publication-chronicle">Publication Chronicle</h2>
 
-<p>Titles of non-English publications are translated for this edition; linked originals retain their original language.</p>
+<p>Titles of non-English publications are translated for this edition; linked originals retain their original language. The social chronology records confirmed public posts; it is distinct from the research and software bibliography.</p>
+
+<p>
+The research record follows the thematic structure of the
+<a href="https://github.com/Zhovten-Games/InterDeadReferenceLibrary/tree/main/research">InterDead Reference Library</a>.
+The 2026 bibliography records identified research publications, methodological derivatives and
+practical applications. The publication year is used where a precise date has not
+been established in the verified source record. This register is cumulative and
+will be extended as additional public records are verified.
+</p>
+
+<details>
+<summary><strong>Research lineages · 2026</strong></summary>
+
+<br>
+
+<pre>
+RESEARCH :: 2026
+│
+├── Language, perception and horror
+│   ├── <a href="https://doi.org/10.5281/zenodo.19773963">Canon Horror Series: Language as Infection</a>
+│   │   and the Systems of Horror
+│   └── <a href="https://web.zhovten.games/en/research/from-body-to-signal">From Body to Signal</a> · public adaptation
+│
+├── Literate Programming and software archaeology
+│   ├── <a href="https://doi.org/10.5281/zenodo.20608558">Literate Programming: Donald Knuth, WEB,</a>
+│   │   and Contemporary Workflows
+│   ├── <a href="https://web.zhovten.games/en/programming/why-documentation-matters">Why Documentation Matters</a> · public adaptation
+│   ├── <a href="https://zenodo.org/records/20684079">Prompt-Literate Workflow</a> · development on hold
+│   └── Practical derivatives and related methods
+│       ├── <a href="#project-hmap">HMAP</a>
+│       └── SPIDER
+│
+└── Constitutional engineering
+    ├── <a href="https://doi.org/10.5281/zenodo.21894242">Code Constitution: Software Architecture</a>
+    │   as a Normative Order
+    └── <a href="https://web.zhovten.games/en/series/the-constitution-that-runs">The Constitution That Runs</a>
+</pre>
+
+<p>
+Code Constitution develops a constitutional approach to software architecture
+and AI-assisted engineering. Related constitutional principles are also implemented
+in <a href="https://github.com/github/spec-kit">GitHub's Spec Kit</a> for specification-driven development.
+Prompt-Literate Workflow remains a published methodological work; further development
+is currently on hold following the transition to Code Constitution and more flexible
+approaches to AI-assisted software engineering.
+</p>
+
+</details>
+
+<details>
+<summary><strong>Engineering publications and software releases · 2026</strong></summary>
+
+<br>
+
+<pre>
+ENGINEERING :: 2026
+│
+├── 2026-09-22 · Software release
+│   └── <a href="https://wordpress.org/plugins/ironcreed-request-log/">IRONCREED Request Log</a> · v1.0.0
+│       <a href="https://profiles.wordpress.org/ironcreed/">WordPress.org release record</a> · SVN r3706571
+│
+├── 2026-09-02 · Public site editions (revision date)
+│   ├── <a href="https://web.zhovten.games/en/research/from-body-to-signal">From Body to Signal:</a>
+│   │   How Horror Relocated Fear into the Systems of Perception · v1.1
+│   ├── <a href="https://web.zhovten.games/en/programming/why-documentation-matters">Why Documentation Matters:</a>
+│   │   How a Decision Outlives Its Author · v1.1
+│   └── <a href="https://web.zhovten.games/en/series/the-constitution-that-runs">The Constitution That Runs</a> · v1.2 · 7/7
+│       ├── <a href="https://web.zhovten.games/en/research/connect-america-how-article-vii-bootstraps-a-republic">VII · Connect America</a>
+│       │   How Article VII Bootstraps a Republic
+│       ├── <a href="https://web.zhovten.games/en/research/what-america-trusts-how-article-vi-assembles-the-supreme-order">VI · What America Trusts</a>
+│       │   How Article VI Assembles the Supreme Order
+│       ├── <a href="https://web.zhovten.games/en/research/update-america-how-article-v-changes-the-constitutional-kernel">V · Update America</a>
+│       │   How Article V Changes the Constitutional Kernel
+│       ├── <a href="https://web.zhovten.games/en/research/link-america-how-article-iv-turns-the-states-into-a-federal-network">IV · Link America</a>
+│       │   How Article IV Turns the States into a Federal Network
+│       ├── <a href="https://web.zhovten.games/en/research/adjudicate-america-how-article-iii-turns-a-conflict-into-an-enforceable-judgment">III · Adjudicate America</a>
+│       │   How Article III Turns a Conflict into an Enforceable Judgment
+│       ├── <a href="https://web.zhovten.games/en/research/execute-america-how-article-ii-turns-a-decision-into-action">II · Execute America</a>
+│       │   How Article II Turns a Decision into Action
+│       └── <a href="https://web.zhovten.games/en/research/write-america-how-article-i-turns-intent-into-general-law">I · Write America</a>
+│           How Article I Turns Intent into General Law
+│
+└── Related publishing infrastructure
+    └── <a href="#artifact-zg-journal-template">ZG Journal Template</a>
+</pre>
+
+<p>The public site essays above are co-authored by Sam Starling and Oksana Dubinetska. The dates shown for these essays identify their published site revisions; they do not establish the dates of first publication. Translations are treated as projections of the same work. Software releases retain their institutional provenance in the linked source records.</p>
+
+</details>
+
+<details>
+<summary><strong>Chronological register · confirmed public posts</strong></summary>
+
+<br>
 
 <!-- BEGIN GENERATED: PUBLICATION CHRONICLE -->
+- 2026-12-13 — FANDOM.COM DOMAIN REGISTERED — meme — [Telegram](https://t.me/systems_thinking_log/15)
 - 2026-12-11 — The Fragmented World of Literate Programming — [Telegram](https://t.me/systems_thinking_log/12)
 - 2026-12-11 — A Map of Literate Programming — [Telegram](https://t.me/systems_thinking_log/13)
 - 2026-12-10 — Software Archaeology — CWEB 3.0 and 3.1 — [LinkedIn](https://www.linkedin.com/posts/pan-canon_cweb-30-august-1993-sources-found-in-ctans-activity-7536843597804113920-raKn) · [Facebook](https://www.facebook.com/share/p/19qn47gWe6/)
@@ -2873,6 +3052,7 @@ has already been established.
 - 2026-12-10 — The Journey of a Single Click — 01. Who Else Hears Our Signal? — [Telegram](https://t.me/systems_thinking_log/10)
 - 2026-12-08 — Cold Outreach Automation — Personalization — [LinkedIn](https://lnkd.in/p/dvfNbGXJ)
 - 2026-12-08 — Clean Architecture — 01. What Are Design and Architecture? — [Telegram](https://t.me/systems_thinking_log/7)
+- 2026-12-06 — Martians and Earth Robots — comic — [Telegram](https://t.me/systems_thinking_log/5)
 - 2026-12-02 — The Journey of a Single Click — 00. Why Someone Needed Our Click — [Telegram](https://t.me/systems_thinking_log/2)
 - 2026-11-22 — IRONCREED Request Log — personal commentary — [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7530078367753211904/)
 - 2026-11-22 — Literate Programming — methodological continuation: SPIDER and HMAP — [LinkedIn](https://lnkd.in/p/eVb4_Ygu)
@@ -2882,3 +3062,5 @@ has already been established.
 - 2026-09-29 — Literate Programming — personal research note — [Facebook](https://www.facebook.com/share/p/1F8DWeHx8s/)
 - 2026-09-28 — InterDead website — personal commentary — [Facebook](https://www.facebook.com/share/p/19PsVBxrFe/)
 <!-- END GENERATED: PUBLICATION CHRONICLE -->
+
+</details>

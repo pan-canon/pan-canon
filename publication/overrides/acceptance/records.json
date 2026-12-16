@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "inputs": {
-    "sourceSha256": "1fc240a2ea4d4254b4134bfebb032bb7163c6386810a5a7b4ba8b34f6cedc271",
+    "sourceSha256": "0d7fb80f551df5af08ccd01e0432ddc5a9b1f93f3c82e6817e0a5390b2aec49b",
     "imageSha256": {
       "assets/beruf-map-v.0.1.7.svg": "ca1c1f1f291523518cb5938292f4d3f1d39b0f40bbc161f418bf7e04b3df6069",
       "publication/branding/canon-beruf/hel.png": "573a1e1185c10936121e57c9c1cb96c982fa58983ddd91f757b51fe216688ccf",
@@ -23,7 +23,7 @@
       "site/assets/social-card.png": "812bab399423e96e25d6434767d1ecd06d1a49cec1719f920eb682c17271b8d9"
     },
     "recommendationSnapshotSha256": "aac38e52cd548a104214321dea8ab42f026f8f52f21b1f8ac924654d194563d8",
-    "publicationChronicleSha256": "4bb246e55a2f7392f5ec1d5ef67e7dddbfcda14a1c9d3926423e76ebfe7e7c16",
+    "publicationChronicleSha256": "d78d9e970b9353c5b1d6e14a3009863d681bf15523c4b60f45bf9e8b68381987",
     "pipelineCommit": "976d86ad35555923aa5e36c0027829b57ff30902"
   },
   "mapFormat": "vector",
@@ -37,31 +37,31 @@
   "documents": [
     {
       "documentId": "beruf",
-      "documentVersion": "0.2.1",
-      "reviewedDraftSha256": "030d9108d03ec79f92ff1e79f09354b980595027e2af3749d1a42af2debf61f1"
+      "documentVersion": "0.2.2",
+      "reviewedDraftSha256": "61dab5c6d6e39d16d12c02d1ac9046e5126c39f5a5e4f6b8cb410e9edc01314b"
     },
     {
       "documentId": "ucoz-ulearn",
-      "documentVersion": "0.2.1",
-      "reviewedDraftSha256": "3b3371c606db27560f9cd2e034cc36da7f1c4244ae8861e7ea16c2c424c1a05c"
+      "documentVersion": "0.2.2",
+      "reviewedDraftSha256": "c4b57252b01371c2bbde3a4b9c03241e593b05ec94fcea421b1b856653367b18"
     },
     {
       "documentId": "scuba-space",
-      "documentVersion": "0.2.1",
-      "reviewedDraftSha256": "2551750d5a160d36291adb3a64e9f746aa6c5d8e7ee9842f6cbe6e40bb578e81"
+      "documentVersion": "0.2.2",
+      "reviewedDraftSha256": "98c169942a58aba809b42befe85d8909c232bef25de562edab1a6a5fc19b24a9"
     },
     {
       "documentId": "scuba-space-team-feedback",
-      "documentVersion": "0.2.1",
-      "reviewedDraftSha256": "1a5acc515c955f34830bc06ea8fd96f1de1dd6c063f0ece8d785c7b10f05cdfe"
+      "documentVersion": "0.2.2",
+      "reviewedDraftSha256": "6441461f4b13bf7cbd232b6a954f2059bcf32e7387047422917e13565fce3e6d"
     },
     {
       "documentId": "glenbotal",
-      "documentVersion": "0.2.1",
-      "reviewedDraftSha256": "3dbaf8d19a22f493530eb466b34e3fb9cb6eae643f8a671cdb6cc76b1e7c255d"
+      "documentVersion": "0.2.2",
+      "reviewedDraftSha256": "773160303b2f6f19745e2bd7c2e35fd045436b2c8c09fee465da4f58e7e56fcb"
     }
   ],
   "result": "PASS",
   "acceptedBy": "Sam Starling",
-  "acceptedAt": "2026-12-15T17:36:52+00:00"
+  "acceptedAt": "2026-12-16T01:38:19+00:00"
 }
