@@ -1,5 +1,6 @@
 """Regression checks for the correction and the staged governance contract."""
 from copy import deepcopy
+import json
 import os
 from pathlib import Path
 import re
@@ -54,20 +55,19 @@ class RevisionTests(unittest.TestCase):
 
     def test_governance_record_is_ratified_and_bound_to_content(self):
         manifest = load_manifest()
-        sources = read_json(ROOT / "governance/SOURCES.json")
-        foundation = governance.check_candidate(ROOT, sources, manifest["baselineCommit"])
-        self.assertEqual(foundation["status"], "ratified")
-        governance.check_amendment(ROOT, manifest, foundation)
+        governance.require_ratification(ROOT, manifest)
         hash_source = governance.hash_text
         act = ROOT / "governance/legislation/PUBLISHING.md"
         with patch.object(governance, "hash_text", side_effect=lambda p: "0" * 64 if p == act else hash_source(p)):
             with self.assertRaisesRegex(PublicationError, "Governance text changed"):
-                governance.check_amendment(ROOT, manifest, foundation)
+                governance.require_ratification(ROOT, manifest)
 
     def test_ratification_rejects_fabricated_receipt_and_pending_status(self):
         manifest = load_manifest()
         sources = read_json(ROOT / "governance/SOURCES.json")
         real = governance.read_json
+        amendment = real(ROOT / manifest["governance"]["amendment"])
+        foundation_commit = amendment["supersedes"]["commit"]
         path = ROOT / "governance/adoption-candidate.json"
         record = real(path)
         for change in ({"ratifier": "Fixture"}, {"weight": 0}, {"recordedAt": "2026-12-15"}):
@@ -75,7 +75,7 @@ class RevisionTests(unittest.TestCase):
             invalid["ratification"].update(change)
             with patch("governance.read_json", side_effect=lambda p: invalid if p == path else real(p)):
                 with self.assertRaises(PublicationError):
-                    governance.check_candidate(ROOT, sources, manifest["baselineCommit"])
+                    governance.check_candidate(ROOT, sources, foundation_commit)
         invalid = deepcopy(record)
         invalid["status"] = "draft"
         with patch("governance.read_json", side_effect=lambda p: invalid if p == path else real(p)):
@@ -110,7 +110,8 @@ class RevisionTests(unittest.TestCase):
         manifest = load_manifest()
         amendment = read_json(ROOT / manifest["governance"]["amendment"])
         foundation = read_json(ROOT / governance.FOUNDATION)
-        rights_path = ROOT / manifest["governance"]["rightsClearance"]
+        integrated = json.loads(governance.git(ROOT, "show", f"{manifest['baselineCommit']}:publication/manifest.json"))
+        rights_path = ROOT / integrated["governance"]["rightsClearance"]
         read_record = governance.read_json
         for key in ("additionalReproductionRights", "thirdPartyPermissionsIndependentlyVerified"):
             with self.subTest(key=key):
@@ -118,8 +119,8 @@ class RevisionTests(unittest.TestCase):
                 record["decision"][key] = True
                 with patch.object(governance, "read_json", return_value=record):
                     with self.assertRaisesRegex(PublicationError, "preserve the 0.2.0 scope"):
-                        governance.check_rights(ROOT, manifest, foundation, amendment["supersedes"])
-        changed = deepcopy(manifest)
+                        governance.check_rights(ROOT, integrated, foundation, amendment["supersedes"])
+        changed = deepcopy(integrated)
         changed["documents"][1]["images"].pop()
         with self.assertRaisesRegex(PublicationError, "documentary scope differs"):
             governance.check_rights(ROOT, changed, foundation, amendment["supersedes"])
@@ -130,7 +131,54 @@ class RevisionTests(unittest.TestCase):
         quote = read_record(rights_path)["quotation"]["sha256"]
         with patch.object(governance, "quotation_sha256", side_effect=(quote, "0" * 64)):
             with self.assertRaisesRegex(PublicationError, "attributed Hel quotation differs"):
-                governance.check_rights(ROOT, manifest, foundation, amendment["supersedes"])
+                governance.check_rights(ROOT, integrated, foundation, amendment["supersedes"])
+
+    def test_edition_requires_separate_calendar_day_approvals(self):
+        manifest = load_manifest()
+        for key, field, value, error in (
+            ("editorialApproval", "date", "2026-12-16T09:00:00Z", "YYYY-MM-DD"),
+            ("editorialApproval", "result", "pending", "editorial approval"),
+            ("rightsClearance", "additionalReproductionRights", True, "rights clearance"),
+            ("rightsClearance", "thirdPartyPermissionsIndependentlyVerified", True, "rights clearance"),
+            ("rightsClearance", "publicationAuthority", "granted", "rights clearance"),
+        ):
+            with self.subTest(record=key, field=field):
+                path = ROOT / manifest["governance"][key]
+                record = read_json(path)
+                record["decision"][field] = value
+                with patch.object(governance, "read_json", side_effect=lambda p: record if p == path else read_json(p)):
+                    with self.assertRaisesRegex(PublicationError, error):
+                        governance.require_ratification(ROOT, manifest)
+
+    def test_edition_rejects_a_changed_reviewed_tree_or_biographical_provenance(self):
+        manifest = load_manifest()
+        path = ROOT / manifest["governance"]["editorialApproval"]
+        for key, value, error in (
+            ("reviewedEditorialTree", "a" * 40, "rights clearance"),
+            ("reviewedReadmeSha256", "0" * 64, "approved editorial text"),
+            ("biographicalSource", {"independentlyVerified": True}, "biographical provenance"),
+        ):
+            with self.subTest(field=key):
+                record = read_json(path)
+                record[key] = value
+                with patch.object(governance, "read_json", side_effect=lambda p: record if p == path else read_json(p)):
+                    with self.assertRaisesRegex(PublicationError, error):
+                        governance.require_ratification(ROOT, manifest)
+
+    def test_edition_rejects_a_retimed_p11_integration(self):
+        manifest = load_manifest()
+        path = ROOT / manifest["governance"]["editorialApproval"]
+        record = read_json(path)
+        record["entryIntoForce"]["observedAt"] = "2026-12-15T17:42:34Z"
+        with patch.object(governance, "read_json", side_effect=lambda p: record if p == path else read_json(p)):
+            with self.assertRaisesRegex(PublicationError, "entry-into-force observation"):
+                governance.require_ratification(ROOT, manifest)
+
+    def test_edition_rejects_an_unapproved_document_status_change(self):
+        manifest = load_manifest()
+        manifest["documents"][1]["rightsStatus"] = "pending-publication-approval"
+        with self.assertRaisesRegex(PublicationError, "documentary scope differs"):
+            governance.require_ratification(ROOT, manifest)
 
     def test_unsupported_markup_and_nested_mermaid_fail_closed(self):
         with self.assertRaisesRegex(PublicationError, "Mismatched"):

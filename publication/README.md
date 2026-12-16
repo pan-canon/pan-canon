@@ -44,11 +44,15 @@ separators are omitted from the PDF projection. Independent tree sections and
 STACKSET definitions use separate native Shaded blocks. Long trees are split at
 sibling or subtree boundaries with matching vertical continuation markers.
 The Scuba Space status and the standalone override note have explicit editorial
-boundaries. Continuations stay with a content line, and short native blocks reserve
-space through the native breakable box. Heading targets are placed on the typeset title line.
+boundaries. The Glenbotal responsibility block starts at a semantic boundary
+within the engagement record (CB-PUB-009). Continuations stay with a content line,
+and short native blocks reserve space through the native breakable box. Heading
+targets are placed on the typeset title line.
 The canonical tree lines,
 links and authored page-break commands are retained. Pandoc and pandoc-crossref
 render the vector map as a captioned figure inside the local landscape section.
+Documentary Evidence starts on a new PDF page so the current generated index
+keeps its category headings with their records (CB-PUB-019).
 Mermaid stays on GitHub. Evidence documents retain the AI preparation notice.
 The main PDF records the acceptance status.
 
@@ -128,15 +132,16 @@ and professional relationships of the two intended records.
 ## Rights, acceptance and release
 
 Record rights clearance and the approved editorial contents before generating
-the draft that will be reviewed. Document the rights decision in [RIGHTS.md](../RIGHTS.md)
+the draft that will be reviewed. Document the rights decision in the [edition rights register](../RIGHTS.md)
 and set the cleared documents in `manifest.json` to `rightsStatus: "approved"`
 and `publicationStatus: "ready-for-acceptance"`. Leave any item awaiting
 publication consent in `pending-publication-approval`. The main edition includes
 direct release links to the cleared documents for its locale. Add permitted
 source images by listing their repository-relative paths in the document's
-`images` array and linking them from its Markdown. The approved 0.2.1
-continuity record limits this edition to the already cleared materials.
-A change to their scope requires its own clearance.
+`images` array and linking them from its Markdown. The approved 0.2.2
+records cover the reviewed editorial text and the inherited documentary
+materials. A change to their scope requires its own clearance.
+[Editorial approval](../governance/editions/edition-0.2.2.json) · [Edition rights clearance](../governance/rights/edition-0.2.2.json).
 
 Generate a new draft after any source, permission or selection change. Review
 the documents listed by the acceptance script and type the exact word `PASS`
@@ -150,7 +155,7 @@ in the interactive PowerShell session once the review is complete.
 
 The acceptance record binds document IDs and versions, reviewed draft SHA-256
 values, substantive sources, images, the Chronicle and recommendation snapshots,
-the amendment and rights clearance records, the pipeline commit, map format,
+the amendment, editorial approval and rights clearance records, the pipeline commit, map format,
 tool versions and acceptance time. Text hashes
 normalize line endings so the same revision can be verified on Windows and in
 CI. Final PDF SHA-256 values are separate from the acceptance record and are
@@ -170,14 +175,17 @@ per document.
 Commit the verified Release PDFs, their index and the corresponding acceptance
 record together only after explicit owner authorisation. The Git tree for an
 accepted edition retains its files, source and acceptance evidence. Use a commit
-SHA instead of `main` when citing a particular accepted edition. [Accepted 0.2.0 PDF](https://github.com/pan-canon/pan-canon/blob/4f1ea1bfa40c9343c26e92764b37f62ce8b590e6/publication/releases/en/beruf.pdf) · [Acceptance record](https://github.com/pan-canon/pan-canon/blob/4f1ea1bfa40c9343c26e92764b37f62ce8b590e6/publication/overrides/acceptance/records.json).
+SHA instead of `main` when citing a particular accepted edition. [Accepted 0.2.0 PDF](https://github.com/pan-canon/pan-canon/blob/4f1ea1bfa40c9343c26e92764b37f62ce8b590e6/publication/releases/en/beruf.pdf) · [Accepted 0.2.1 PDF](https://github.com/pan-canon/pan-canon/blob/71d46521d01a9bcf9ee480d3b0afe59161f2db07/publication/releases/en/beruf.pdf) · [0.2.1 acceptance record](https://github.com/pan-canon/pan-canon/blob/71d46521d01a9bcf9ee480d3b0afe59161f2db07/publication/overrides/acceptance/records.json).
 
 Sam Starling approved the amendment and confirmed continuity of the rights
-clearance on 2026-12-15. Entry into force occurs when the accepted 0.2.1
-edition is integrated into `main`. The integration event is pending. Interactive
-author acceptance and subsequent local Release generation prepare that
-transition. Public integration requires separate owner authorisation.
-[P11 approval](../governance/amendments/repository-first-0.2.1.json) · [Rights clearance](../RIGHTS.md#edition-021--continuity-of-owner-clearance).
+clearance on 2026-12-15. The amendment took effect when the accepted 0.2.1
+edition was integrated into `main`. Review each subsequent edition against
+its own source inputs, rights record and interactive author acceptance.
+The verifier reads the historical 0.2.1 metadata at that merge, checks
+the applicable ratified texts, and checks the current editorial and
+rights records against the canonical manifest and source hashes.
+Public integration requires separate owner authorisation.
+[P11 approval](../governance/amendments/repository-first-0.2.1.json) · [Entry into force](../governance/observations/repository-first-0.2.1.md) · [Historical rights clearance](../RIGHTS.md#edition-021--continuity-of-owner-clearance).
 
 ## Suspended GitHub Pages channel
 

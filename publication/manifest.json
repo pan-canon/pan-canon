@@ -3,7 +3,7 @@
   "title": "Canon Beruf",
   "author": "Sam Starling",
   "subtitle": "Sam Starling — Professional History & Documentary Evidence",
-  "editionVersion": "0.2.1",
+  "editionVersion": "0.2.2",
   "profileUrl": "https://github.com/pan-canon",
   "repositoryUrl": "https://github.com/pan-canon/pan-canon",
   "releaseRef": "main",
@@ -30,10 +30,11 @@
     "ru",
     "be"
   ],
-  "baselineCommit": "4f1ea1bfa40c9343c26e92764b37f62ce8b590e6",
+  "baselineCommit": "71d46521d01a9bcf9ee480d3b0afe59161f2db07",
   "governance": {
     "amendment": "governance/amendments/repository-first-0.2.1.json",
-    "rightsClearance": "governance/rights/edition-0.2.1.json"
+    "editorialApproval": "governance/editions/edition-0.2.2.json",
+    "rightsClearance": "governance/rights/edition-0.2.2.json"
   },
   "pipeline": {
     "repository": "https://github.com/Zhovten-Games/zg-journal-template",
@@ -73,7 +74,7 @@
   },
   "documents": [
     {
-      "documentVersion": "0.2.1",
+      "documentVersion": "0.2.2",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "beruf",
@@ -95,7 +96,7 @@
       "abstract": "BERUF documents the chronological relation between professional work, continuing personal commitments and institutional practice. The edition combines a structural map, a professional record, versioned technical contexts and links to documentary evidence."
     },
     {
-      "documentVersion": "0.2.1",
+      "documentVersion": "0.2.2",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "ucoz-ulearn",
@@ -127,7 +128,7 @@
       ]
     },
     {
-      "documentVersion": "0.2.1",
+      "documentVersion": "0.2.2",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "scuba-space",
@@ -159,7 +160,7 @@
       ]
     },
     {
-      "documentVersion": "0.2.1",
+      "documentVersion": "0.2.2",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "scuba-space-team-feedback",
@@ -187,7 +188,7 @@
       "abstract": "This collection describes the provenance of historical editorial team feedback, its relationship to the project and attribution limits."
     },
     {
-      "documentVersion": "0.2.1",
+      "documentVersion": "0.2.2",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "glenbotal",

@@ -226,7 +226,9 @@ def main():
             elif args.governance:
                 checks = verify_governance(ROOT, manifest)
                 print(f"Verified both gitlinks, P01–P18 and {checks} publishing rules.")
-                print("Verified the preserved P10 corpus, P11 approval and rights continuity. Entry into force is pending.")
+                print("Verified the preserved P10 corpus, P11 approval and rights continuity.")
+                if "editorialApproval" in manifest["governance"]:
+                    print("Verified the observed P11 integration, editorial approval and edition rights clearance.")
             else:
                 verify(manifest, args.draft, args.site)
         elif args.mode == "Offline":

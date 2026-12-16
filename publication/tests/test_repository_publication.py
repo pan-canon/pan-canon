@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from chronicle import load_news
 from managed_readme import EVIDENCE, HEADER, project_readme, replace_region
 from publication_state import (
-    ACCEPTANCES, ROOT, PublicationError, document_url, edition_inputs, load_manifest, verify_acceptance,
+    ACCEPTANCES, ROOT, PublicationError, document_url, edition_inputs, load_manifest, read_json, verify_acceptance,
 )
 from render import edition_line, pdf_body, validate_readme
 
@@ -88,8 +88,9 @@ class RepositoryPublicationTests(unittest.TestCase):
     def test_pages_workflow_is_archived_and_the_channel_is_inactive_in_content(self):
         legacy = ".github/workflows/canon-beruf-pages.yml"
         self.assertFalse((ROOT / legacy).exists())
+        amendment = read_json(ROOT / self.manifest["governance"]["amendment"])
         historic = subprocess.check_output(
-            ["git", "show", f"{self.manifest['baselineCommit']}:{legacy}"], cwd=ROOT,
+            ["git", "show", f"{amendment['supersedes']['commit']}:{legacy}"], cwd=ROOT,
         )
         archived = ROOT / "publication/suspended-pages/canon-beruf-pages.yml"
         self.assertEqual(archived.read_bytes().replace(b"\r\n", b"\n"), historic)

@@ -43,14 +43,14 @@ EMPTY_README = (
 
 
 class ChronicleTests(unittest.TestCase):
-    def test_only_the_latest_twenty_and_stable_ties(self):
+    def test_all_publications_and_stable_ties(self):
         entries = [confirmed(n) for n in reversed(range(25))]
         for row in entries[:2]:
             row["links"][0]["publishedAt"] = row["publishedAt"] = "2026-01-25"
         news = chronicle.validate_news({"schemaVersion": 1, "entries": entries}, [])
         self.assertEqual([r["id"] for r in chronicle.latest(news)],
-                         ["entry-23", "entry-24", *(f"entry-{n:02}" for n in reversed(range(5, 23)))])
-        self.assertEqual(len(list(chronicle.chronicle_lines(news))), 20)
+                         ["entry-23", "entry-24", *(f"entry-{n:02}" for n in reversed(range(0, 23)))])
+        self.assertEqual(len(list(chronicle.chronicle_lines(news))), 25)
 
     def test_explicit_instances_share_one_row_and_dates_follow_the_source(self):
         a, b = confirmed(1), confirmed(2)

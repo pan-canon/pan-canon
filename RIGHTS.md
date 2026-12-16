@@ -91,3 +91,20 @@ Independent verification of third-party permissions remains outside this
 decision. The clearance qualifies the materials for author review. Manual
 acceptance and public integration require their own decisions.
 [Continuity record](governance/rights/edition-0.2.1.json).
+
+## Edition 0.2.2 — owner publication clearance
+
+Sam Starling cleared the contents of reviewed editorial tree
+`27d7b387d4f4d3e79ad057a2960775b311ffaf58` on 2026-12-16, at
+calendar-day precision. The clearance includes the author-supplied
+account of backend and PHP studies and trade-related work at Carlsberg
+Ukraine during the 2018–2019 transition. The source is the author's
+account.
+
+The previously cleared documentary texts, historical illustrations,
+attributed Hel quotation and brand artwork carry the rights scope and
+restrictions of 0.2.1. Third-party reproduction rights stay within that
+scope. The underlying third-party permissions require their own evidence.
+Author acceptance of the new Draft and public integration require their
+respective decisions.
+[Editorial approval](governance/editions/edition-0.2.2.json) · [Edition rights clearance](governance/rights/edition-0.2.2.json).

@@ -112,7 +112,7 @@ def load_news(manifest):
 
 def latest(snapshot):
     ordered = sorted(snapshot["entries"], key=lambda entry: (-calendar_date(entry["publishedAt"]).toordinal(), entry["id"]))
-    return ordered[:20]
+    return ordered
 
 
 def inline(value):

@@ -8,6 +8,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from managed_readme import HEADER, publication_header, replace_region
 from publication_state import (
     PublicationError, canonical, eligible, file_from, hash_file, hash_text, read_json, tool_environment,
 )
@@ -17,6 +18,8 @@ ACTS = "governance/acts.json"
 PROPOSAL = "governance/proposals/repository-first-0.2.1.md"
 AMENDMENT = "cb-amend-repository-first-001"
 RIGHTS = "cb-rights-continuity-0.2.1"
+INTEGRATION_OBSERVATION = "governance/observations/repository-first-0.2.1.md"
+EDITION_METADATA = {"publication/manifest.json", "governance/README.md", "RIGHTS.md"}
 PAGES_WORKFLOW = ".github/workflows/canon-beruf-pages.yml"
 ARCHIVED_WORKFLOW = "publication/suspended-pages/canon-beruf-pages.yml"
 BOUND_CORPUS = {
@@ -195,7 +198,7 @@ def check_rights(root, manifest, foundation, supersedes):
         raise PublicationError("The attributed Hel quotation differs from the cleared baseline.")
 
 
-def check_amendment(root, manifest, foundation):
+def check_amendment(root, manifest, foundation, *, integrated_commit=None):
     records = manifest["governance"]
     amendment = read_json(file_from(root, records["amendment"]))
     edition = manifest["editionVersion"]
@@ -233,14 +236,126 @@ def check_amendment(root, manifest, foundation):
     acts = check_acts(lambda name: file_from(root, name).read_text(encoding="utf-8-sig"),
                       "approved", amendment["normativeLocale"], edition, amendment["actIds"])
     required = BOUND_CORPUS | acts | {PROPOSAL, FOUNDATION, "publication/manifest.json", records["rightsClearance"]}
-    check_bindings(amendment["fileSha256"], required, lambda name: hash_text(file_from(root, name)))
+
+    def amendment_hash(name):
+        # These edition-specific records advance after integration. The act
+        # texts and the other P11 bindings still apply to the live checkout.
+        if integrated_commit and name in EDITION_METADATA:
+            return text_sha256(normalized_text(git(root, "show", f"{integrated_commit}:{name}")))
+        return hash_text(file_from(root, name))
+
+    check_bindings(amendment["fileSha256"], required, amendment_hash)
     check_rights(root, manifest, foundation, supersedes)
+    if integrated_commit and canonical(amendment) != canonical(
+            json.loads(git(root, "show", f"{integrated_commit}:{records['amendment']}"))):
+        raise PublicationError("The original P11 approval differs from the integrated edition.")
+
+
+def check_entry_observation(root, previous, foundation_commit, entry):
+    merge = previous["commit"]
+    parents = git(root, "show", "-s", "--format=%P", merge).decode().split()
+    text = file_from(root, INTEGRATION_OBSERVATION).read_text(encoding="utf-8-sig")
+    evidence = {
+        "amendment": AMENDMENT,
+        "source": INTEGRATION_OBSERVATION,
+        "ref": "refs/heads/main",
+        "pullRequest": 2,
+        "mergeCommit": merge,
+        "mergedTree": previous["tree"],
+        "acceptedReleaseCommit": entry["acceptedReleaseCommit"],
+        "observedAt": entry["observedAt"],
+    }
+    expected_fields = (
+        f"| Accepted release commit | `{entry['acceptedReleaseCommit']}` |",
+        f"| Merge commit | `{merge}` |",
+        f"| Integrated tree | `{previous['tree']}` |",
+        f"| Integration time | {entry['observedAt']}, reported by GitHub for PR #2 |",
+    )
+    if (entry != evidence or parents != [foundation_commit, entry["acceptedReleaseCommit"]]
+            or git(root, "rev-parse", parents[1] + "^{tree}").decode().strip() != previous["tree"]
+            or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", entry["observedAt"])
+            or any(line not in text for line in expected_fields)):
+        raise PublicationError("The P11 entry-into-force observation differs from the integrated evidence.")
+    datetime.fromisoformat(entry["observedAt"])
+
+
+def check_edition_clearance(root, manifest, integrated, foundation):
+    records = manifest["governance"]
+    edition = manifest["editionVersion"]
+    editor = foundation["ratification"]["ratifier"]
+    baseline = manifest["baselineCommit"]
+    editorial = read_json(file_from(root, records["editorialApproval"]))
+    decision = editorial["decision"]
+    check_day(decision["date"])
+    previous = {
+        "edition": integrated["editionVersion"], "commit": baseline,
+        "tree": git(root, "rev-parse", baseline + "^{tree}").decode().strip(),
+    }
+    expected_decision = {"editor": editor, "result": "approved", "date": decision["date"],
+                         "precision": "day", "scope": "reviewed-editorial-tree"}
+    if (editorial["schemaVersion"] != 1 or editorial["id"] != f"cb-editorial-approval-{edition}"
+            or editorial["edition"] != edition or decision != expected_decision
+            or editorial["previousAcceptedEdition"] != previous
+            or not re.fullmatch(r"[a-f0-9]{40}", editorial["reviewedEditorialTree"])
+            or editorial["rightsClearance"] != records["rightsClearance"]):
+        raise PublicationError("The editorial approval must identify the exact reviewed edition and tree.")
+    check_entry_observation(root, previous, integrated["baselineCommit"], editorial["entryIntoForce"])
+    current_readme = file_from(root, "README.md").read_text(encoding="utf-8-sig")
+    reviewed_readme = replace_region(current_readme, HEADER, publication_header(integrated))
+    if (editorial["reviewedReadmeSha256"] != text_sha256(reviewed_readme)
+            or editorial["biographicalSource"] != {
+                "source": "README.md", "anchor": "development-2018-2019",
+                "provenance": "author-supplied", "independentlyVerified": False,
+            }):
+        raise PublicationError("The approved editorial text or biographical provenance changed.")
+
+    clearance = read_json(file_from(root, records["rightsClearance"]))
+    inherited = integrated["governance"]["rightsClearance"]
+    expected_rights = {
+        "owner": editor, "result": "approved", "date": decision["date"], "precision": "day",
+        "scope": "reviewed-editorial-content-and-inherited-materials",
+        "additionalReproductionRights": False, "thirdPartyPermissionsIndependentlyVerified": False,
+        "publicationAuthority": "separate",
+    }
+    if (clearance["schemaVersion"] != 1 or clearance["id"] != f"cb-edition-rights-{edition}"
+            or clearance["edition"] != edition or clearance["decision"] != expected_rights
+            or clearance["basis"] != {"edition": previous["edition"], "commit": baseline, "path": inherited}
+            or clearance["editorialApproval"] != records["editorialApproval"]
+            or clearance["reviewedEditorialTree"] != editorial["reviewedEditorialTree"]):
+        raise PublicationError("The edition rights clearance must preserve the inherited scope and its limitations.")
+    prior_documents = integrated["documents"]
+    if (manifest["documents"] != [{**doc, "documentVersion": edition} for doc in prior_documents]
+            or clearance["documentIds"] != [doc["documentId"] for doc in prior_documents]):
+        raise PublicationError("The documentary scope differs from the owner-cleared edition.")
+    readme = {"source": "README.md", "sha256": text_sha256(current_readme)}
+    if clearance["authoredMaterial"] != readme:
+        raise PublicationError("The authored material differs from the edition rights clearance.")
+    prior_rights = normalized_text(git(root, "show", f"{baseline}:RIGHTS.md"))
+    if not (root / "RIGHTS.md").read_text(encoding="utf-8-sig").startswith(prior_rights):
+        raise PublicationError("The established rights notices must be preserved.")
+    required = EDITION_METADATA | {
+        "README.md", "publication/scripts/projection.py", "publication/content/news.json",
+        "publication/overrides/recommendations/approved.json", INTEGRATION_OBSERVATION,
+        records["amendment"], inherited, records["rightsClearance"],
+    }
+    check_bindings(editorial["fileSha256"], required, lambda name: hash_text(file_from(root, name)))
 
 
 def require_ratification(root: Path, manifest):
     sources = read_json(root / "governance/SOURCES.json")
-    foundation = check_candidate(root, sources, manifest["baselineCommit"])
-    check_amendment(root, manifest, foundation)
+    if "editorialApproval" not in manifest["governance"]:
+        foundation = check_candidate(root, sources, manifest["baselineCommit"])
+        check_amendment(root, manifest, foundation)
+        return
+    baseline = manifest["baselineCommit"]
+    integrated = json.loads(git(root, "show", f"{baseline}:publication/manifest.json"))
+    if (integrated["editionVersion"] != "0.2.1"
+            or manifest["governance"]["amendment"] != integrated["governance"]["amendment"]
+            or manifest["pagesPreview"]["status"] != "suspended"):
+        raise PublicationError("This edition requires the integrated repository-first publishing model.")
+    foundation = check_candidate(root, sources, integrated["baselineCommit"])
+    check_amendment(root, integrated, foundation, integrated_commit=baseline)
+    check_edition_clearance(root, manifest, integrated, foundation)
 
 
 def verify_governance(root: Path, manifest):

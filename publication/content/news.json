@@ -288,6 +288,42 @@
           "url": "https://lnkd.in/p/dvfNbGXJ"
         }
       ]
+    },
+    {
+      "id": "tg-sam-005",
+      "publishedAt": "2026-12-06",
+      "title": "Martians and Earth Robots — comic",
+      "language": "ru",
+      "category": "culture",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "tg-sam-005",
+          "platform": "telegram",
+          "publishedAt": "2026-12-06",
+          "url": "https://t.me/systems_thinking_log/5"
+        }
+      ]
+    },
+    {
+      "id": "tg-sam-015",
+      "publishedAt": "2026-12-13",
+      "title": "FANDOM.COM DOMAIN REGISTERED — meme",
+      "language": "ru",
+      "category": "culture",
+      "publishingIdentity": "Sam Starling",
+      "publicationStatus": "published",
+      "publicProjection": "approved",
+      "links": [
+        {
+          "id": "tg-sam-015",
+          "platform": "telegram",
+          "publishedAt": "2026-12-13",
+          "url": "https://t.me/systems_thinking_log/15"
+        }
+      ]
     }
   ]
 }
