@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "cb-editorial-approval-0.2.3",
+  "edition": "0.2.3",
+  "decision": {
+    "editor": "Sam Starling",
+    "result": "approved",
+    "date": "2026-12-28",
+    "precision": "day",
+    "scope": "reviewed-editorial-tree"
+  },
+  "decisionSource": "Owner confirmation of Decision I dated 2026-12-28, Canon Beruf 0.2.3, candidate tree e0e17adf196a6d75197f4fafe11e543ddb7bc981.",
+  "reviewedEditorialTree": "e0e17adf196a6d75197f4fafe11e543ddb7bc981",
+  "reviewedReadmeSha256": "fc9c770c4bf8e36196e2fc7aae827cfb059ea1c154700abff23d97ada68e75aa",
+  "previousAcceptedEdition": {
+    "edition": "0.2.2",
+    "commit": "32e663d84c92a43202c8be2daea792982ea4b4ca",
+    "tree": "779b1ba76dfb1f1e7e9c18c83e28ba9491eb1bb0"
+  },
+  "rightsClearance": "governance/rights/edition-0.2.3.json",
+  "approvedScope": [
+    "Professional chronology, role names and institutional lineage; educational model; research and project context; revised map and contextual Hel translation, within the exact reviewed candidate."
+  ],
+  "biographicalSource": {
+    "source": "README.md",
+    "anchor": "development-2018-2019",
+    "provenance": "author-supplied",
+    "independentlyVerified": false
+  },
+  "entryIntoForce": {
+    "amendment": "cb-amend-repository-first-001",
+    "source": "governance/observations/repository-first-0.2.1.md",
+    "ref": "refs/heads/main",
+    "pullRequest": 2,
+    "mergeCommit": "71d46521d01a9bcf9ee480d3b0afe59161f2db07",
+    "mergedTree": "f2efd83d46d0c762ac1941298bb27f24011647f0",
+    "acceptedReleaseCommit": "d0dab301de3dad92b8e2f647a3e2b1f33aa06f7a",
+    "observedAt": "2026-12-15T17:42:33Z"
+  },
+  "fileSha256": {
+    "README.md": "e46028cadb0b177c1134e5524175946d813c9122634afb60882dabdf447d50a8",
+    "RIGHTS.md": "80255765ca83e40faab0358345f31926ba61febbb168c3c18f2100e0dbe25876",
+    "assets/beruf-map-v.0.1.8.svg": "7a5319585b70475d3879a3a689780c261981dc2713812d8c48aee0764dbeefbc",
+    "governance/README.md": "410a019edde565ed8f3e0b37c89d66c5a9abe1c3a7b3c26ef598ea818c373d14",
+    "governance/amendments/repository-first-0.2.1.json": "4ffbeda67b129cc67a56fb9075961f6e5b8f76ea6976925b6f87f3b85ab0e2e1",
+    "governance/editions/edition-0.2.2.json": "953a1cf8875e9acd13c058609ae7728f01c480a320a3e84ac144cf7d7c705b01",
+    "governance/observations/repository-first-0.2.1.md": "49db4fbe223d251f6ad72cbb5a727c0333f670a2478db7d760ff551198df0b5f",
+    "governance/rights/edition-0.2.1.json": "80829e3968dd5b34887467501bff72629bf07e6011bb21b5bd224da4f5214e3e",
+    "governance/rights/edition-0.2.2.json": "9c947f5b005a7dd01bb02d18a0df1e830c8c48f72899c6ab9137f164bd9650e4",
+    "governance/rights/edition-0.2.3.json": "da21f02b3e6961db69cb4904f4fd663045d3217baa296898768fdff039e7df43",
+    "publication/content/news.json": "d78d9e970b9353c5b1d6e14a3009863d681bf15523c4b60f45bf9e8b68381987",
+    "publication/manifest.json": "2c383fb0c5c359cef3bedf39f305f9219b05d99d7ef4b53326d281d2736bca3c",
+    "publication/overrides/recommendations/approved.json": "aac38e52cd548a104214321dea8ab42f026f8f52f21b1f8ac924654d194563d8",
+    "publication/overrides/recommendations/context-mapping.json": "f173da23a92b3d22ad502b636950626dcc359331ae4ad0ee07eecb0874a51b60",
+    "publication/scripts/chronicle.py": "16fac913de2565d27b650bf5c2a90b9629c038d56371f30daa74f7c82f34b9f5",
+    "publication/scripts/governance.py": "46ec85c2c734c8a85b2142d21d7aab51c36fefc73dc73259c6e96d118f947f4e",
+    "publication/scripts/managed_readme.py": "1df9c3094bcfb6f7a7ee2869d4723e655f7d02fd9e1e31ddb10fe11dd409e1c4",
+    "publication/scripts/projection.py": "5b39d3ebd6cb12d9538f3fd7f40b142634426c191ab08145ec685d355fa06ef1",
+    "publication/scripts/render.py": "5e74a12c4592edb68f977390f2330b5d591452b596d47e157f6338c85cc3d02e",
+    "publication/tests/audit_pdf.py": "45f59fbd30d9e50a51734a1a9dce315e0fa8dbd20d4e1be6173c8b2737b39396",
+    "publication/tests/test_beruf.py": "49103cd5dea9351b8530b2dcc4a7a855661b0a4ca6d285b9b5d634dc49744ec7",
+    "publication/tests/test_chronicle.py": "69f564e46a3e4cc4e6cfbbbbc095b4dd50049318e17147268e945a82bd5422e7",
+    "publication/tests/test_context_index.py": "80b34d02a4ba7e68a3f388df4e8cd6bb9afe9e59f706f343839c6043cc6f394c",
+    "publication/tests/test_editorial_candidate.py": "cc15ef934eff11ce0cd2ba916212bc9fadb2677e25c5eb1b1200345f053f7462",
+    "publication/tests/test_helga.py": "02e131f487dcd65c9cd80bc68f6ecadc1b89779208ec4a53ba36be08cf5c764d",
+    "publication/tests/test_projection.py": "8314e36e65eb46ec117ec9d84c822ba3e61f8ab57fa36846660a67f9b329697b",
+    "publication/tests/test_repository_publication.py": "3d3c596ff749d598035a308960b42cb52bdf6b28dff6fdeb3efec6a22c5fc075",
+    "publication/tests/test_revisions.py": "8397bf9f8a81b53eeeaaf4cac200539fad3967825d20406fcb4901ccdd0db935"
+  }
+}

@@ -31,16 +31,15 @@ class ContextIndexTests(unittest.TestCase):
         expected = [
             ("Aug 2026–present", "role-2026-senior-full-stack"),
             ("Oct 2025–present", "role-2025-game-systems-designer"),
-            ("2022–Aug 2026", "role-2022-middle-full-stack"),
-            ("Sep 2021–2022", "role-2021-middle-full-stack"),
+            ("Sep 2021–Aug 2026", "role-2021-middle-full-stack"),
             ("Nov 2019–Aug 2021", "role-2019-junior-full-stack"),
             ("Oct 2017–Sep 2018", "role-2017-project-manager"),
             ("Oct 2015–Sep 2017", "role-2015-software-test"),
             ("Dec 2011–Oct 2015", "role-2011-help-desk"),
         ]
         self.assertEqual([(period, role.rsplit("#", 1)[1].removesuffix(")")) for period, role, _ in rows], expected)
-        self.assertIn("](#fop-oksana-dubinetska)", rows[2][2])
-        self.assertNotIn("#fop-oksana-dubinetska", rows[3][2])
+        self.assertIn("](#role-2022-middle-full-stack)", rows[2][2])
+        self.assertIn("](#freelance)", rows[2][2])
         self.assertIn("](#development-2018-2019)", chronology)
         for period, anchor in expected:
             with self.subTest(role=anchor):

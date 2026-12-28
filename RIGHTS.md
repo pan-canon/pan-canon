@@ -108,3 +108,19 @@ scope. The underlying third-party permissions require their own evidence.
 Author acceptance of the new Draft and public integration require their
 respective decisions.
 [Editorial approval](governance/editions/edition-0.2.2.json) · [Edition rights clearance](governance/rights/edition-0.2.2.json).
+
+## Edition 0.2.3 — owner publication clearance
+
+On 2026-12-28 Sam Starling approved the reviewed editorial content of
+tree `e0e17adf196a6d75197f4fafe11e543ddb7bc981` at calendar-day precision. The decision covers the
+revised professional, educational and project accounts, updated authorial
+map, and the Japanese translation of the attributed contextual quotation
+in the Hel section. The 0.2.2 limitations on documentary records, historical
+images, brand and privacy remain applicable. The translation and underlying
+quotation remain outside the CC BY-SA grant; applicable law and rights-holder
+restrictions remain in force. No additional reproduction rights, independent
+third-party permissions or legal determination are asserted.
+
+Interactive author acceptance and public integration require separate
+decisions. [Editorial approval](governance/editions/edition-0.2.3.json) ·
+[Edition rights clearance](governance/rights/edition-0.2.3.json).

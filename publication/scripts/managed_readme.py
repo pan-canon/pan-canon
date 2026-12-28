@@ -21,7 +21,7 @@ MARKER_HEADINGS = {
 HEADING = re.compile(r'^<h[234] id="([a-z0-9-]+)">.*</h[234]>$')
 GITHUB_PDF = r"https://github\.com/[^/()\s]+/[^/()\s]+/blob/[^/()\s]+/publication/releases/[^()\s]+\.pdf"
 SUBTITLE = re.compile(r"\[.+\]\(https://github\.com/[^/()\s]+\) — .+")
-DOWNLOAD = re.compile(r"\*\*Edition [0-9.]+ · [A-Za-z]+ edition\*\* · \*\*\[Download PDF\]\(" + GITHUB_PDF + r"\)\*\*")
+DOWNLOAD = re.compile(r"\*\*Edition [0-9.]+ · [A-Za-z]+ edition(?: · Editorial candidate)?\*\* · \*\*\[(?:Download PDF|Previous accepted PDF)\]\(" + GITHUB_PDF + r"\)\*\*")
 RECOMMENDATION_ROW = re.compile(r"- \[.+\]\(" + GITHUB_PDF + r"\) — \d{4}-\d{2}-\d{2}(?: — \[LinkedIn source\]\(https://[^()\s]+\))?")
 EVIDENCE_COLUMNS = ("| Career context | Documentary record | PDF Edition |", "| ------------- | ----------------- | ------ |")
 EVIDENCE_GROUPS = (
@@ -86,10 +86,13 @@ def publication_header(manifest):
     main = next(doc for doc in manifest["documents"] if doc["documentType"] == "main" and doc["locale"] == locale)
     author = manifest["author"]
     subtitle = manifest["subtitle"].removeprefix(author + " — ")
+    candidate = not eligible(main)
+    pdf_label = "Previous accepted PDF" if candidate else "Download PDF"
+    status = " · Editorial candidate" if candidate else ""
     return (
         f"# {manifest['title']}", "", f"[{author}]({manifest['profileUrl']}) — {subtitle}", "",
-        f"**Edition {manifest['editionVersion']} · {LANGUAGES[locale]} edition** · "
-        f"**[Download PDF]({document_url(manifest, main)})**",
+        f"**Edition {manifest['editionVersion']} · {LANGUAGES[locale]} edition{status}** · "
+        f"**[{pdf_label}]({document_url(manifest, main)})**",
     )
 
 

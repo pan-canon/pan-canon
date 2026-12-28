@@ -51,3 +51,16 @@ Technical verification establishes the state of inputs and mechanisms at the
 time of the run. English translations of documentary texts preserve original
 source names and quotations; private source records and historical images
 retain their original language and form.
+
+## Edition 0.2.3 — editorial continuity
+
+Sam Starling approved the editorial candidate tree
+`e0e17adf196a6d75197f4fafe11e543ddb7bc981` and separately cleared its revised materials on
+2026-12-28. The integrated 0.2.2 edition is the immediate predecessor.
+P10 and the observed P11 entry into force remain unchanged. The historical
+quotation is checked at the integrated 0.2.1 reference; the new attributed
+translation is checked against the exact approved 0.2.3 source. All existing
+third-party and privacy limitations remain applicable. Interactive review,
+Release preparation and public integration remain distinct gates.
+[Editorial approval](editions/edition-0.2.3.json) ·
+[Edition rights clearance](rights/edition-0.2.3.json).

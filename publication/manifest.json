@@ -3,7 +3,7 @@
   "title": "Canon Beruf",
   "author": "Sam Starling",
   "subtitle": "Sam Starling — Professional History & Documentary Evidence",
-  "editionVersion": "0.2.2",
+  "editionVersion": "0.2.3",
   "profileUrl": "https://github.com/pan-canon",
   "repositoryUrl": "https://github.com/pan-canon/pan-canon",
   "releaseRef": "main",
@@ -33,8 +33,8 @@
   "baselineCommit": "71d46521d01a9bcf9ee480d3b0afe59161f2db07",
   "governance": {
     "amendment": "governance/amendments/repository-first-0.2.1.json",
-    "editorialApproval": "governance/editions/edition-0.2.2.json",
-    "rightsClearance": "governance/rights/edition-0.2.2.json"
+    "editorialApproval": "governance/editions/edition-0.2.3.json",
+    "rightsClearance": "governance/rights/edition-0.2.3.json"
   },
   "pipeline": {
     "repository": "https://github.com/Zhovten-Games/zg-journal-template",
@@ -49,7 +49,7 @@
     "favicon": "site/assets/favicon.ico",
     "socialImage": "site/assets/social-card.png"
   },
-  "map": "assets/beruf-map-v.0.1.7.svg",
+  "map": "assets/beruf-map-v.0.1.8.svg",
   "contextIds": [
     "ucoz",
     "ukit",
@@ -68,13 +68,13 @@
     "russia-independent-work": "Independent activity",
     "glenbotal": "Glenbotal",
     "freelance": "Freelance",
-    "role-2022-middle-full-stack": "Middle Full-Stack Web Engineer",
+    "role-2022-middle-full-stack": "2022 institutional transition",
     "fop-oksana-dubinetska": "FOP Oksana Dubinetska",
     "ironcreed": "IRONCREED"
   },
   "documents": [
     {
-      "documentVersion": "0.2.2",
+      "documentVersion": "0.2.3",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "beruf",
@@ -96,7 +96,7 @@
       "abstract": "BERUF documents the chronological relation between professional work, continuing personal commitments and institutional practice. The edition combines a structural map, a professional record, versioned technical contexts and links to documentary evidence."
     },
     {
-      "documentVersion": "0.2.2",
+      "documentVersion": "0.2.3",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "ucoz-ulearn",
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "documentVersion": "0.2.2",
+      "documentVersion": "0.2.3",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "scuba-space",
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "documentVersion": "0.2.2",
+      "documentVersion": "0.2.3",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "scuba-space-team-feedback",
@@ -188,7 +188,7 @@
       "abstract": "This collection describes the provenance of historical editorial team feedback, its relationship to the project and attribution limits."
     },
     {
-      "documentVersion": "0.2.2",
+      "documentVersion": "0.2.3",
       "acceptanceStatus": "pending",
       "sha256": null,
       "documentId": "glenbotal",
