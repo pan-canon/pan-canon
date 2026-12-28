@@ -107,8 +107,17 @@ def check_chronicle(document, news):
     positions = first.search_for("Publication Chronicle")
     if len(positions) != 1:
         raise ValueError("The Chronicle bookmark misses its heading.")
-    heading = positions[0].y1
-    pages = document[bookmarks[0]:]
+    # The 0.2.2+ Chronicle includes an authored research bibliography
+    # before the generated social register. Audit the bounded register
+    # separately; its links and dates must match the approved snapshot.
+    register = [(page.number, match.y1)
+                for page in document[bookmarks[0]:]
+                for match in page.search_for("Chronological register")]
+    if len(register) != 1:
+        raise ValueError("The Chronicle needs one identifiable social register.")
+    register_page, heading = register[0]
+    first = document[register_page]
+    pages = document[register_page:]
     urls = Counter(link["uri"] for page in pages for link in page.get_links()
                    if link["kind"] == fitz.LINK_URI and (page.number != first.number or link["from"].y0 >= heading))
     expected = latest(news)

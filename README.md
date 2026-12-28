@@ -3,8 +3,30 @@
 
 [Sam Starling](https://github.com/pan-canon) — Professional History & Documentary Evidence
 
-**Edition 0.2.2 · English edition** · **[Download PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/beruf.pdf)**
+**Edition 0.2.3 · English edition** · **[Download PDF](https://github.com/pan-canon/pan-canon/blob/main/publication/releases/en/beruf.pdf)**
 <!-- END GENERATED: PUBLICATION HEADER -->
+
+<p>
+My work concerns software engineering and systems design across software architecture,
+game systems, AI and LLM integration, DevOps, and applied engineering research.
+At Zhovten Games, which I co-founded, I develop gameplay and narrative systems,
+reusable game components, and the architectural contracts connecting design intent
+with implementation. IRONCREED, the studio's applied IT and engineering practice,
+extends these methods to software systems, infrastructure, automation, and
+engineering mentorship. Its formation in 2026 records the institutional development
+of the preceding independent practice.
+</p>
+
+<p>
+Architecture, documentation, implementation and verification constitute a connected
+engineering process. My methodological work examines software governance,
+AI-assisted engineering, reproducible workflows and formalized implementation
+contracts. <a href="#artifact-code-constitution">Code Constitution</a>, the
+<a href="https://github.com/FOP-Oksana-Dubinetska/repository-licensing-policy">Repository Licensing Policy</a>
+and <a href="#project-hmap">Horizontal Manifestation Map</a> provide complementary
+practical contexts for this work, including continuing study of C++20 and WebAssembly.
+My research identity is recorded in <a href="https://orcid.org/0009-0009-2621-6372">ORCID</a>.
+</p>
 
 <p><strong>Work in Progress</strong></p>
 
@@ -18,7 +40,7 @@ implementation and verification. See <a href="#publication-chronicle">research a
 <h2 id="beruf-map">BERUF Map</h2>
 
 <p align="center">
-  <img src="./assets/beruf-map-v.0.1.7.svg" alt="BERUF map: chronological carrier, LEBENSBUND lineage, FOP → Zhovten Games institutional lineage, InterDead, IRONCREED, historical work contexts, and documentary Evidence." width="100%">
+  <img src="./assets/beruf-map-v.0.1.8.svg" alt="BERUF map: chronological carrier, LEBENSBUND lineage, FOP → Zhovten Games institutional lineage, InterDead, IRONCREED, historical work contexts, and documentary Evidence." width="100%">
 </p>
 
 <details>
@@ -62,11 +84,11 @@ block-beta
     M["2015<br/>Marriage"]
     T["2015<br/>Software Test<br/>Engineer"]
     S["2017<br/>Project Manager<br/>Copywriting Team"]
-    W["2019<br/>Junior Full-Stack<br/>Web Engineer — WordPress"]
-    F["2021–2022<br/>Middle Full-Stack<br/>Web Engineer<br/>Russian Federation"]
-    FI["2022–2026<br/>Middle Full-Stack<br/>Web Engineer<br/>International"]
-    ZG["2025<br/>Game Systems Designer<br/>/ Co-Founder"]
-    IC["2026<br/>Senior Full-Stack Web Engineer<br/>/ Engineering Mentor<br/>/ Co-Founder"]
+    W["2019<br/>Software Developer<br/>WordPress &amp; WooCommerce"]
+    F["2021–2026<br/>Software Engineer<br/>Web Systems &amp;<br/>Integrations"]
+    FI["2022<br/>Institutional<br/>transition<br/>FOP"]
+    ZG["2025<br/>Software Engineer<br/>Game Systems Designer<br/>/ Co-Founder"]
+    IC["2026<br/>Software Engineer<br/>Systems Designer<br/>/ Engineering Mentor<br/>/ Co-Founder"]
     space
 
     %% ─────────────────────────────────────
@@ -194,16 +216,14 @@ The carrier orders role starts and milestones. Its compact labels use entry
 years or broad phases. The [professional chronology](#professional-chronology)
 gives the recorded duration of each role and shows where roles overlap.
 
-The carrier separates two phases of the same Middle Full-Stack Web Engineer
-role. The Russian Federation phase covers September 2021–2022. The
-international phase covers 2022–August 2026. The lower Freelance node denotes
-the Russian phase. The FOP line branches from the
-[international phase](#role-2022-middle-full-stack) and continues across
-subsequent roles. The [transition in 2022](#russia-independent-work) marks
-the beginning of the international freelance phase. Tax and legal registration dates and individual
-contract dates remain subject to separate evidence. The C1 and C2 identifiers
-express lineage. Technical contexts use local `STACK` entries and versioned
-`STACKSET` definitions in the [technical reference](#stack-model).
+The carrier records a single independent engineering role from September
+2021 to August 2026. The lower Freelance node identifies the private-business
+context. The [institutional transition in 2022](#role-2022-middle-full-stack)
+marks the point from which the FOP lineage branches and continues across
+subsequent roles. Tax registration and individual contract dates remain subject
+to separate evidence. The C1 and C2 identifiers express lineage. Technical
+contexts use local `STACK` entries and versioned `STACKSET` definitions in the
+[technical reference](#stack-model).
 
 <details>
 <summary><strong>Map Annotations: Relations and Entity Types</strong></summary>
@@ -348,12 +368,11 @@ the professional account.
 
 | Period | Role | Context |
 | --- | --- | --- |
-| Aug 2026–present | [Senior Full-Stack Web Engineer / Engineering Mentor / Co-Founder](#role-2026-senior-full-stack) | [IRONCREED](#ironcreed) |
-| Oct 2025–present | [Game Systems Designer / Co-Founder](#role-2025-game-systems-designer) | [Zhovten Games](#zhovten-games) |
-| 2022–Aug 2026 | [Middle Full-Stack Web Engineer — International](#role-2022-middle-full-stack) | [FOP Oksana Dubinetska](#fop-oksana-dubinetska) |
-| Sep 2021–2022 | [Middle Full-Stack Web Engineer — Russian Federation](#role-2021-middle-full-stack) | [Freelance](#freelance), [Russian phase](#russia-independent-work) |
-| Nov 2019–Aug 2021 | [Junior Full-Stack Web Engineer — WordPress](#role-2019-junior-full-stack) | [Glenbotal](#glenbotal) |
-| Oct 2017–Sep 2018 | [Project Manager / Copywriting Team](#role-2017-project-manager) | [Scuba Space](#scuba-space) |
+| Aug 2026–present | [Software Engineer / Systems Designer / Engineering Mentor / Co-Founder](#role-2026-senior-full-stack) | [IRONCREED](#ironcreed) |
+| Oct 2025–present | [Software Engineer / Game Systems Designer / Co-Founder](#role-2025-game-systems-designer) | [Zhovten Games](#zhovten-games) |
+| Sep 2021–Aug 2026 | [Software Engineer — Web Systems & Integrations](#role-2021-middle-full-stack) | [Private practice](#freelance) · [FOP Oksana Dubinetska from 2022](#role-2022-middle-full-stack) |
+| Nov 2019–Aug 2021 | [Software Developer — WordPress & WooCommerce](#role-2019-junior-full-stack) | [Glenbotal](#glenbotal) |
+| Oct 2017–Sep 2018 | [Project Manager, Copywriting Team](#role-2017-project-manager) | [Scuba Space](#scuba-space) |
 | Oct 2015–Sep 2017 | [Software Test Engineer](#role-2015-software-test) | [uKit](#ukit) |
 | Dec 2011–Oct 2015 | [Technical Help Desk Specialist](#role-2011-help-desk) | [uCoz](#ucoz) |
 
@@ -367,7 +386,7 @@ interval between Scuba Space and Glenbotal.
 | C1 | [LEBENSBUND](#lebensbund) | Continuing shared-life structure since [marriage](#role-2015-marriage) in 2015 |
 | C1.1 | Family Relocation to Spouse's Home Country | Shared-life undertaking within C1 |
 | C1.2 | Parenthood · Tykhon | Parental commitment within C1 since 2017 |
-| C2 | [FOP Oksana Dubinetska](#fop-oksana-dubinetska) | Enters the professional model through the [international phase](#role-2022-middle-full-stack) in 2022 |
+| C2 | [FOP Oksana Dubinetska](#fop-oksana-dubinetska) | Enters the professional model through the [institutional transition](#role-2022-middle-full-stack) in 2022 |
 | C2.1 | [Zhovten Games](#zhovten-games) | Studio and production system within the C2 lineage |
 | C2.1.1 | [InterDead](#interdead-project-map) | Game project within Zhovten Games |
 | C2.1.2 | [IRONCREED](#ironcreed) | Applied IT and engineering practice within Zhovten Games |
@@ -380,7 +399,7 @@ relation to the shared-life and institutional lineages.
 - [Education](#education)
 - [Documentary Evidence](#documentary-archive) · [Evidence methodology](#evidence-methodology) · [Professional recommendations and references](#professional-recommendations)
 - [Selected Projects & Artifacts](#selected-work) · [Projects](#selected-projects) · [Artifacts](#selected-artifacts) · [Public records](#public-records)
-- [Competitions & Collaborative Events](#external-participation) · [uCoz uHackathon](#record-uhackathon) · [Literary submission](#record-literary-submission)
+- [Competitions & Collaborative Events](#external-participation) · [uCoz uHackathon](#record-uhackathon)
 - [Stack Model](#stack-model) · [STACKSET registry](#stackset-registry) · [C++ runtime formalization](#stackset-cpp-status)
 - [Publication Chronicle](#publication-chronicle)
 
@@ -392,7 +411,7 @@ relation to the shared-life and institutional lineages.
 <pre>
 BERUF :: CONTENTS
 │
-├── <a href="#role-2026-senior-full-stack">Senior Full-Stack Web Engineer / Engineering Mentor / Co-Founder</a>
+├── <a href="#role-2026-senior-full-stack">Software Engineer / Systems Designer / Engineering Mentor / Co-Founder</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-web-fullstack-v1">WEB-FULLSTACK@1</a>
@@ -414,7 +433,7 @@ BERUF :: CONTENTS
 │           ├── USE → <a href="#stackset-llm-engineering-v1">LLM-ENGINEERING@1</a>
 │           └── <a href="#ironcreed-stack">OVERRIDE</a>
 │
-├── <a href="#role-2025-game-systems-designer">Game Systems Designer / Co-Founder</a>
+├── <a href="#role-2025-game-systems-designer">Software Engineer / Game Systems Designer / Co-Founder</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-game-systems-v1">GAME-SYSTEMS@1</a>
@@ -436,15 +455,13 @@ BERUF :: CONTENTS
 │           │   ├── <a href="#interdead-it">InterDeadIT</a>
 │           │   ├── <a href="#interdead-proto">InterDeadProto / NOIR</a>
 │           │   ├── <a href="#interdead-core">InterDeadCore</a>
-│           │   └── <a href="#interdead-cpp-core">C++ Game Core — emerging</a>
+│           │   └── <a href="#interdead-cpp-core">C++20 Game Core — active development</a>
 │           │
 │           └── <a href="#interdead-research">Research / Engineering Support</a>
 │
-├── <a href="#role-2022-middle-full-stack">Middle Full-Stack Web Engineer — International</a>
-│   ├── shared technical role and independent client work
-│   └── [C2] <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>
-│
-├── <a href="#role-2021-middle-full-stack">Middle Full-Stack Web Engineer</a> — Russian Federation
+├── <a href="#role-2021-middle-full-stack">Software Engineer — Web Systems &amp; Integrations</a>
+│   ├── <a href="#role-2022-middle-full-stack">2022 · Institutional transition</a>
+│   │   └── [C2] <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-web-fullstack-v1">WEB-FULLSTACK@1</a>
@@ -455,9 +472,9 @@ BERUF :: CONTENTS
 │   └── <a href="#freelance">Freelance</a>
 │       ├── <a href="#freelance-stack">STACK / OVERRIDE</a>
 │       ├── client / project work
-│       └── <a href="#russia-independent-work">Russian freelance</a>
+│       └── <a href="#russia-independent-work">Independent activity</a>
 │
-├── <a href="#role-2019-junior-full-stack">Junior Full-Stack Web Engineer — WordPress</a>
+├── <a href="#role-2019-junior-full-stack">Software Developer — WordPress &amp; WooCommerce</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-web-fullstack-v1">WEB-FULLSTACK@1</a>
@@ -469,7 +486,7 @@ BERUF :: CONTENTS
 │       ├── premium-spirits subscription-commerce platform
 │       └── <a href="#evidence-glenbotal">Glenbotal documentary record</a>
 │
-├── <a href="#role-2017-project-manager">Project Manager / Copywriting Team</a>
+├── <a href="#role-2017-project-manager">Project Manager, Copywriting Team</a>
 │   │
 │   ├── STACK
 │   │   ├── USE → <a href="#stackset-editorial-pm-v1">EDITORIAL-PM@1</a>
@@ -504,7 +521,8 @@ BERUF :: CONTENTS
 │
 ├── <a href="#selected-projects">Projects</a>
 │   ├── <a href="#project-interdead">InterDead</a>
-│   ├── <a href="#project-elaris-process-optimization">003 · Process Optimization — Elaris Studio Games</a>
+│   ├── <a href="#project-elaris-process-optimization">004 · Process Optimization — Elaris Studio Games</a>
+│   ├── <a href="#project-unae">011 · UNAE — Universal Narrative &amp; Adventure Engine</a>
 │   └── <a href="#project-hmap">Horizontal Manifestation Map (HMAP)</a>
 │
 ├── <a href="#selected-artifacts">Artifacts</a>
@@ -529,7 +547,7 @@ BERUF :: CONTENTS
 
 ---
 
-<h2 id="role-2026-senior-full-stack">2026 · Senior Full-Stack Web Engineer / Engineering Mentor / Co-Founder</h2>
+<h2 id="role-2026-senior-full-stack">2026 · Software Engineer / Systems Designer / Engineering Mentor / Co-Founder</h2>
 <a id="role-2026-senior-full-stack-stack"></a>
 
 <details>
@@ -553,7 +571,7 @@ studio role at Zhovten Games.
 </p>
 
 <pre>
-ROLE :: SENIOR FULL-STACK WEB ENGINEER / ENGINEERING MENTOR / CO-FOUNDER
+ROLE :: SOFTWARE ENGINEER / SYSTEMS DESIGNER / ENGINEERING MENTOR / CO-FOUNDER
 │
 ├── PERIOD
 │   └── August 2026–present
@@ -593,7 +611,7 @@ ROLE :: SENIOR FULL-STACK WEB ENGINEER / ENGINEERING MENTOR / CO-FOUNDER
 │       ├── NOTE → platform-, runtime- and client-specific technologies
 │       │          resolve on the corresponding child system,
 │       │          project or artifact
-│       └── NOTE → this role stack does not absorb the emerging
+│       └── NOTE → this role stack does not absorb the independent
 │                  InterDead C++ Game Core
 │
 └── SYSTEMS / PROJECTS
@@ -666,7 +684,8 @@ IRONCREED
 │   └── Independent Verification
 │
 ├── RESPONSIBILITY :: SAM
-│   ├── Senior Full-Stack Web Engineer
+│   ├── Software Engineer
+│   ├── Systems Designer
 │   ├── Engineering Mentor
 │   ├── Co-Founder
 │   ├── full-stack engineering
@@ -745,7 +764,7 @@ IRONCREED
 
 ---
 
-<h2 id="role-2025-game-systems-designer">2025 · Game Systems Designer / Co-Founder</h2>
+<h2 id="role-2025-game-systems-designer">2025 · Software Engineer / Game Systems Designer / Co-Founder</h2>
 <a id="role-2025-game-systems-designer-stack"></a>
 
 <details>
@@ -767,7 +786,7 @@ design concepts into structures that can be implemented and maintained.
 </p>
 
 <pre>
-ROLE :: GAME SYSTEMS DESIGNER / CO-FOUNDER
+ROLE :: SOFTWARE ENGINEER / GAME SYSTEMS DESIGNER / CO-FOUNDER
 │
 ├── PERIOD
 │   └── October 2025–present
@@ -801,7 +820,7 @@ ROLE :: GAME SYSTEMS DESIGNER / CO-FOUNDER
 │       │          on individual projects and artifacts
 │       ├── NOTE → web technologies used by InterDead are not
 │       │          promoted to the role-level stack
-│       └── NOTE → C++ remains an emerging project runtime
+│       └── NOTE → C++20 is an active project runtime
 │                  until CXX-GAME-RUNTIME@1 can be defined
 │
 └── SYSTEMS / PROJECTS
@@ -860,6 +879,7 @@ ZHOVTEN GAMES
 │
 ├── RESPONSIBILITY :: SAM
 │   ├── Co-Founder
+│   ├── Software Engineer
 │   ├── Game Systems Designer
 │   ├── gameplay systems architecture
 │   ├── technical implementation
@@ -915,7 +935,7 @@ canon infrastructure, and supporting research.
 </p>
 
 <p>
-The public web and prototype contour and the emerging game runtime
+The public web and prototype contour and the independent game runtime
 occupy distinct architectural positions. <strong>InterDeadCore</strong> is
 the existing TypeScript monorepo for shared web-side domain packages.
 The future game runtime is centred on an independent <strong>C++ Game
@@ -1062,7 +1082,7 @@ INTERDEAD
 │   │           └── NOTE   → Workers / D1 / KV are
 │   │                        host-provided bindings
 │   │
-│   ├── EMERGING GAME RUNTIME CONTOUR
+│   ├── GAME RUNTIME CONTOUR
 │   │   │
 │   │   ├── Scenario
 │   │   │   separate linguistic / narrative source
@@ -1096,7 +1116,7 @@ INTERDEAD
 │       ├── Shared web-side domain packages
 │       │   └── InterDeadCore
 │       └── Game runtime
-│           └── emerging C++ Game Core
+│           └── independent C++20 Game Core
 │
 └── 04. RESEARCH / ENGINEERING SUPPORT
     │
@@ -1125,39 +1145,31 @@ INTERDEAD
 
 ---
 
-<h2 id="role-2022-middle-full-stack">2022–2026 · Middle Full-Stack Web Engineer — International</h2>
+<h2 id="role-2022-middle-full-stack">2022 · Institutional transition</h2>
 
 <p>
-From 2022, my independent client work developed in the international context through
-<a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>. The international
-phase extended through August 2026, when IRONCREED became the primary
-branded engineering practice. The year 2022 marks a professional transition;
-the legal registration date and individual contract dates remain subject to
-separate evidence.
-</p>
-
-<p>
-Both phases share one technical record for September 2021–August 2026.
-The <a href="#role-2021-middle-full-stack">Middle Full-Stack Web Engineer</a>
-record below documents the common engineering responsibilities, STACK and
-STACKSET references.
+From 2022, my independent client work developed within the institutional and
+contractual framework of <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>.
+The year marks an intersection of the enduring C2 lineage with the professional
+carrier. The legal registration date and individual contract dates remain subject
+to separate evidence. The <a href="#role-2021-middle-full-stack">Software Engineer
+— Web Systems &amp; Integrations</a> record documents the full role period.
 </p>
 
 ---
 
-<h2 id="role-2021-middle-full-stack">2021–2022 · Middle Full-Stack Web Engineer — Russian Federation</h2>
+<h2 id="role-2021-middle-full-stack">2021–2026 · Software Engineer — Web Systems &amp; Integrations</h2>
 <a id="role-2021-middle-full-stack-stack"></a>
 
 <details>
-<summary><strong>Shared role record · September 2021–August 2026 · Russian and international contexts</strong></summary>
+<summary><strong>Role details · September 2021–August 2026 · Private practice</strong></summary>
 
 <br>
 
 <p>
-The Russian phase began in September 2021 and ran until the professional
-transition in 2022. Across both phases, from September 2021 to August 2026,
-I worked independently in client-side and server-side web development,
-integrations, deployment, existing infrastructure and production support.
+From September 2021 to August 2026, I worked in independent private practice
+across client-side and server-side web development, integrations, automation,
+deployment, infrastructure maintenance and production support.
 </p>
 
 <p>
@@ -1168,14 +1180,14 @@ technical decisions, delivery, and practical knowledge transfer.
 </p>
 
 <pre>
-ROLE :: MIDDLE FULL-STACK WEB ENGINEER
+ROLE :: SOFTWARE ENGINEER — WEB SYSTEMS &amp; INTEGRATIONS
 │
-├── SHARED ROLE PERIOD
-│   ├── September 2021–2022 · Russian Federation
-│   └── <a href="#role-2022-middle-full-stack">2022–August 2026 · International</a>
+├── PERIOD
+│   └── September 2021–August 2026
+│       <a href="#role-2022-middle-full-stack">2022 · institutional transition</a>
 │
 ├── CONTEXT
-│   └── <a href="#freelance">Self-Employed / Freelance</a>
+│   └── <a href="#freelance">Private practice / Freelance</a>
 │
 ├── DESCRIPTION
 │   ├── client-side development
@@ -1213,7 +1225,7 @@ ROLE :: MIDDLE FULL-STACK WEB ENGINEER
     ├── <a href="#freelance">Freelance</a>
     ├── <a href="#lebensbund">LEBENSBUND</a>
     └── <a href="#fop-oksana-dubinetska">FOP Oksana Dubinetska</a>
-        legal / contractual frame for the international phase and later systems
+        legal / contractual frame from 2022 and for later systems
 </pre>
 
 </details>
@@ -1230,8 +1242,7 @@ ROLE :: MIDDLE FULL-STACK WEB ENGINEER
 Freelance denotes the independent client-work context of the 2021–2026
 period. Its documentary function is to identify the mode of professional
 activity and the projects undertaken within that context. The lower map
-node specifically records the historical Russian phase; international
-practice appears on the main carrier.
+node records the independent private-business practice throughout this period.
 </p>
 
 <p>
@@ -1291,29 +1302,24 @@ FREELANCE
 
 ---
 
-<h3 id="russia-independent-work">Russian freelance — historical context</h3>
+<h3 id="russia-independent-work">Independent activity — historical context</h3>
 
 <details>
-<summary><strong>Collaborator continuity and transition to international freelance</strong></summary>
+<summary><strong>Collaborator continuity and institutional transition</strong></summary>
 
 <br>
 
 At Scuba Space I led the team of writers and editors that produced and
 maintained the catalogue's written material. I kept in touch professionally
 with several former colleagues, and some later worked with me on independent
-projects. My Russian independent activity included work under the Russian
-Federation's self-employed tax status. The dates for the full-stack phase
-belong to its [role record](#role-2021-middle-full-stack).
+projects. The dates and scope of this activity belong to its
+[role record](#role-2021-middle-full-stack).
 
-The 2022 boundary on the carrier marks the transition to international freelance.
-The dates of tax registration
-and formal termination of the status remain unconfirmed, as do the end dates of
-individual engagements. Subsequent international freelance developed within
-the institutional and contractual framework of [FOP Oksana
-Dubinetska](#fop-oksana-dubinetska). The personnel and working methods
-carried across projects. The FOP line branches from the international
-Middle Full-Stack Web Engineer context on the carrier. The legal registration
-date and the start dates of specific FOP contracts require separate evidence.
+The 2022 milestone records the development of the practice within the
+institutional and contractual framework of [FOP Oksana
+Dubinetska](#fop-oksana-dubinetska). Personnel and working methods carried
+across projects. Legal registration and individual contract dates require
+separate evidence.
 
 </details>
 
@@ -1328,7 +1334,7 @@ date and the start dates of specific FOP contracts require separate evidence.
 
 <p>
 FOP Oksana Dubinetska provides the legal and contractual frame that
-enters the BERUF map at the 2022–2026 international-work context and continues
+enters the BERUF map at the 2022 institutional transition and continues
 through the later co-founded systems. Its placement identifies the
 institutional branch's intersection with the chronology; its scope
 extends across the subsequent roles and systems.
@@ -1357,11 +1363,11 @@ FOP OKSANA DUBINETSKA
 │   └── Oksana Dubinetska
 │
 ├── MAP ENTRY
-│   └── 2022–2026 · Middle Full-Stack Web Engineer — International
-│       institutional intersection with the international-work context
+│   └── 2022 · Institutional transition
+│       intersection with the independent-practice context
 │
 ├── RELATION TO BERUF
-│   ├── enters the chronology at the international professional context
+│   ├── enters the chronology at the 2022 institutional milestone
 │   ├── persists across later roles and systems
 │   └── intersects the shared-life axis through
 │       <a href="#lebensbund">LEBENSBUND</a> without being owned by it
@@ -1387,21 +1393,19 @@ FOP OKSANA DUBINETSKA
 
 I originally commissioned the illustration of my wife, Oksana Dubinetska,
 as Hel from a hired illustrator for a project of public interest. After I suspended the earlier business activity
-in the Russian Federation in 2022, the image found a continuing use in her
+in 2022, the image found a continuing use in her
 commercial practice as FOP Oksana Dubinetska. In Canon Beruf it also marks
 the continuity between my life and work. To me, the image depicts the star
 that has guided me through both.
 
-> «Она твоя, о, ангел мой. Она твоя всегда!»
+> 「それは君のもの、ああ、わが天使よ。永遠に君のものだ。」
 
-Henri Volokhonsky, *Рай* (1972), later known as the song *Город золотой*.
-Ze'ev Geisel's research attributes the music to Vladimir Vavilov. It first
-appeared under the name of Francesco da Milano.
-[Publication on the attribution](https://provereno.media/blog/2021/02/11/pravda-li-chto-pesnya-gorod-zolotoy-napisana-na-muzyku-franchesko-da-milano/).
+Henri Volokhonsky, *Paradise* (1972), later known as *The Golden City*.
+Japanese translation of the quoted line.
 
 ---
 
-<h2 id="role-2019-junior-full-stack">2019 · Junior Full-Stack Web Engineer — WordPress</h2>
+<h2 id="role-2019-junior-full-stack">2019 · Software Developer — WordPress &amp; WooCommerce</h2>
 <a id="role-2019-junior-full-stack-stack"></a>
 
 <details>
@@ -1423,7 +1427,7 @@ served as an alternative to the official paid extension.
 </p>
 
 <pre>
-ROLE :: JUNIOR FULL-STACK WEB ENGINEER — WORDPRESS
+ROLE :: SOFTWARE DEVELOPER — WORDPRESS &amp; WOOCOMMERCE
 │
 ├── PERIOD
 │   └── November 2019–August 2021
@@ -1512,7 +1516,7 @@ Glenbotal
 │
 ├── ENGAGEMENT STATUS · completed / historical
 ├── RESPONSIBILITY :: SAM
-│   ├── Junior Full-Stack Web Engineer — WordPress
+│   ├── Software Developer — WordPress &amp; WooCommerce
 │   ├── WordPress / WooCommerce development
 │   ├── subscription-commerce implementation
 │   ├── frontend implementation
@@ -1549,7 +1553,7 @@ engineering. My [Glenbotal](#glenbotal) contract began in November 2019.
 
 ---
 
-<h2 id="role-2017-project-manager">2017 · Project Manager / Copywriting Team</h2>
+<h2 id="role-2017-project-manager">2017 · Project Manager, Copywriting Team</h2>
 <a id="role-2017-project-manager-stack"></a>
 
 <details>
@@ -1572,7 +1576,7 @@ consistent, and predictable.
 </p>
 
 <pre>
-ROLE :: PROJECT MANAGER / COPYWRITING TEAM
+ROLE :: PROJECT MANAGER, COPYWRITING TEAM
 │
 ├── PERIOD
 │   └── October 2017–September 2018
@@ -1999,9 +2003,20 @@ uCOZ
 
 <h2 id="education">Education</h2>
 
-<p><strong>Ufa State University of Economics and Service (USUES)</strong> · 2012–2014</p>
+<p>Completed secondary education.</p>
 
-<p>Studies in Informatics and Information Technology, 2012–2014. Education was interrupted due to relocation to another country. No academic degree was awarded.</p>
+<p><strong>Practice-Based Engineering Education &amp; Independent Study</strong> · December 2011–September 2017</p>
+
+<p>Started working at 17, learning through corporate environments, technical literature, research, and experimentation. Software engineering allows knowledge to be tested through professional practice. With local IT curricula lagging behind industry developments and no employer ever asking about my formal education, this path became a natural choice.</p>
+
+<p><strong>Intellectual Foundations</strong></p>
+
+- Robert C. Martin, *Clean Code* — efficiency reminiscent of DOOM's UAC: digging towards Hell as efficiently as possible.
+- Donald Knuth, *The Art of Computer Programming* and other works — breadth of thought and understanding the nature of one's working material.
+- Abelson &amp; Sussman, *SICP* — abstraction and the nature of computation.
+- Dijkstra's writings and historical computing research.
+
+Discussing the book GoF alone would require citing at least three existing articles by other authors. I may later add an annotated bibliography to this repository.
 
 ---
 
@@ -2080,6 +2095,8 @@ to publish and acceptance of the assembled edition are separate decisions.
 <h2 id="selected-work">Selected Projects &amp; Artifacts</h2>
 <a id="project-interdead"></a>
 <a id="project-elaris-process-optimization"></a>
+<a id="project-unae"></a>
+<a id="elaris-volunteer"></a>
 <a id="project-hmap"></a>
 <a id="artifact-ukit-kb"></a>
 <a id="artifact-psyframework"></a>
@@ -2114,13 +2131,23 @@ released artifacts, and a historical role can leave public artifacts that
 remain available.
 </p>
 
+<p>
+<strong>Volunteer engineering engagement · Elaris Studio Games · October 2026–present.</strong>
+Following the completed process-optimization engagement, I contribute as
+Software Engineer — Game Systems &amp; Unity (C#) to the preparation of
+Whispers of Ash and Fern for beta. The scope includes architecture,
+gameplay and narrative systems, UI and asset integration, automated verification,
+build automation, and WebGL and Android delivery. This engagement includes the
+first game integration of <a href="#project-unae">UNAE</a>.
+</p>
+
 <a id="completed-projects"></a>
 <a id="selected-projects"></a>
 <a id="completed-artifacts"></a>
 <a id="selected-artifacts"></a>
 <a id="public-records"></a>
 <details>
-<summary><strong>3 selected projects · 11 selected artifacts · 2 public records</strong></summary>
+<summary><strong>4 selected projects · 11 selected artifacts · 2 public records</strong></summary>
 
 <br>
 
@@ -2143,13 +2170,13 @@ SELECTED WORK
 │   │   └── INTERNAL MAP
 │   │       └── <a href="#interdead-project-map">architecture, runtimes and research contours</a>
 │   │
-│   ├── 003 · Process Optimization — Elaris Studio Games
+│   ├── 004 · Process Optimization — Elaris Studio Games
 │   │   │
 │   │   ├── TYPE
 │   │   │   └── completed consulting project
 │   │   │
 │   │   ├── PERIOD
-│   │   │   └── October 2025–September 2026
+│   │   │   └── October 2025–October 2026
 │   │   │
 │   │   ├── CONTEXT
 │   │   │   └── Elaris Studio Games
@@ -2172,6 +2199,22 @@ SELECTED WORK
 │   │           └── NOTE → project-management tooling is omitted
 │   │                      where it is not independently documented
 │
+│   ├── <a href="https://zhovten.games/projects/unae/">011 · UNAE — Universal Narrative &amp; Adventure Engine</a>
+│   │   │
+│   │   ├── CONTEXT
+│   │   │   └── Zhovten Games · October 2026–present
+│   │   ├── TYPE
+│   │   │   └── reusable C# engine for narrative adventures and visual novels
+│   │   ├── ARCHITECTURE
+│   │   │   ├── Ink · authoritative narrative logic and progression
+│   │   │   ├── portable C# core · game mechanics, state and execution contracts
+│   │   │   └── Unity · presentation and platform integration
+│   │   ├── METHOD
+│   │   │   └── SPIDER, Code Constitution and WARDEN automated verification
+│   │   └── FIRST GAME INTEGRATION
+│   │       └── <a href="https://zhovten.games/projects/whispers-of-ash-and-fern/">Whispers of Ash and Fern</a>
+│   │           collaborative engineering with Elaris Studio Games
+│   │
 │   └── <a href="https://github.com/FOP-Oksana-Dubinetska/horizontal-manifestation-map">Horizontal Manifestation Map (HMAP)</a>
 │       │
 │       ├── TYPE
@@ -2507,30 +2550,6 @@ COMPETITIONS &amp; COLLABORATIVE EVENTS
 </details>
 
 
-
-
-<span id="record-literary-submission"></span>
-
-<details>
-<summary><strong>2021 · literary submission and journal publication</strong></summary>
-
-<br>
-
-<pre>
-LITERARY PARTICIPATION
-│
-├── CONTEXT
-│   └── literary competition submission at friends' suggestion;
-│       the competition name is not retained in the author's records
-│
-├── WORK
-│   └── “Rybalka Sigyun” / «Рыбалка Сигюн» · parable
-│
-└── PUBLICATION
-    └── <a href="https://belprost.ru/articles/proza/2021-12-14/12-2021-semyon-skvortsov-literaturnyy-perekryostok-rybalka-sigyun-pritcha-2619411">Belskie Prostory · no. 12 (2021) · Literary Crossroads</a>
-</pre>
-
-</details>
 
 
 <h2 id="stack-model">Stack Model</h2>
@@ -2872,7 +2891,7 @@ LLM-ENGINEERING@1
 <br>
 
 <p>
-C++ is an active, emerging game-runtime technology within InterDead.
+C++20 is an active game-runtime technology within InterDead.
 The independent C++ Game Core is being formalized as a distinct
 engineering contour. Its reusable STACKSET remains pending the
 definition of a sufficiently stable implementation environment.
@@ -2901,7 +2920,7 @@ INTERDEAD C++ STATUS
 C++
 │
 ├── current status
-│   └── active / emerging game-runtime technology
+│   └── active game-runtime development
 │
 ├── known architectural position
 │   ├── Scenario

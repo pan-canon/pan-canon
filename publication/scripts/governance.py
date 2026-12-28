@@ -29,6 +29,21 @@ BOUND_CORPUS = {
 }
 
 
+
+# Edition-specific owner decision, bound to the reviewed candidate of 2026-12-28.
+# A later edition requires its own continuation record and validator review.
+CONTINUATION_023 = {
+    "previousCommit": "32e663d84c92a43202c8be2daea792982ea4b4ca",
+    "previousTree": "779b1ba76dfb1f1e7e9c18c83e28ba9491eb1bb0",
+    "reviewedTree": "e0e17adf196a6d75197f4fafe11e543ddb7bc981",
+    "date": "2026-12-28",
+    "readmeSha256": "fc9c770c4bf8e36196e2fc7aae827cfb059ea1c154700abff23d97ada68e75aa",
+    "candidateManifestSha256": "7043e8d093c17a6b962660519d5bd957a0fe50c0ed960cbed7a8ccbe1a0895a1",
+    "mapSha256": "7a5319585b70475d3879a3a689780c261981dc2713812d8c48aee0764dbeefbc",
+    "contextMappingSha256": "f173da23a92b3d22ad502b636950626dcc359331ae4ad0ee07eecb0874a51b60",
+}
+
+
 def git(cwd, *args):
     result = subprocess.run(["git", *args], cwd=cwd, env=tool_environment(), capture_output=True)
     if result.returncode:
@@ -160,7 +175,7 @@ def quotation_sha256(readme):
     return text_sha256(match[0])
 
 
-def check_rights(root, manifest, foundation, supersedes):
+def check_rights(root, manifest, foundation, supersedes, *, historical_quote_commit=None):
     baseline = supersedes["commit"]
     clearance = read_json(file_from(root, manifest["governance"]["rightsClearance"]))
     decision = clearance["decision"]
@@ -191,14 +206,18 @@ def check_rights(root, manifest, foundation, supersedes):
         if expected_hash != historic_hash or expected_hash != current_hash:
             raise PublicationError(f"Cleared documentary material changed: {name}.")
     old_readme = normalized_text(git(root, "show", f"{baseline}:README.md"))
-    current_readme = file_from(root, "README.md").read_text(encoding="utf-8-sig")
+    # For a separately cleared continuation, verify the historical P11 quote
+    # at its immutable integrated reference; the live quote is checked against
+    # the new decision below. Default callers retain the original strict gate.
+    current_readme = (normalized_text(git(root, "show", f"{historical_quote_commit}:README.md"))
+                      if historical_quote_commit else file_from(root, "README.md").read_text(encoding="utf-8-sig"))
     original_quote = quotation_sha256(old_readme)
     if (clearance["quotation"] != {"source": "README.md", "anchor": "hel-symbol", "sha256": original_quote}
             or quotation_sha256(current_readme) != original_quote):
         raise PublicationError("The attributed Hel quotation differs from the cleared baseline.")
 
 
-def check_amendment(root, manifest, foundation, *, integrated_commit=None):
+def check_amendment(root, manifest, foundation, *, integrated_commit=None, historical_quote=False):
     records = manifest["governance"]
     amendment = read_json(file_from(root, records["amendment"]))
     edition = manifest["editionVersion"]
@@ -245,7 +264,8 @@ def check_amendment(root, manifest, foundation, *, integrated_commit=None):
         return hash_text(file_from(root, name))
 
     check_bindings(amendment["fileSha256"], required, amendment_hash)
-    check_rights(root, manifest, foundation, supersedes)
+    check_rights(root, manifest, foundation, supersedes,
+                 historical_quote_commit=integrated_commit if historical_quote else None)
     if integrated_commit and canonical(amendment) != canonical(
             json.loads(git(root, "show", f"{integrated_commit}:{records['amendment']}"))):
         raise PublicationError("The original P11 approval differs from the integrated edition.")
@@ -341,6 +361,100 @@ def check_edition_clearance(root, manifest, integrated, foundation):
     check_bindings(editorial["fileSha256"], required, lambda name: hash_text(file_from(root, name)))
 
 
+
+def check_continuation_023(root, manifest, integrated, foundation):
+    """Check the expressly approved 0.2.3 continuation of the P11 model."""
+    pin = CONTINUATION_023
+    edition = "0.2.3"
+    baseline = pin["previousCommit"]
+    records = manifest["governance"]
+    previous = {"edition": "0.2.2", "commit": baseline, "tree": pin["previousTree"]}
+
+    def historical(name):
+        return normalized_text(git(root, "show", f"{baseline}:{name}"))
+
+    prior = json.loads(historical("publication/manifest.json"))
+    if (prior["editionVersion"] != previous["edition"]
+            or prior["baselineCommit"] != manifest["baselineCommit"]
+            or git(root, "rev-parse", baseline + "^{tree}").decode().strip() != previous["tree"]
+            or git(root, "show", "-s", "--format=%P", baseline).decode().split()[0] != manifest["baselineCommit"]):
+        raise PublicationError("The previous accepted edition differs from the 0.2.2 integration.")
+    prior_editorial, inherited = (prior["governance"][key] for key in ("editorialApproval", "rightsClearance"))
+    for name in (prior_editorial, inherited):
+        if hash_text(file_from(root, name)) != text_sha256(historical(name)):
+            raise PublicationError("The previous accepted edition decision changed.")
+    prior_approval = json.loads(historical(prior_editorial))
+    check_bindings(prior_approval["fileSha256"], EDITION_METADATA | {inherited},
+                   lambda name: text_sha256(historical(name)))
+    p11_commit = manifest["baselineCommit"]
+    p11_previous = {"edition": integrated["editionVersion"], "commit": p11_commit,
+                    "tree": git(root, "rev-parse", p11_commit + "^{tree}").decode().strip()}
+    editorial = read_json(file_from(root, records["editorialApproval"]))
+    decision = editorial["decision"]
+    check_day(decision["date"])
+    editor = foundation["ratification"]["ratifier"]
+    expected = {"editor": editor, "result": "approved", "date": pin["date"],
+                "precision": "day", "scope": "reviewed-editorial-tree"}
+    if (editorial["schemaVersion"] != 1 or editorial["id"] != f"cb-editorial-approval-{edition}"
+            or editorial["edition"] != edition or decision != expected
+            or editorial["previousAcceptedEdition"] != previous
+            or editorial["reviewedEditorialTree"] != pin["reviewedTree"]
+            or editorial["rightsClearance"] != records["rightsClearance"]):
+        raise PublicationError("The editorial approval must identify the exact reviewed edition and tree.")
+    check_entry_observation(root, p11_previous, integrated["baselineCommit"], editorial["entryIntoForce"])
+    # The only candidate-to-cleared editorial changes are the two status fields
+    # and their generated README header. Verify the original reviewed content.
+    candidate = json.loads(json.dumps(manifest))
+    candidate["documents"][0].update(rightsStatus="pending-publication-approval",
+                                     publicationStatus="pending-publication-approval")
+    if manifest["documents"] != [{**doc, "documentVersion": edition} for doc in prior["documents"]]:
+        raise PublicationError("The documentary scope differs from the owner-cleared edition.")
+    if hashlib.sha256(canonical(candidate)).hexdigest() != pin["candidateManifestSha256"]:
+        raise PublicationError("The approved candidate manifest changed.")
+    current_readme = file_from(root, "README.md").read_text(encoding="utf-8-sig")
+    reviewed_readme = replace_region(current_readme, HEADER, publication_header(candidate))
+    if (editorial["reviewedReadmeSha256"] != pin["readmeSha256"]
+            or text_sha256(reviewed_readme) != pin["readmeSha256"]
+            or editorial["biographicalSource"] != prior_approval["biographicalSource"]):
+        raise PublicationError("The approved editorial text or biographical provenance changed.")
+    if (hash_text(file_from(root, manifest["map"])) != pin["mapSha256"]
+            or hash_text(file_from(root, "publication/overrides/recommendations/context-mapping.json")) != pin["contextMappingSha256"]):
+        raise PublicationError("The approved candidate map or context mapping changed.")
+    clearance = read_json(file_from(root, records["rightsClearance"]))
+    expected_rights = {"owner": editor, "result": "approved", "date": pin["date"],
+                       "precision": "day", "scope": "reviewed-editorial-content-and-inherited-materials",
+                       "additionalReproductionRights": False,
+                       "thirdPartyPermissionsIndependentlyVerified": False, "publicationAuthority": "separate"}
+    check_day(clearance["decision"]["date"])
+    if (clearance["schemaVersion"] != 1 or clearance["id"] != f"cb-edition-rights-{edition}"
+            or clearance["edition"] != edition or clearance["decision"] != expected_rights
+            or clearance["basis"] != {"edition": previous["edition"], "commit": baseline, "path": inherited}
+            or clearance["editorialApproval"] != records["editorialApproval"]
+            or clearance["reviewedEditorialTree"] != pin["reviewedTree"]
+            or clearance["documentIds"] != [doc["documentId"] for doc in prior["documents"]]):
+        raise PublicationError("The edition rights clearance must preserve the inherited scope and its limitations.")
+    if clearance["authoredMaterial"] != {"source": "README.md", "sha256": text_sha256(current_readme)}:
+        raise PublicationError("The authored material differs from the edition rights clearance.")
+    original = quotation_sha256(normalized_text(git(root, "show", f"{p11_commit}:README.md")))
+    previous_quote = quotation_sha256(historical("README.md"))
+    current_quote = quotation_sha256(current_readme)
+    if (previous_quote != original or clearance["quotationTransition"] != {
+            "source": "README.md", "anchor": "hel-symbol", "previousSha256": previous_quote,
+            "sha256": current_quote, "scope": "attributed-contextual-translation-only"}):
+        raise PublicationError("The attributed Hel quotation differs from the separately cleared transition.")
+    if not (root / "RIGHTS.md").read_text(encoding="utf-8-sig").startswith(historical("RIGHTS.md")):
+        raise PublicationError("The established rights notices must be preserved.")
+    required = EDITION_METADATA | {
+        "README.md", manifest["map"], "publication/scripts/projection.py",
+        "publication/content/news.json", "publication/overrides/recommendations/approved.json",
+        "publication/overrides/recommendations/context-mapping.json", INTEGRATION_OBSERVATION,
+        records["amendment"], prior_editorial, inherited, integrated["governance"]["rightsClearance"],
+        records["rightsClearance"], "publication/scripts/governance.py",
+        "publication/scripts/managed_readme.py",
+    }
+    check_bindings(editorial["fileSha256"], required, lambda name: hash_text(file_from(root, name)))
+
+
 def require_ratification(root: Path, manifest):
     sources = read_json(root / "governance/SOURCES.json")
     if "editorialApproval" not in manifest["governance"]:
@@ -354,8 +468,14 @@ def require_ratification(root: Path, manifest):
             or manifest["pagesPreview"]["status"] != "suspended"):
         raise PublicationError("This edition requires the integrated repository-first publishing model.")
     foundation = check_candidate(root, sources, integrated["baselineCommit"])
-    check_amendment(root, integrated, foundation, integrated_commit=baseline)
-    check_edition_clearance(root, manifest, integrated, foundation)
+    if manifest["editionVersion"] == "0.2.3":
+        # The historical P11 material (including its original quote) remains
+        # bound; the separately approved live quotation is checked below.
+        check_amendment(root, integrated, foundation, integrated_commit=baseline, historical_quote=True)
+        check_continuation_023(root, manifest, integrated, foundation)
+    else:
+        check_amendment(root, integrated, foundation, integrated_commit=baseline)
+        check_edition_clearance(root, manifest, integrated, foundation)
 
 
 def verify_governance(root: Path, manifest):

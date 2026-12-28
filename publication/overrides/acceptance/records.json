@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "inputs": {
-    "sourceSha256": "0d7fb80f551df5af08ccd01e0432ddc5a9b1f93f3c82e6817e0a5390b2aec49b",
+    "sourceSha256": "de6d254a3511de05541e7d4eebffd28e887792d57d4adcef233225a901719695",
     "imageSha256": {
-      "assets/beruf-map-v.0.1.7.svg": "ca1c1f1f291523518cb5938292f4d3f1d39b0f40bbc161f418bf7e04b3df6069",
+      "assets/beruf-map-v.0.1.8.svg": "7a5319585b70475d3879a3a689780c261981dc2713812d8c48aee0764dbeefbc",
       "publication/branding/canon-beruf/hel.png": "573a1e1185c10936121e57c9c1cb96c982fa58983ddd91f757b51fe216688ccf",
       "publication/branding/canon-beruf/photo_2025-12-13_01-59-22.webp": "45ff5875423ec32881d892f030fc0f56a90cf2bd7a3a34134703a695f3a81064",
       "publication/content/evidence/media/glenbotal/full-experience.png": "df350dc443f80ea1620073a4e0db872943e53908a533ae96466cbb710898f78b",
@@ -37,31 +37,31 @@
   "documents": [
     {
       "documentId": "beruf",
-      "documentVersion": "0.2.2",
-      "reviewedDraftSha256": "61dab5c6d6e39d16d12c02d1ac9046e5126c39f5a5e4f6b8cb410e9edc01314b"
+      "documentVersion": "0.2.3",
+      "reviewedDraftSha256": "42fab518bb9361a51ef376e2a7e2ed3a017cc9bcce45f803f6a5ad81df175c62"
     },
     {
       "documentId": "ucoz-ulearn",
-      "documentVersion": "0.2.2",
-      "reviewedDraftSha256": "c4b57252b01371c2bbde3a4b9c03241e593b05ec94fcea421b1b856653367b18"
+      "documentVersion": "0.2.3",
+      "reviewedDraftSha256": "3811c68a56145cbc287051c02e36135533f65d92ac430bb66d766d7dd1ef4d12"
     },
     {
       "documentId": "scuba-space",
-      "documentVersion": "0.2.2",
-      "reviewedDraftSha256": "98c169942a58aba809b42befe85d8909c232bef25de562edab1a6a5fc19b24a9"
+      "documentVersion": "0.2.3",
+      "reviewedDraftSha256": "382dad0a2666ef15f6ad4e585964554f7bc6d560a1a02077e8169604a3bd8753"
     },
     {
       "documentId": "scuba-space-team-feedback",
-      "documentVersion": "0.2.2",
-      "reviewedDraftSha256": "6441461f4b13bf7cbd232b6a954f2059bcf32e7387047422917e13565fce3e6d"
+      "documentVersion": "0.2.3",
+      "reviewedDraftSha256": "c4c105b874740d88327e92c111f7f41dda9309342cb972e6ba6bffa347678d2a"
     },
     {
       "documentId": "glenbotal",
-      "documentVersion": "0.2.2",
-      "reviewedDraftSha256": "773160303b2f6f19745e2bd7c2e35fd045436b2c8c09fee465da4f58e7e56fcb"
+      "documentVersion": "0.2.3",
+      "reviewedDraftSha256": "bda6d9fc82a45fef4f5277538445e1a92a3a4b285b19af6c471ef395038e2a07"
     }
   ],
   "result": "PASS",
   "acceptedBy": "Sam Starling",
-  "acceptedAt": "2026-12-16T01:38:19+00:00"
+  "acceptedAt": "2026-12-28T06:13:11+00:00"
 }

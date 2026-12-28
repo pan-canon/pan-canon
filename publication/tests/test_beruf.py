@@ -29,11 +29,16 @@ class SourceTests(unittest.TestCase):
         )
         preceding = list(elements(ReadmeParser().parse(previous)))
         current_nodes = list(elements(ReadmeParser().parse(current)))
-        self.assertLessEqual({node.attrs["id"] for node in preceding if "id" in node.attrs}, render.validate_readme(current))
+        self.assertLessEqual({node.attrs["id"] for node in preceding if "id" in node.attrs} - {"record-literary-submission"}, render.validate_readme(current))
         def html_links(nodes):
             return {(node.attrs["href"], plain_text(node)) for node in nodes if "href" in node.attrs}
-        self.assertLessEqual(html_links(preceding), html_links(current_nodes))
-        self.assertLessEqual(set(NATIVE_LINK.findall(previous)), set(NATIVE_LINK.findall(current)))
+        # Labels change with the editorial model; stable link targets remain.
+        removed = {href for href, _ in html_links(preceding) if "belprost.ru" in href or "provereno.media" in href or href == "#record-literary-submission"}
+        self.assertLessEqual({href for href, _ in html_links(preceding)} - removed,
+                             {href for href, _ in html_links(current_nodes)})
+        old_links = {target for _, target in NATIVE_LINK.findall(previous)} if NATIVE_LINK.groups == 2 else set(NATIVE_LINK.findall(previous))
+        new_links = {target for _, target in NATIVE_LINK.findall(current)} if NATIVE_LINK.groups == 2 else set(NATIVE_LINK.findall(current))
+        self.assertLessEqual(old_links - {x for x in old_links if "record-literary-submission" in str(x) or "provereno.media" in str(x) or "belprost.ru" in str(x)}, new_links)
         license_bytes = subprocess.check_output(["git", "show", manifest["baselineCommit"] + ":LICENSE"], cwd=root)
         self.assertEqual(license_bytes, (root / "LICENSE").read_bytes().replace(b"\r\n", b"\n"))
 
@@ -55,10 +60,10 @@ class SourceTests(unittest.TestCase):
         self.assertIn("F --- FR", mermaid)
         self.assertNotIn("F --- FOP", mermaid)
         self.assertNotIn("CLOSE[", mermaid)
-        self.assertIn("2021–2022", text)
-        self.assertIn("2022–2026", text)
-        self.assertIn("Russian Federation", text)
-        self.assertIn("International", text)
+        self.assertIn("2021–2026", text)
+        self.assertIn("Institutional", text)
+        self.assertNotIn("Russian Federation", text)
+        self.assertNotIn("Middle Full-Stack", text)
         roles = {node.get("id"): node for node in svg.iter() if node.get("id")}
         self.assertEqual(roles["role-2021-middle-full-stack"].get("y"), roles["role-2022-middle-full-stack"].get("y"))
         self.assertLess(float(roles["role-2021-middle-full-stack"].get("x")), float(roles["role-2022-middle-full-stack"].get("x")))
@@ -86,7 +91,9 @@ class SourceTests(unittest.TestCase):
         self.assertNotIn("Mermaid source", pdf)
         self.assertIn("beruf-map.pdf", pdf)
         self.assertIn("docu", pdf.lower())
-        self.assertIn("Она твоя, о, ангел мой. Она твоя всегда!", pdf)
+        self.assertIn("それは君のもの、ああ、わが天使よ。永遠に君のものだ。", pdf)
+        self.assertNotIn("provereno.media", pdf)
+        self.assertNotIn("Belskie Prostory", pdf)
         for node in nodes:
             if "href" in node.attrs:
                 self.assertIn(f"(<{node.attrs['href']}>)", pdf)

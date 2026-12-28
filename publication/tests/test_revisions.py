@@ -154,7 +154,7 @@ class RevisionTests(unittest.TestCase):
         manifest = load_manifest()
         path = ROOT / manifest["governance"]["editorialApproval"]
         for key, value, error in (
-            ("reviewedEditorialTree", "a" * 40, "rights clearance"),
+            ("reviewedEditorialTree", "a" * 40, "editorial approval"),
             ("reviewedReadmeSha256", "0" * 64, "approved editorial text"),
             ("biographicalSource", {"independentlyVerified": True}, "biographical provenance"),
         ):
